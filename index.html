@@ -982,6 +982,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 #bt-tut { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; font-family: Georgia, "Times New Roman", serif; }
 .bt-tut-in { position: relative; width: min(100%, 420px); max-height: 100%; overflow: auto; background: #7a1f2b; color: #ffffff; border: 1px solid #4a0f18; border-radius: 14px; padding: 12px 18px 20px; box-sizing: border-box; }
 .ibp-ft span a, .bmp-ft span a { max-width: none; overflow: visible; }
+.bt-tut-pic { height: min(78vw, 360px); flex: none; }
+#bt-tut-sl { margin-top: 8px; }
 .bt-tut-in h2 { margin: 8px 0 8px; font-size: 22px; font-weight: 400; font-style: italic; text-align: center; }
 .bt-tut-in p { margin: 12px 0 0; font-size: 16px; line-height: 1.4; }
 .bt-tut-x { color: #ffffff; text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; font-style: italic; }
@@ -7757,13 +7759,13 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function abMsg(t) { let m = $('ab-msg'); if (!m) return; m.textContent = t; clearTimeout(ab.msgT); ab.msgT = setTimeout(function () { m.textContent = ''; }, 3500); }
   function abColor(v) { let l = Math.log2(v); return l === Math.floor(l) ? AB_COL[Math.min(11, l)] : '#cbbfae'; }
   function abDark(v) { let l = Math.log2(v); return l !== Math.floor(l) || AB_DARKTXT[Math.min(11, l)]; }
-  const AB_PAW = '<path d="M 22 70 C 22 54 36 48 50 48 C 64 48 78 54 78 70 C 82 84 70 94 50 94 C 30 94 18 84 22 70 Z"/><circle cx="11" cy="47" r="9"/><circle cx="30" cy="26" r="10"/><circle cx="50" cy="18" r="11"/><circle cx="70" cy="26" r="10"/><circle cx="89" cy="47" r="9"/>';
+  const AB_PAW = '<circle cx="23" cy="28" r="14"/><circle cx="50" cy="15" r="16"/><circle cx="77" cy="28" r="14"/><path d="M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z"/>';   // the paw Wordage's bonus squares use
   function abTile(c, t, dx, dy) {
     let x = (c % 4) * 100 + (dx || 0), y = Math.floor(c / 4) * 100 + (dy || 0), wild = t.k !== 'n';
-    let fill = wild ? '#fff6d6' : abColor(t.v), tx = wild ? '#4a0f18' : (abDark(t.v) ? '#16353a' : '#ffffff');
-    let lab = wild ? (t.k === '+' ? '+' : '×') + t.v : String(t.v), fs = lab.length >= 4 ? 22 : lab.length === 3 ? 27 : 33;
-    return '<g class="ab-t" data-c="' + c + '" transform="translate(' + (x + 5) + ' ' + (y + 5) + ') scale(.9)"><g fill="' + fill + '" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">' + AB_PAW + '</g>' +
-      '<text x="50" y="' + (79 + fs / 8) + '" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="700" font-size="' + fs + '" fill="' + tx + '">' + lab + '</text></g>';
+    let fill = wild ? '#fff6d6' : abColor(t.v), tx = wild ? '#4a1f1c' : (abDark(t.v) ? '#16353a' : '#ffffff');
+    let lab = wild ? (t.k === '+' ? '+' : '\u00d7') + t.v : String(t.v), fs = lab.length >= 4 ? 22 : lab.length === 3 ? 27 : 33;
+    return '<g class="ab-t" data-c="' + c + '" transform="translate(' + (x + 7) + ' ' + (y + 7) + ') scale(.86)"><g fill="' + fill + '">' + AB_PAW + '</g>' +
+      '<text x="50" y="' + (66 + fs * .36) + '" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="700" font-size="' + fs + '" fill="' + tx + '">' + lab + '</text></g>';
   }
   function abBoardHtml() {
     let h = '<svg class="ab-bd" id="ab-bd" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="addaBear board">';
@@ -7785,11 +7787,11 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     let w = ((ab.idx % 7) + 7) % 7;
     return top('<a href="#" data-a="tut">tutorial</a>') + '<div class="ib-wrap">' + (ab.start.length ? abBoardHtml() : '<div class="ib-nb">&hellip;</div>') + '</div>' +
       '<div class="ab-ctl"><a href="#" data-a="undo">undo</a><a href="#" data-a="hint">hint</a><a href="#" data-a="reset">reset</a></div>' +
-      '<div class="ibp-slim"><span>' + AB_DAYS[w] + ' &middot; ' + ab.day + '</span><span class="ib-clk" id="ab-clk">' + abClock() + '</span></div>';
+      '<div class="ibp-slim"><span></span><span class="ib-clk" id="ab-clk">' + abClock() + '</span></div>';
   }
   function abBackHtml() {
     let pill = function (t) { return '<div class="ibp-nb"><span style="font-size:22px">' + t + '</span></div>'; };
-    let h = '<div class="ibp-top"><a href="#" data-a="foyer">foyer</a><span></span><a href="#" data-a="tut">tutorial</a></div><div class="ibp-rows">';
+    let h = '<div class="ibp-top"><a href="#" data-a="foyer">foyer</a></div><div class="ibp-rows">';
     h += '<div class="ibp-row" data-a="card">' + pill('my card') + '</div><div class="ibp-row" data-a="stats">' + pill('my stats') + '</div>';
     for (let k = 0; k < 4; k++) h += '<div class="ibp-row"></div>';
     return h + '</div>';
@@ -7865,7 +7867,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (!d.moved && Math.hypot(dx, dy) < 8) return;
     d.moved = true; e.preventDefault();
     let c = d.c, x = (c % 4) * 100 + dx * k, y = Math.floor(c / 4) * 100 + dy * k;
-    d.node.setAttribute('transform', 'translate(' + (x + 5) + ' ' + (y + 5) + ') scale(.9)'); s.appendChild(d.node);
+    d.node.setAttribute('transform', 'translate(' + (x + 7) + ' ' + (y + 7) + ') scale(.86)'); s.appendChild(d.node);
   }
   function abUp(e) {
     let d = ab.drag; if (!d || d.id !== e.pointerId) return; ab.drag = null;
@@ -7903,34 +7905,71 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 
   // ================= tutorials (shared by addaBear, bearMaze and ineBear8): a looping picture and a few words =================
   function btTutorial(kind) {
-    let old = $('bt-tut'); if (old) old.remove();
-    const W = 'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="700" text-anchor="middle"';
-    const paw = function (fill, tx, label, anim) { return '<g>' + anim + '<g fill="' + fill + '" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" transform="scale(.9)">' + AB_PAW + '</g><text x="45" y="72" ' + W + ' font-size="32" fill="' + tx + '">' + label + '</text></g>'; };
-    const loop = function (attr, vals, kt, dur) { return '<animate attributeName="' + attr + '" values="' + vals + '" keyTimes="' + kt + '" dur="' + (dur || 5) + 's" repeatCount="indefinite"/>'; };
-    let title = '', svg = '', text = '';
-    if (kind === 'ab') {
-      title = 'addaBear';
-      svg = '<svg viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg">' +
-        '<g transform="translate(30 30)">' + paw('#2e8aa8', '#fff', '2', '<animateTransform attributeName="transform" type="translate" values="0 0;0 0;140 0;140 0" keyTimes="0;.15;.45;1" dur="5s" repeatCount="indefinite"/>' + loop('opacity', '1;1;1;0;0', '0;.15;.45;.5;1')) + '</g>' +
-        '<g transform="translate(170 30)">' + paw('#2e8aa8', '#fff', '2', loop('opacity', '1;1;0;0', '0;.45;.5;1')) + paw('#e68a82', '#16353a', '4', loop('opacity', '0;0;1;1;0', '0;.45;.5;.95;1')) + '</g>' +
-        '<g transform="translate(310 30)">' + paw('#fff6d6', '#4a0f18', '+3', '') + '</g></svg>';
-      text = 'Drag a paw onto a touching paw with the same number. They add up to one paw, and the space you dragged from is left empty. Nothing slides.<br><br>A <b>+3</b> or <b>×2</b> paw can be dropped on any number, once, and is used up. Keep merging until one paw is left. Undo, hint and reset are under the board.';
-    } else if (kind === 'bm') {
-      title = 'bearMaze';
-      svg = '<svg viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg"><g stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(110 10)"><rect x="0" y="0" width="200" height="140" stroke-width="3"/><path d="M 66 0 V 46 M 133 46 V 140 M 66 93 H 133" stroke-width="5"/>' +
-        '<polyline points="33,23 33,70 100,70 100,23 166,23 166,70 166,117 100,117 33,117" stroke="#e0a33a" stroke-width="9" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;.7;.95;1" dur="6s" repeatCount="indefinite"/></polyline></g>' +
-        '<g ' + W + ' font-size="22" fill="#fff" transform="translate(110 10)"><text x="33" y="30">1</text><text x="166" y="30">2</text><text x="33" y="125">3</text></g></svg>';
-      text = 'Drag one path from <b>1</b> through the numbers in order to the last number. The path must pass through every square once. You cannot cross a wall, not even by swiping across it.';
-    } else {
-      title = 'ineBear8';
-      svg = '<svg viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg"><g transform="translate(110 10)"><polyline points="25,25 25,75 75,75 125,75" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity=".55" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;.6;.95;1" dur="6s" repeatCount="indefinite"/></polyline>' +
-        '<g ' + W + ' font-size="34" fill="#fff"><text x="25" y="37">b</text><text x="75" y="37">t</text><text x="125" y="37">e</text><text x="25" y="87">e</text><text x="75" y="87">a</text><text x="125" y="87">r</text><text x="25" y="137">s</text><text x="75" y="137">o</text><text x="125" y="137">k</text></g></g></svg>';
-      text = 'Drag across touching letters (up, down, left or right) to spell a hidden word. The slots under the board show how long each word is. Every letter belongs to exactly one word.';
-    }
+    let old = $('bt-tut'); if (old) { old.remove(); }
     let d = document.createElement('div'); d.id = 'bt-tut';
-    d.innerHTML = '<div class="bt-tut-in"><a href="#" class="bt-tut-x" data-x="1">close</a><h2>' + title + '</h2><div class="bt-tut-pic">' + svg + '</div><p>' + text + '</p></div>';
+    d.innerHTML = '<div class="bt-tut-in"><a href="#" class="bt-tut-x" data-x="1">close</a><div class="bt-tut-pic ib-wrap" id="bt-tut-pic"></div><div id="bt-tut-sl"></div></div>';
     d.addEventListener('click', function (e) { e.preventDefault(); if (e.target.closest('[data-x]') || e.target === d) d.remove(); });
     document.body.appendChild(d);
+    let alive = function () { return d.isConnected; }, pic = $('bt-tut-pic'), sl = $('bt-tut-sl');
+    let wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    let tween = function (ms, fn) { return new Promise(function (res) { let t0 = performance.now(); (function f(t) { let k = Math.min(1, (t - t0) / ms); fn(k * k * (3 - 2 * k)); if (k < 1 && alive()) requestAnimationFrame(f); else res(); })(t0); }); };
+    (async function () {
+      while (alive()) {
+        if (kind === 'ab') await abDemo(pic, alive, wait, tween);
+        else if (kind === 'bm') await bmDemo(pic, alive, wait);
+        else await ibDemo(pic, sl, alive, wait);
+        await wait(1800);
+      }
+    })();
+  }
+  // addaBear: the board from the example puzzle, played to one paw by the game's own solver, with a finger doing the dragging.
+  async function abDemo(pic, alive, wait, tween) {
+    let T = function (v) { return { k: 'n', v: v }; }, cells = [1, 1, 1, 1, 8, 4, 2, 1, 16, 16, 4, 1, 2, 2, 2, 2].map(T), sol = abSolve(cells) || [];
+    let draw = function (finger) {
+      let h = '<svg class="ab-bd" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">';
+      for (let c = 0; c < 16; c++) if (!cells[c]) h += '<circle cx="' + ((c % 4) * 100 + 50) + '" cy="' + (Math.floor(c / 4) * 100 + 50) + '" r="7" fill="#ffffff" opacity=".28"/>';
+      cells.forEach(function (t, c) { if (t) h += abTile(c, t); });
+      pic.innerHTML = h + '<g id="bt-fg"></g></svg>';
+    };
+    draw(); await wait(1200);
+    for (let s = 0; s < sol.length && alive(); s++) {
+      let a = sol[s][0], b = sol[s][1], ax = (a % 4) * 100, ay = Math.floor(a / 4) * 100, bx = (b % 4) * 100, by = Math.floor(b / 4) * 100;
+      let svg = pic.querySelector('svg'), node = svg.querySelector('.ab-t[data-c="' + a + '"]'); if (!node) return;
+      svg.appendChild(node);
+      let f = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); f.setAttribute('r', 20); f.setAttribute('fill', 'rgba(255,255,255,.55)'); f.setAttribute('stroke', '#4a0f18'); f.setAttribute('stroke-width', 3); svg.appendChild(f);
+      f.setAttribute('cx', ax + 50); f.setAttribute('cy', ay + 50); await wait(350);
+      await tween(650, function (k) { let x = ax + (bx - ax) * k, y = ay + (by - ay) * k; node.setAttribute('transform', 'translate(' + (x + 7) + ' ' + (y + 7) + ') scale(.86)'); f.setAttribute('cx', x + 50); f.setAttribute('cy', y + 50); });
+      if (!alive()) return;
+      cells[b] = abMerge(cells[a], cells[b]); cells[a] = null; draw(); await wait(550);
+    }
+  }
+  // bearMaze: a small maze with its walls and numbered stops, drawn through from 1 to the last number.
+  async function bmDemo(pic, alive, wait) {
+    let path = [0, 4, 8, 12, 13, 9, 5, 1, 2, 6, 10, 14, 15, 11, 7, 3], n = 4, walls = [];
+    for (let a = 0; a < 16; a++) [a + 1, a + 4].forEach(function (b) {
+      if (b > 15 || (b === a + 1 && a % 4 === 3)) return;
+      let ia = path.indexOf(a), ib2 = path.indexOf(b); if (Math.abs(ia - ib2) !== 1 && (a + b) % 3 !== 1) walls.push([a, b]);
+    });
+    let P = { n: n, cp: [0, 9, 10, 3], walls: walls };
+    pic.innerHTML = bmSvg(P, '', false); let svg = pic.querySelector('svg'), pl = svg.querySelector('.bm-pl'), hd = svg.querySelector('.bm-hd');
+    await wait(1000);
+    for (let i = 1; i <= path.length && alive(); i++) {
+      let p = path.slice(0, i);
+      pl.setAttribute('points', p.map(function (c) { return (c % n * 10 + 5) + ',' + (Math.floor(c / n) * 10 + 5); }).join(' '));
+      let c = p[i - 1]; hd.setAttribute('cx', c % n * 10 + 5); hd.setAttribute('cy', Math.floor(c / n) * 10 + 5);
+      svg.querySelectorAll('.bm-cp').forEach(function (g) { g.classList.toggle('hit', p.indexOf(+g.getAttribute('data-c')) >= 0); });
+      await wait(420);
+    }
+  }
+  // ineBear8: a small puzzle, its three words found one after another and dropped into the slots.
+  async function ibDemo(pic, sl, alive, wait) {
+    let grid = 'scams.real.medk.tric.....', words = [[0, 1, 6, 7, 2, 3], [11, 12, 13, 8, 9, 4], [16, 17, 18, 19, 14]], P = { n: 5, grid: grid, lens: [6, 6, 5] }, found = [];
+    let show = function (live) { pic.innerHTML = ibSvg(P, found.concat(live ? [live] : []), false); sl.innerHTML = ibSlotsHtml(P, found); };
+    show(); await wait(1000);
+    for (let w = 0; w < words.length && alive(); w++) {
+      for (let i = 2; i <= words[w].length && alive(); i++) { show(words[w].slice(0, i)); await wait(420); }
+      found.push(words[w]); show(); await wait(800);
+    }
   }
 
 
