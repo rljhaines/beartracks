@@ -967,6 +967,25 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 #ib-notice { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; background: #ffffff; border: 1px solid #d9bfc3; border-radius: 10px; padding: 18px 22px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.3); color: #4a0f18; max-width: 86vw; }
 #ib-notice p { margin: 0 0 12px; }
 #ib-notice button { margin: 0 4px; min-height: 44px; min-width: 44px; }
+#ab-game { position: fixed; inset: 0; z-index: 6; background: #ffffff; color: #4a0f18; overflow: hidden; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); font-family: Georgia, "Times New Roman", serif; }
+#ab-game[hidden] { display: none; }
+#ab-msg { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 0; right: 0; text-align: center; font-size: 14px; pointer-events: none; z-index: 9; }
+#abp { position: relative; flex: 1; min-height: 0; padding: 8px; box-sizing: border-box; --ibcw: 300px; }
+#abp, #abp * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#abp .ib-wrap svg.ab-bd { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); touch-action: none; display: block; }
+#abp .ab-t { cursor: grab; }
+.ab-ctl { flex: none; display: flex; justify-content: space-around; align-items: center; min-height: 44px; font-style: italic; font-size: 17px; }
+.ab-ctl a { min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center; text-decoration: underline; }
+.ab-stats { flex: 1; overflow: auto; padding: 8px 6px; font-size: 17px; }
+.ab-sr { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.25); }
+.ab-sh { margin-top: 14px; font-style: italic; opacity: .85; }
+#bt-tut { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; font-family: Georgia, "Times New Roman", serif; }
+.bt-tut-in { position: relative; width: min(100%, 420px); max-height: 100%; overflow: auto; background: #7a1f2b; color: #ffffff; border: 1px solid #4a0f18; border-radius: 14px; padding: 12px 18px 20px; box-sizing: border-box; }
+.ibp-ft span a, .bmp-ft span a { max-width: none; overflow: visible; }
+.bt-tut-in h2 { margin: 8px 0 8px; font-size: 22px; font-weight: 400; font-style: italic; text-align: center; }
+.bt-tut-in p { margin: 12px 0 0; font-size: 16px; line-height: 1.4; }
+.bt-tut-x { color: #ffffff; text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; font-style: italic; }
+.bt-tut-pic svg { width: 100%; height: auto; display: block; }
 #ib-game { position: fixed; inset: 0; z-index: 6; background: #ffffff; color: #4a0f18; overflow: hidden; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); font-family: Georgia, "Times New Roman", serif; }
 #ib-game[hidden] { display: none; }
 #ib-msg { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 0; right: 0; text-align: center; font-size: 14px; pointer-events: none; z-index: 9; }
@@ -5524,7 +5543,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   //               render(), flip(down), leaveMark(gid), leaveUnmark(gid), created(response, name) (remember the group just made), allowed() (optional)
   //   its push    pushSync(all, gid): tell this game's groups the device's push address (the on/off switch itself is the Foyer's)
   // The game calls btEntering(id) when its screen opens; the shared parts handle everything else.
-  const BT_FOYER_GAMES = ['groupWords', 'bearMaze', 'bearDance', 'ineBear8', 'bearBattle', 'bearClimb', 'bearComb', 'bearCat'];
+  const BT_FOYER_GAMES = ['groupWords', 'bearMaze', 'bearDance', 'ineBear8', 'bearBattle', 'bearClimb', 'bearComb', 'addaBear'];
   const btGame = {}, btGames = [];
   let btPickId = null, btNewFrom = '';   // btNewFrom: 'foyer' when the group-start was reached from the Foyer, so backing out returns there
   function btRegister(G) { btGame[G.id] = G; btGames.push(G); }
@@ -5735,7 +5754,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (G.allowed && !G.allowed()) return;
     if (G.shown()) { btFoyerHide(); return; }   // that game's card is already on screen under the Foyer
     btFoyerHide();
-    if (!(await G.launch())) btNewGroup(G.id, 'foyer');
+    if (!(await G.launch(true))) btNewGroup(G.id, 'foyer');
   }
   // Opening the app on a phone goes to the group used last, in whichever game; with no groups at all, the Foyer.
   async function btPhoneLaunch() {
@@ -7012,7 +7031,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       let same = shown.day === me.day, time = it.score != null && same ? it.score : shown.time;
       return top(it.name) + wrapOf(same && P && shown.path ? bmSvg(P, shown.path, false) : '<div class="bm-nb">' + (time != null ? bmFmt(time) : '') + '</div>') + '<div class="bmp-slim"><span>' + bmEsc(shown.day || '') + '</span><span>' + (time != null ? 'solved in ' + bmFmt(time) : 'not solved') + '</span></div>';
     }
-    return top(me.name) + wrapOf(P ? bmSvg(P, '', true) : '<div class="bm-nb">&hellip;</div>') + '<div class="bmp-slim"><span>' + bmEsc(me.day || '') + (me.canNewDay ? ' &nbsp;<a href="#" data-a="newmaze">new maze</a>' : '') + '</span><span class="bm-clk" id="bm-clk"></span></div>';
+    return top('').replace('<span></span>', '<span><a href="#" data-a="tut">tutorial</a></span>') + wrapOf(P ? bmSvg(P, '', true) : '<div class="bm-nb">&hellip;</div>') + '<div class="bmp-slim"><span>' + bmEsc(me.day || '') + (me.canNewDay ? ' &nbsp;<a href="#" data-a="newmaze">new maze</a>' : '') + '</span><span class="bm-clk" id="bm-clk"></span></div>';
   }
   function bmpRender() {
     let st = bm.st; if (!st || !$('bmp')) return;
@@ -7077,6 +7096,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       e.preventDefault(); let act = a.getAttribute('data-a');
       if (act === 'card') { bm.pv = 'face'; bm.pt = null; bmpRender(); bmpFlip(false); }
       else if (act === 'back') bmpFlip(true);
+      else if (act === 'tut') btTutorial('bm');
       else if (act === 'groups') { bm.pv = 'groups'; bm.pt = null; bm.pgh = {}; bmpRender(); bmpFlip(false); btGroupsLoad('bm'); }
       else if (act === 'newgroup') btNewGroup('bm');
       else if (act === 'foyer') btFoyer();
@@ -7546,7 +7566,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       let body = same && P && ws.length ? ibSvg(P, ws, false) : '<div class="ib-nb">' + (time != null ? ibFmt(time) : '') + '</div>';
       return top(it.name) + wrapOf(body) + (same && P && ws.length ? ibSlotsHtml(P, ws) : '') + '<div class="ibp-slim"><span>' + ibEsc(shown.day || '') + '</span><span>' + (time != null ? 'solved in ' + ibFmt(time) : 'not solved') + '</span></div>';
     }
-    return top(me.name) + wrapOf(P ? ibSvg(P, me.found || [], true) : '<div class="ib-nb">&hellip;</div>') + '<div class="ib-cur" id="ib-cur"></div>' + (P ? ibSlotsHtml(P, me.found || []) : '') + '<div class="ibp-slim"><span>' + ibEsc(me.day || '') + (me.canNewDay ? ' &nbsp;<a href="#" data-a="newpuz">new puzzle</a>' : '') + '</span><span class="ib-clk" id="ib-clk"></span></div>';
+    return top('').replace('<span></span>', '<span><a href="#" data-a="tut">tutorial</a></span>') + wrapOf(P ? ibSvg(P, me.found || [], true) : '<div class="ib-nb">&hellip;</div>') + '<div class="ib-cur" id="ib-cur"></div>' + (P ? ibSlotsHtml(P, me.found || []) : '') + '<div class="ibp-slim"><span>' + ibEsc(me.day || '') + (me.canNewDay ? ' &nbsp;<a href="#" data-a="newpuz">new puzzle</a>' : '') + '</span><span class="ib-clk" id="ib-clk"></span></div>';
   }
   function ibpRender() {
     let st = ib.st; if (!st || !$('ibp')) return;
@@ -7598,6 +7618,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       e.preventDefault(); let act = a.getAttribute('data-a');
       if (act === 'card') { ib.pv = 'face'; ib.pt = null; ibpRender(); ibpFlip(false); }
       else if (act === 'back') ibpFlip(true);
+      else if (act === 'tut') btTutorial('ib');
       else if (act === 'groups') { ib.pv = 'groups'; ib.pt = null; ib.pgh = {}; ibpRender(); ibpFlip(false); btGroupsLoad('ib'); }
       else if (act === 'newgroup') btNewGroup('ib');
       else if (act === 'foyer') btFoyer();
@@ -7647,6 +7668,270 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     shown: function () { let g = $('ib-game'); return !!(g && !g.hidden && ib.gid); }
   });
   // ================= END ineBear8 MODULE =================
+
+  // ================= addaBear MODULE (a daily 4x4 merge puzzle; played alone on this device, no server) =================
+  // Drag a paw onto a touching paw with the same number and they become one paw with the sum; the paw you moved leaves an empty space and nothing slides.
+  // A "+N" paw adds N to any number it is dropped on (or that is dropped on it), a "x N" paw multiplies it; each is used up by the one merge.  One paw left wins.
+  // The day's board is built backwards from one paw (so it can always be won) by a seeded generator, and checked by the same search that gives hints.
+  const AB_EPOCH = Date.UTC(2026, 10, 16);   // a Monday, like the other daily games
+  const AB_COL = ['#86c2cc', '#2e8aa8', '#e68a82', '#c94a3c', '#e0a33a', '#8c6bb1', '#3f9b6a', '#1f5f8b', '#b5527f', '#6b4a2f', '#2b4a63', '#111111'];   // Wordage's four bonus colours, then more
+  const AB_DARKTXT = { 0: 1, 2: 1, 4: 1 };
+  const AB_PLAN = [   // by weekday, Monday first: how many number paws and which modifier paws
+    { n: 7, m: [] }, { n: 8, m: [] }, { n: 8, m: ['+'] }, { n: 9, m: ['+'] }, { n: 9, m: ['x'] }, { n: 10, m: ['+', 'x'] }, { n: 11, m: ['+', 'x'] }];
+  const AB_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  let ab = { gid: null, token: null, seat: null, st: null, pv: 'face', pt: null, pgl: null, pgh: {}, pdown: false, day: '', idx: 0, cells: [], start: [], hist: [], acc: 0, hints: 0, done: false, secs: null, sel: null, hl: null, drag: null, tick: null, last: 0, msgT: null };
+  function abDayStr() { let d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function abDayIdx(s) { let p = s.split('-').map(Number); return Math.floor((Date.UTC(p[0], p[1] - 1, p[2]) - AB_EPOCH) / 86400000); }
+  function abRng(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function abNb(c) { let r = Math.floor(c / 4), q = c % 4, o = []; if (r > 0) o.push(c - 4); if (r < 3) o.push(c + 4); if (q > 0) o.push(c - 1); if (q < 3) o.push(c + 1); return o; }
+  function abMerge(A, B) {   // the paw left on B's space when A is dropped on B, or null
+    if (!A || !B) return null;
+    if (A.k === 'n' && B.k === 'n') return A.v === B.v ? { k: 'n', v: A.v * 2 } : null;
+    let w = A.k !== 'n' ? A : B, nn = A.k !== 'n' ? B : A;
+    if (w.k !== 'n' && nn.k !== 'n') return null;
+    return { k: 'n', v: w.k === '+' ? nn.v + w.v : nn.v * w.v };
+  }
+  function abKey(cells) { return cells.map(function (t) { return t ? t.k + t.v : '.'; }).join(','); }
+  // Finds a way to one paw: a list of [from, to], or null (also null when the search is cut off).
+  function abSolve(cells) {
+    let bad = new Set(), nodes = 0, cap = 400000;
+    function go(cs, left) {
+      if (left === 1) return [];
+      let key = abKey(cs); if (bad.has(key)) return null;
+      if (++nodes > cap) return null;
+      for (let a = 0; a < 16; a++) {
+        if (!cs[a]) continue;
+        let nb = abNb(a);
+        for (let j = 0; j < nb.length; j++) {
+          let b = nb[j], r = cs[b] && abMerge(cs[a], cs[b]); if (!r) continue;
+          let nx = cs.slice(); nx[b] = r; nx[a] = null;
+          let rest = go(nx, left - 1); if (rest) { rest.unshift([a, b]); return rest; }
+        }
+      }
+      bad.add(key); return null;
+    }
+    return go(cells, cells.filter(Boolean).length);
+  }
+  function abGen(idx) {
+    let w = ((idx % 7) + 7) % 7, plan = AB_PLAN[w], total = plan.n + plan.m.length, steps = total - 1;
+    for (let att = 0; att < 400; att++) {
+      let rnd = abRng(idx * 7919 + att * 104729 + 12345), pick = function (a) { return a[Math.floor(rnd() * a.length)]; };
+      let cells = new Array(16).fill(null), roots = w >= 4 ? [32, 48, 64, 96] : [16, 32, 64];
+      cells[Math.floor(rnd() * 16)] = { k: 'n', v: pick(roots) };
+      let wl = plan.m.slice(), ok = true;
+      for (let s = 0; s < steps && ok; s++) {
+        let left = steps - s, useW = wl.length && rnd() < wl.length / left * 1.3 || wl.length >= left;
+        let opts = [];
+        for (let c = 0; c < 16; c++) {
+          let t = cells[c]; if (!t || t.k !== 'n') continue;
+          let em = abNb(c).filter(function (x) { return !cells[x]; }); if (!em.length) continue;
+          if (useW) {
+            let kind = wl[0];
+            if (kind === '+') { for (let N = 1; N <= 8; N++) if (t.v > N) opts.push([c, em, { k: '+', v: N }, t.v - N]); }
+            else { [2, 4].forEach(function (N) { if (t.v % N === 0 && t.v / N >= 1) opts.push([c, em, { k: 'x', v: N }, t.v / N]); }); }
+          } else if (t.v % 2 === 0) opts.push([c, em, { k: 'n', v: t.v / 2 }, t.v / 2]);
+        }
+        if (!opts.length) { ok = false; break; }
+        let o = pick(opts), e = pick(o[1]);
+        cells[o[0]] = { k: 'n', v: o[3] }; cells[e] = o[2];
+        if (useW) wl.shift();
+      }
+      if (!ok || wl.length) continue;
+      if (cells.filter(Boolean).length !== total) continue;
+      if (abSolve(cells)) return cells;
+    }
+    return null;
+  }
+  function abLoad() {
+    let day = abDayStr(), saved = null;
+    try { saved = JSON.parse(localStorage.getItem('bt_ab') || 'null'); } catch (e) { }
+    ab.day = day; ab.idx = abDayIdx(day);
+    ab.start = abGen(ab.idx) || [];
+    if (saved && saved.day === day && Array.isArray(saved.cells)) { ab.cells = saved.cells; ab.hist = saved.hist || []; ab.acc = saved.acc || 0; ab.hints = saved.hints || 0; ab.done = !!saved.done; ab.secs = saved.secs == null ? null : saved.secs; }
+    else { ab.cells = JSON.parse(JSON.stringify(ab.start)); ab.hist = []; ab.acc = 0; ab.hints = 0; ab.done = false; ab.secs = null; }
+    ab.sel = null; ab.hl = null; ab.drag = null; ab.pt = null; ab.pv = 'face';
+  }
+  function abSave() { try { localStorage.setItem('bt_ab', JSON.stringify({ day: ab.day, cells: ab.cells, hist: ab.hist, acc: ab.acc, hints: ab.hints, done: ab.done, secs: ab.secs })); } catch (e) { } }
+  function abStats() { try { return JSON.parse(localStorage.getItem('bt_ab_stats') || '{}') || {}; } catch (e) { return {}; } }
+  function abFmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function abMsg(t) { let m = $('ab-msg'); if (!m) return; m.textContent = t; clearTimeout(ab.msgT); ab.msgT = setTimeout(function () { m.textContent = ''; }, 3500); }
+  function abColor(v) { let l = Math.log2(v); return l === Math.floor(l) ? AB_COL[Math.min(11, l)] : '#cbbfae'; }
+  function abDark(v) { let l = Math.log2(v); return l !== Math.floor(l) || AB_DARKTXT[Math.min(11, l)]; }
+  const AB_PAW = '<path d="M 22 70 C 22 54 36 48 50 48 C 64 48 78 54 78 70 C 82 84 70 94 50 94 C 30 94 18 84 22 70 Z"/><circle cx="11" cy="47" r="9"/><circle cx="30" cy="26" r="10"/><circle cx="50" cy="18" r="11"/><circle cx="70" cy="26" r="10"/><circle cx="89" cy="47" r="9"/>';
+  function abTile(c, t, dx, dy) {
+    let x = (c % 4) * 100 + (dx || 0), y = Math.floor(c / 4) * 100 + (dy || 0), wild = t.k !== 'n';
+    let fill = wild ? '#fff6d6' : abColor(t.v), tx = wild ? '#4a0f18' : (abDark(t.v) ? '#16353a' : '#ffffff');
+    let lab = wild ? (t.k === '+' ? '+' : '×') + t.v : String(t.v), fs = lab.length >= 4 ? 22 : lab.length === 3 ? 27 : 33;
+    return '<g class="ab-t" data-c="' + c + '" transform="translate(' + (x + 5) + ' ' + (y + 5) + ') scale(.9)"><g fill="' + fill + '" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">' + AB_PAW + '</g>' +
+      '<text x="50" y="' + (79 + fs / 8) + '" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="700" font-size="' + fs + '" fill="' + tx + '">' + lab + '</text></g>';
+  }
+  function abBoardHtml() {
+    let h = '<svg class="ab-bd" id="ab-bd" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="addaBear board">';
+    for (let c = 0; c < 16; c++) if (!ab.cells[c]) h += '<circle cx="' + ((c % 4) * 100 + 50) + '" cy="' + (Math.floor(c / 4) * 100 + 50) + '" r="7" fill="#ffffff" opacity=".28"/>';
+    ab.cells.forEach(function (t, c) { if (t) h += abTile(c, t); });
+    [ab.sel, ab.hl && ab.hl[0], ab.hl && ab.hl[1]].forEach(function (c, i) {
+      if (c == null) return; h += '<circle class="ab-ring" cx="' + ((c % 4) * 100 + 50) + '" cy="' + (Math.floor(c / 4) * 100 + 50) + '" r="47" fill="none" stroke="#ffffff" stroke-width="' + (i ? 5 : 4) + '" stroke-dasharray="' + (i ? '10 8' : '0') + '"/>';
+    });
+    return h + '</svg>';
+  }
+  function abClock() { return abFmt(ab.done && ab.secs != null ? ab.secs : ab.acc); }
+  function abFaceHtml() {
+    let top = function (left, right) { return '<div class="ibp-ft"><span>' + left + '</span><a href="#" data-a="back">addaBear</a></div>'; };
+    if (ab.pt === 'stats') {
+      let S = abStats(), days = Object.keys(S).sort(), n = days.length, secs = days.map(function (d) { return S[d].secs; }), best = n ? Math.min.apply(null, secs) : null, avg = n ? secs.reduce(function (a, b) { return a + b; }, 0) / n : null;
+      let rows = days.slice(-7).reverse().map(function (d) { return '<div class="ab-sr"><span>' + d + '</span><span>' + abFmt(S[d].secs) + (S[d].hints ? ' &middot; ' + S[d].hints + ' hint' + (S[d].hints > 1 ? 's' : '') : '') + '</span></div>'; }).join('');
+      return top('<a href="#" data-a="card">card</a>') + '<div class="ab-stats"><div class="ab-sr"><span>puzzles solved</span><span>' + n + '</span></div><div class="ab-sr"><span>best time</span><span>' + (best == null ? '-' : abFmt(best)) + '</span></div><div class="ab-sr"><span>average time</span><span>' + (avg == null ? '-' : abFmt(avg)) + '</span></div><div class="ab-sh">last seven</div>' + rows + '</div>';
+    }
+    let w = ((ab.idx % 7) + 7) % 7;
+    return top('<a href="#" data-a="tut">tutorial</a>') + '<div class="ib-wrap">' + (ab.start.length ? abBoardHtml() : '<div class="ib-nb">&hellip;</div>') + '</div>' +
+      '<div class="ab-ctl"><a href="#" data-a="undo">undo</a><a href="#" data-a="hint">hint</a><a href="#" data-a="reset">reset</a></div>' +
+      '<div class="ibp-slim"><span>' + AB_DAYS[w] + ' &middot; ' + ab.day + '</span><span class="ib-clk" id="ab-clk">' + abClock() + '</span></div>';
+  }
+  function abBackHtml() {
+    let pill = function (t) { return '<div class="ibp-nb"><span style="font-size:22px">' + t + '</span></div>'; };
+    let h = '<div class="ibp-top"><a href="#" data-a="foyer">foyer</a><span></span><a href="#" data-a="tut">tutorial</a></div><div class="ibp-rows">';
+    h += '<div class="ibp-row" data-a="card">' + pill('my card') + '</div><div class="ibp-row" data-a="stats">' + pill('my stats') + '</div>';
+    for (let k = 0; k < 4; k++) h += '<div class="ibp-row"></div>';
+    return h + '</div>';
+  }
+  function abRender() {
+    if (!$('abp')) return;
+    if (ab.day !== abDayStr()) { abLoad(); }
+    let f = abFaceHtml(), b = abBackHtml();
+    if (ab.drag && ab.drag.moved) return;   // never rebuild the board under a finger
+    if (f !== ab.phF) { ab.phF = f; $('abp-face').innerHTML = f; }
+    if (b !== ab.phB) { ab.phB = b; $('abp-back').innerHTML = b; }
+    $('abp-card').classList.toggle('down', ab.pdown);
+    abLayout();
+  }
+  function abLayout() { let c = $('abp-card'); if (!c) return; $('abp').style.setProperty('--ibcw', c.clientWidth + 'px'); }
+  function abpFlip(down) { ab.pdown = !!down; let c = $('abp-card'); if (c) c.classList.toggle('down', ab.pdown); }
+  function abBuild() {
+    if ($('ab-game')) return;
+    let g = document.createElement('div'); g.id = 'ab-game'; g.className = 'bt-gamescreen'; g.hidden = true;
+    g.innerHTML = '<div id="ab-msg"></div><div id="abp"><div class="ibp-card down" id="abp-card"><div class="ib-inner"><div class="ib-face ib-front ibp-face" id="abp-face"></div><div class="ib-face ib-back ibp-back" id="abp-back"></div></div></div></div>';
+    document.body.appendChild(g);
+    let p = $('abp');
+    p.addEventListener('click', abpClick);
+    p.addEventListener('pointerdown', abDown); p.addEventListener('pointermove', abMove); p.addEventListener('pointerup', abUp); p.addEventListener('pointercancel', abCancel);
+    addEventListener('resize', abLayout); addEventListener('orientationchange', function () { setTimeout(abLayout, 250); });
+  }
+  function abEnter() {
+    btEntering('ab');
+    hideEntryPage(); $('setup').hidden = true; $('bt-headsup').hidden = true;
+    abBuild(); abLoad(); $('ab-game').hidden = false; ab.pdown = false; ab.phF = ab.phB = '';
+    try { let u = new URL(location.href); u.searchParams.set('kind', 'addabear'); u.searchParams.set('ab', '1'); u.searchParams.delete('gw'); u.searchParams.delete('p'); u.searchParams.delete('invite'); u.searchParams.delete('push'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { }
+    abRender(); abTickStart();
+    return true;
+  }
+  function abClose() { clearInterval(ab.tick); ab.tick = null; abSave(); let g = $('ab-game'); if (g) g.hidden = true; }
+  function abTickStart() {
+    clearInterval(ab.tick); ab.last = Date.now();
+    ab.tick = setInterval(function () {
+      let now = Date.now(), dt = (now - ab.last) / 1000; ab.last = now;
+      let g = $('ab-game'); if (!g || g.hidden || document.hidden) return;
+      if (ab.day !== abDayStr()) { abLoad(); abRender(); return; }
+      if (ab.done || ab.pdown || !ab.start.length || dt > 5) return;
+      ab.acc += dt; let c = $('ab-clk'); if (c) c.textContent = abClock();
+      if (Math.floor(ab.acc) % 5 === 0) abSave();
+    }, 250);
+  }
+  function abLeft() { return ab.cells.filter(Boolean).length; }
+  function abCanMove() { for (let a = 0; a < 16; a++) if (ab.cells[a]) for (let j = 0, nb = abNb(a); j < nb.length; j++) if (ab.cells[nb[j]] && abMerge(ab.cells[a], ab.cells[nb[j]])) return true; return false; }
+  function abDo(a, b) {
+    if (ab.done || a === b || !ab.cells[a] || !ab.cells[b] || abNb(a).indexOf(b) < 0) return false;
+    let r = abMerge(ab.cells[a], ab.cells[b]); if (!r) return false;
+    ab.hist.push(JSON.stringify(ab.cells)); ab.cells[b] = r; ab.cells[a] = null; ab.sel = null; ab.hl = null;
+    if (abLeft() === 1) {
+      ab.done = true; ab.secs = Math.floor(ab.acc);
+      try { let S = abStats(); S[ab.day] = { secs: ab.secs, hints: ab.hints }; localStorage.setItem('bt_ab_stats', JSON.stringify(S)); } catch (e) { }
+    }
+    abSave(); ab.phF = ''; abRender();
+    if (!ab.done && !abCanMove()) abMsg('No merges left - undo or reset.');
+    return true;
+  }
+  function abCellAt(e) {
+    let s = $('ab-bd'); if (!s) return -1; let r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 400, y = (e.clientY - r.top) / r.height * 400;
+    if (x < 0 || y < 0 || x >= 400 || y >= 400) return -1; return Math.floor(y / 100) * 4 + Math.floor(x / 100);
+  }
+  function abDown(e) {
+    let t = e.target.closest && e.target.closest('.ab-t'); if (!t || ab.done) return;
+    ab.drag = { c: +t.getAttribute('data-c'), x: e.clientX, y: e.clientY, moved: false, node: t, id: e.pointerId };
+    try { $('ab-bd').setPointerCapture(e.pointerId); } catch (x) { }
+  }
+  function abMove(e) {
+    let d = ab.drag; if (!d || d.id !== e.pointerId) return;
+    let s = $('ab-bd'), k = 400 / s.getBoundingClientRect().width, dx = (e.clientX - d.x), dy = (e.clientY - d.y);
+    if (!d.moved && Math.hypot(dx, dy) < 8) return;
+    d.moved = true; e.preventDefault();
+    let c = d.c, x = (c % 4) * 100 + dx * k, y = Math.floor(c / 4) * 100 + dy * k;
+    d.node.setAttribute('transform', 'translate(' + (x + 5) + ' ' + (y + 5) + ') scale(.9)'); s.appendChild(d.node);
+  }
+  function abUp(e) {
+    let d = ab.drag; if (!d || d.id !== e.pointerId) return; ab.drag = null;
+    if (d.moved) { let to = abCellAt(e); if (!abDo(d.c, to)) { ab.phF = ''; abRender(); } return; }
+    if (ab.sel == null) ab.sel = d.c; else if (ab.sel === d.c) ab.sel = null; else if (!abDo(ab.sel, d.c)) ab.sel = d.c;
+    ab.phF = ''; abRender();
+  }
+  function abCancel() { ab.drag = null; ab.phF = ''; abRender(); }
+  function abpClick(e) {
+    let a = e.target.closest('[data-a]'); if (!a) return;
+    e.preventDefault(); let act = a.getAttribute('data-a');
+    if (act === 'card') { ab.pt = null; abRender(); abpFlip(false); }
+    else if (act === 'back') abpFlip(true);
+    else if (act === 'foyer') btFoyer();
+    else if (act === 'stats') { ab.pt = 'stats'; abRender(); abpFlip(false); }
+    else if (act === 'tut') btTutorial('ab');
+    else if (act === 'undo') { if (ab.done || !ab.hist.length) return; ab.cells = JSON.parse(ab.hist.pop()); ab.sel = null; ab.hl = null; abSave(); ab.phF = ''; abRender(); }
+    else if (act === 'reset') { if (ab.done) return; ab.cells = JSON.parse(JSON.stringify(ab.start)); ab.hist = []; ab.sel = null; ab.hl = null; abSave(); ab.phF = ''; abRender(); }
+    else if (act === 'hint') {
+      if (ab.done) return;
+      let sol = abSolve(ab.cells); if (!sol || !sol.length) { abMsg('No way through from here - undo or reset.'); return; }
+      ab.hints++; ab.hl = sol[0]; ab.sel = null; abSave(); ab.phF = ''; abRender();
+      setTimeout(function () { ab.hl = null; ab.phF = ''; abRender(); }, 2500);
+    }
+  }
+  btRegister({
+    id: 'ab', label: 'addaBear', kind: 'addabear', q: 'ab', nodlg: 'ab-nodlg', bg: 'ab-bg', st: ab,
+    boot: function () { return abEnter(); }, close: abClose, pushSync: function () { }, afterRegister: function () { },
+    api: async function () { return { s: 404, j: null }; }, tz: IB_TZ, vouch: function () { return null; }, keys: function () { return {}; }, prune: function () { }, use: function () { return abEnter(); }, enter: function () { return abEnter(); },
+    render: abRender, flip: abpFlip, leaveMark: function () { }, leaveUnmark: function () { }, created: function () { }, mine: function () { return null; },
+    launch: async function (fromFoyer) { let last = ''; try { last = localStorage.getItem('bt_phone_last') || ''; } catch (e) { } if (!fromFoyer && last !== 'ab') return false; abEnter(); return true; },
+    shown: function () { let g = $('ab-game'); return !!(g && !g.hidden); }
+  });
+  // ================= END addaBear MODULE =================
+
+  // ================= tutorials (shared by addaBear, bearMaze and ineBear8): a looping picture and a few words =================
+  function btTutorial(kind) {
+    let old = $('bt-tut'); if (old) old.remove();
+    const W = 'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="700" text-anchor="middle"';
+    const paw = function (fill, tx, label, anim) { return '<g>' + anim + '<g fill="' + fill + '" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" transform="scale(.9)">' + AB_PAW + '</g><text x="45" y="72" ' + W + ' font-size="32" fill="' + tx + '">' + label + '</text></g>'; };
+    const loop = function (attr, vals, kt, dur) { return '<animate attributeName="' + attr + '" values="' + vals + '" keyTimes="' + kt + '" dur="' + (dur || 5) + 's" repeatCount="indefinite"/>'; };
+    let title = '', svg = '', text = '';
+    if (kind === 'ab') {
+      title = 'addaBear';
+      svg = '<svg viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg">' +
+        '<g transform="translate(30 30)">' + paw('#2e8aa8', '#fff', '2', '<animateTransform attributeName="transform" type="translate" values="0 0;0 0;140 0;140 0" keyTimes="0;.15;.45;1" dur="5s" repeatCount="indefinite"/>' + loop('opacity', '1;1;1;0;0', '0;.15;.45;.5;1')) + '</g>' +
+        '<g transform="translate(170 30)">' + paw('#2e8aa8', '#fff', '2', loop('opacity', '1;1;0;0', '0;.45;.5;1')) + paw('#e68a82', '#16353a', '4', loop('opacity', '0;0;1;1;0', '0;.45;.5;.95;1')) + '</g>' +
+        '<g transform="translate(310 30)">' + paw('#fff6d6', '#4a0f18', '+3', '') + '</g></svg>';
+      text = 'Drag a paw onto a touching paw with the same number. They add up to one paw, and the space you dragged from is left empty. Nothing slides.<br><br>A <b>+3</b> or <b>×2</b> paw can be dropped on any number, once, and is used up. Keep merging until one paw is left. Undo, hint and reset are under the board.';
+    } else if (kind === 'bm') {
+      title = 'bearMaze';
+      svg = '<svg viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg"><g stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(110 10)"><rect x="0" y="0" width="200" height="140" stroke-width="3"/><path d="M 66 0 V 46 M 133 46 V 140 M 66 93 H 133" stroke-width="5"/>' +
+        '<polyline points="33,23 33,70 100,70 100,23 166,23 166,70 166,117 100,117 33,117" stroke="#e0a33a" stroke-width="9" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;.7;.95;1" dur="6s" repeatCount="indefinite"/></polyline></g>' +
+        '<g ' + W + ' font-size="22" fill="#fff" transform="translate(110 10)"><text x="33" y="30">1</text><text x="166" y="30">2</text><text x="33" y="125">3</text></g></svg>';
+      text = 'Drag one path from <b>1</b> through the numbers in order to the last number. The path must pass through every square once. You cannot cross a wall, not even by swiping across it.';
+    } else {
+      title = 'ineBear8';
+      svg = '<svg viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg"><g transform="translate(110 10)"><polyline points="25,25 25,75 75,75 125,75" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity=".55" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;.6;.95;1" dur="6s" repeatCount="indefinite"/></polyline>' +
+        '<g ' + W + ' font-size="34" fill="#fff"><text x="25" y="37">b</text><text x="75" y="37">t</text><text x="125" y="37">e</text><text x="25" y="87">e</text><text x="75" y="87">a</text><text x="125" y="87">r</text><text x="25" y="137">s</text><text x="75" y="137">o</text><text x="125" y="137">k</text></g></g></svg>';
+      text = 'Drag across touching letters (up, down, left or right) to spell a hidden word. The slots under the board show how long each word is. Every letter belongs to exactly one word.';
+    }
+    let d = document.createElement('div'); d.id = 'bt-tut';
+    d.innerHTML = '<div class="bt-tut-in"><a href="#" class="bt-tut-x" data-x="1">close</a><h2>' + title + '</h2><div class="bt-tut-pic">' + svg + '</div><p>' + text + '</p></div>';
+    d.addEventListener('click', function (e) { e.preventDefault(); if (e.target.closest('[data-x]') || e.target === d) d.remove(); });
+    document.body.appendChild(d);
+  }
 
 
   (async () => {
