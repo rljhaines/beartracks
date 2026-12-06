@@ -8998,7 +8998,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     (async function () {
       while (alive()) {
         if (kind === 'ab') await abDemo(pic, alive, wait, tween);
-        else if (kind === 'dn') await dnDemo(pic, alive, wait);
+        else if (kind === 'dn') await dnDemo(pic, sl, alive, wait);
         else if (kind === 'bm') await bmDemo(pic, alive, wait);
         else await ibDemo(pic, sl, alive, wait);
         await wait(1800);
@@ -9026,21 +9026,24 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       cells[b] = abMerge(cells[a], cells[b]); cells[a] = null; draw(); await wait(550);
     }
   }
-  // bearDance: a fixed example board (made up for the tutorial; it is never a day's puzzle), filled in by the game's own solver, a tap for a nose and two for a claw.
-  async function dnDemo(pic, alive, wait) {
-    let P = { g: '.c.c.n....nn.....cn..cc.......nc....', h: '=.x.=....=...............x....', v: '=.....x=.x...x..........x.....' }, sol = dnSolve(P); if (!sol) return;
-    let cells = Array.apply(null, Array(36)).map(function () { return ''; });
+  // bearDance: a fixed example board (made up for the tutorial; it is never a day's puzzle), filled in the order the rules force the cells, each with its reason; a tap for a nose and two for a claw.
+  async function dnDemo(pic, sl, alive, wait) {
+    let P = { g: '..cn.......cnc.c....cn..c.....c.c...', h: '..x..................=......=.', v: '....x......x.=.......xx.....=.' };
+    let cells = P.g.split('').map(function (x) { return x === '.' ? '' : x; }), shown = cells.map(function (x, i) { return P.g[i] === '.' ? '' : x; });
     let draw = function (at) {
       let x = at == null ? '' : '<circle cx="' + (DN_PAD + (at % 6) * DN_STEP + DN_CELL / 2) + '" cy="' + (DN_PAD + Math.floor(at / 6) * DN_STEP + DN_CELL / 2) + '" r="17" fill="rgba(255,255,255,.55)" stroke="#2b1d16" stroke-width="3"/>';
-      pic.innerHTML = dnBoardSvg(P, cells, false, x);
+      pic.innerHTML = dnBoardSvg(P, shown, false, x);
     };
-    draw(); await wait(1400);
-    for (let i = 0; i < 36 && alive(); i++) {
-      if (P.g[i] !== '.') continue;
-      draw(i); await wait(260); cells[i] = 'n'; draw(i); await wait(260);
-      if (sol[i] === 'c') { cells[i] = 'c'; draw(i); await wait(260); }
+    let say = function (t) { sl.innerHTML = '<div style="min-height:3.2em;text-align:center;font-size:16px;line-height:1.35;margin-top:6px">' + t + '</div>'; };
+    say('Each row and column holds three noses and three claws, never three alike in a row. = means alike, \u00d7 means different.'); draw(); await wait(3200);
+    while (alive()) {
+      let d = dnDeduce(P, cells, true); if (!d) break;
+      say(d.why); draw(d.i); await wait(1500); if (!alive()) return;
+      shown[d.i] = 'n'; draw(d.i); await wait(380);
+      if (d.s === 'c') { shown[d.i] = 'c'; draw(d.i); await wait(380); }
+      cells[d.i] = d.s; await wait(500);
     }
-    draw(); await wait(900);
+    say('Solved - every cell was forced by the rules.'); draw(); await wait(2400);
   }
   // bearMaze: a small maze with its walls and numbered stops, drawn through from 1 to the last number.
   async function bmDemo(pic, alive, wait) {
