@@ -1036,7 +1036,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 .dnp-ft span a { max-width: none; overflow: visible; }
 #dn-game { position: fixed; inset: 0; z-index: 6; background: #ffffff; color: #2b1d16; overflow: hidden; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); font-family: Georgia, "Times New Roman", serif; }
 #dn-game[hidden] { display: none; }
-#dn-msg { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 0; right: 0; text-align: center; font-size: 14px; pointer-events: none; z-index: 9; }
+#dn-msg { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 12px; right: 12px; text-align: center; font-size: 14px; pointer-events: none; z-index: 9; }
 #dnp { position: relative; flex: 1; min-height: 0; padding: 8px; box-sizing: border-box; --dncw: 300px; }
 #dnp, #dnp * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .dnp-card { width: 100%; height: 100%; perspective: 1200px; }
@@ -8383,6 +8383,81 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     }
     return true;
   }
+  // The cell Tango's own rules force next, with the reason (the hint uses it; the worker builds every board so that these rules alone can finish it).
+  function dnDeduce(P, cs, strong) {
+    const sg = (a, b) => {
+      const ra = Math.floor(a / 6), rb = Math.floor(b / 6);
+      return ra === rb ? P.h[ra * 5 + Math.min(a, b) % 6] : P.v[Math.min(ra, rb) * 6 + a % 6];
+    };
+    const opp = (s) => s === "n" ? "c" : "n", nm = (s) => s === "n" ? "nose" : "claw";
+    const nb = (i) => {
+      const r = Math.floor(i / 6), c = i % 6, o = [];
+      if (c > 0) o.push(i - 1);
+      if (c < 5) o.push(i + 1);
+      if (r > 0) o.push(i - 6);
+      if (r < 5) o.push(i + 6);
+      return o;
+    };
+    for (let i = 0; i < 36; i++) {
+      if (!cs[i]) continue;
+      for (const j of nb(i)) {
+        if (cs[j]) continue;
+        const g = sg(i, j);
+        if (g === "=") return { i: j, s: cs[i], why: "An = joins this space to a " + nm(cs[i]) + ", so it is a " + nm(cs[i]) + " too." };
+        if (g === "x") return { i: j, s: opp(cs[i]), why: "An \xD7 joins this space to a " + nm(cs[i]) + ", so it is a " + nm(opp(cs[i])) + "." };
+      }
+    }
+    const lines = [];
+    for (let k = 0; k < 6; k++) {
+      lines.push([0, 1, 2, 3, 4, 5].map((q) => k * 6 + q));
+      lines.push([0, 1, 2, 3, 4, 5].map((q) => q * 6 + k));
+    }
+    for (const L of lines) for (let q = 0; q < 5; q++) {
+      const a = L[q], b = L[q + 1];
+      if (!cs[a] || cs[a] !== cs[b]) continue;
+      if (q > 0 && !cs[L[q - 1]]) return { i: L[q - 1], s: opp(cs[a]), why: "Two " + nm(cs[a]) + "s side by side: no third " + nm(cs[a]) + " in a row, so this is a " + nm(opp(cs[a])) + "." };
+      if (q < 4 && !cs[L[q + 2]]) return { i: L[q + 2], s: opp(cs[a]), why: "Two " + nm(cs[a]) + "s side by side: no third " + nm(cs[a]) + " in a row, so this is a " + nm(opp(cs[a])) + "." };
+    }
+    for (const L of lines) for (let q = 0; q < 4; q++) {
+      const a = L[q], m = L[q + 1], c = L[q + 2];
+      if (cs[a] && cs[a] === cs[c] && !cs[m]) return { i: m, s: opp(cs[a]), why: "A " + nm(cs[a]) + " on each side: a " + nm(cs[a]) + " here would make three in a row, so it is a " + nm(opp(cs[a])) + "." };
+    }
+    for (const L of lines) for (const s of ["n", "c"]) {
+      if (L.filter((i2) => cs[i2] === s).length !== 3) continue;
+      const i = L.find((x) => !cs[x]);
+      if (i !== void 0) return { i, s: opp(s), why: "This line already has its three " + nm(s) + "s, so the rest are " + nm(opp(s)) + "s." };
+    }
+    if (strong) for (const L of lines) {
+      if (L.every((i) => cs[i])) continue;
+      const res = [], t = L.map((i) => cs[i]);
+      const rec = (k) => {
+        if (k === 6) {
+          if (t.filter((x) => x === "n").length !== 3) return;
+          for (let q = 0; q < 4; q++) if (t[q] === t[q + 1] && t[q + 1] === t[q + 2]) return;
+          for (let q = 0; q < 5; q++) {
+            const g = sg(L[q], L[q + 1]);
+            if (g === "=" && t[q] !== t[q + 1] || g === "x" && t[q] === t[q + 1]) return;
+          }
+          res.push(t.slice());
+          return;
+        }
+        if (cs[L[k]]) {
+          rec(k + 1);
+          return;
+        }
+        for (const s of ["n", "c"]) {
+          t[k] = s;
+          rec(k + 1);
+        }
+        t[k] = "";
+      };
+      rec(0);
+      if (res.length) {
+        for (let k = 0; k < 6; k++) if (!cs[L[k]] && res.every((r) => r[k] === res[0][k])) return { i: L[k], s: res[0][k], why: "Only one way to finish this line keeps three of each, no three in a row, and the signs true: this is a " + nm(res[0][k]) + "." };
+      }
+    }
+    return null;
+  }
   function dnSign(P, a, b) { let ra = Math.floor(a / 6), rb = Math.floor(b / 6); return ra === rb ? P.h[ra * 5 + Math.min(a, b) % 6] : P.v[Math.min(ra, rb) * 6 + a % 6]; }
   // The one solution of a board (used for hints and the tutorial; the worker holds the real check).
   function dnSolve(P) {
@@ -8430,7 +8505,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function DN_TZ() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } }
   function dnEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function dnFmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-  function dnMsg(t) { let m = $('dn-msg'); if (!m) return; m.textContent = t; clearTimeout(dnMsgTimer); dnMsgTimer = setTimeout(function () { m.textContent = ''; }, 3500); }
+  function dnMsg(t, ms) { let m = $('dn-msg'); if (!m) return; m.textContent = t; clearTimeout(dnMsgTimer); dnMsgTimer = setTimeout(function () { m.textContent = ''; }, ms || 3500); }
 
   // ---- this device's seats: { gid: { seats: { "0": {token, name} } } } in localStorage "bt_dn" ----
   function dnKeys() { try { return JSON.parse(localStorage.getItem('bt_dn') || '{}') || {}; } catch (e) { return {}; } }
@@ -8703,10 +8778,12 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     else if (act === 'reset') { pl.cells = dnCells(); pl.hist = []; dn.hl = null; dn.ghost = null; }
     else {
       let sol = dnSolve(me.puz); if (!sol) { dnMsg('No hint for this board.'); return; }
-      let full = dnFull(me, pl), bad = -1, empty = -1;
-      for (let i = 0; i < 36; i++) { if (me.puz.g[i] !== '.') continue; if (full[i] && full[i] !== sol[i]) { bad = i; break; } if (!full[i] && empty < 0) empty = i; }
-      let at = bad >= 0 ? bad : empty; if (at < 0) return;
-      dn.hl = at; dn.ghost = bad >= 0 ? '' : sol[at]; clearTimeout(dn.hlT); dn.hlT = setTimeout(function () { dn.hl = null; dn.ghost = null; dn.phF = ''; dnpRender(); }, 2500);
+      let full = dnFull(me, pl), bad = -1, why = '';
+      for (let i = 0; i < 36; i++) if (me.puz.g[i] === '.' && full[i] && full[i] !== sol[i]) { bad = i; break; }
+      let at = -1, sym = '';
+      if (bad >= 0) { at = bad; why = 'This one does not fit - the rules lead to the other symbol here.'; }
+      else { let d = dnDeduce(me.puz, full, true); if (!d) { for (let i = 0; i < 36; i++) if (!full[i]) { d = { i: i, s: sol[i], why: '' }; break; } } if (!d) return; at = d.i; sym = d.s; why = d.why; }
+      dn.hl = at; dn.ghost = sym; clearTimeout(dn.hlT); dn.hlT = setTimeout(function () { dn.hl = null; dn.ghost = null; dn.phF = ''; dnpRender(); }, 4500); if (why) dnMsg(why, 4500);
     }
     dnPlaySave(); dn.phF = ''; dnpRender();
   }
@@ -8928,9 +9005,9 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       }
     })();
   }
-  // addaBear: the board from the example puzzle, played to one paw by the game's own solver, with a finger doing the dragging.
+  // addaBear: a fixed example board with a + paw and a × paw (made up for the tutorial; it is never a day's puzzle), played to one paw by the game's own solver, with a finger doing the dragging.
   async function abDemo(pic, alive, wait, tween) {
-    let T = function (v) { return { k: 'n', v: v }; }, cells = [1, 1, 1, 1, 8, 4, 2, 1, 16, 16, 4, 1, 2, 2, 2, 2].map(T), sol = abSolve(cells) || [];
+    let T = function (v) { return { k: 'n', v: v }; }, cells = [0, 0, 8, 4, 0, 2, 16, 4, 0, 2, 4, 'x4', 2, 2, 7, '+1'].map(function (v) { return !v ? null : typeof v === 'string' ? { k: v[0], v: +v.slice(1) } : T(v); }), sol = abSolve(cells) || [];
     let draw = function (finger) {
       let h = '<svg class="ab-bd" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">';
       for (let c = 0; c < 16; c++) if (!cells[c]) h += '<circle cx="' + ((c % 4) * 100 + 50) + '" cy="' + (Math.floor(c / 4) * 100 + 50) + '" r="7" fill="#ffffff" opacity=".28"/>';
@@ -8949,9 +9026,9 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       cells[b] = abMerge(cells[a], cells[b]); cells[a] = null; draw(); await wait(550);
     }
   }
-  // bearDance: an example board, filled in by the game's own solver, a tap for a nose and two for a claw.
+  // bearDance: a fixed example board (made up for the tutorial; it is never a day's puzzle), filled in by the game's own solver, a tap for a nose and two for a claw.
   async function dnDemo(pic, alive, wait) {
-    let P = { g: 'n..............nc...................', h: '..x...=...=...............=...', v: '..............x.=...x.........' }, sol = dnSolve(P); if (!sol) return;
+    let P = { g: '.c.c.n....nn.....cn..cc.......nc....', h: '=.x.=....=...............x....', v: '=.....x=.x...x..........x.....' }, sol = dnSolve(P); if (!sol) return;
     let cells = Array.apply(null, Array(36)).map(function () { return ''; });
     let draw = function (at) {
       let x = at == null ? '' : '<circle cx="' + (DN_PAD + (at % 6) * DN_STEP + DN_CELL / 2) + '" cy="' + (DN_PAD + Math.floor(at / 6) * DN_STEP + DN_CELL / 2) + '" r="17" fill="rgba(255,255,255,.55)" stroke="#2b1d16" stroke-width="3"/>';
