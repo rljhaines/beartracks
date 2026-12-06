@@ -843,9 +843,9 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 #gwp { display: none; }
 .gw-x { position: absolute; left: calc(var(--gwcw) * .065 + 2px); top: calc(var(--gwcw) * .05 + 2px); width: 30px; height: 30px; padding: 0; margin: 0; background: none; border: 0; border-radius: 6px; color: #f6f0e4; cursor: pointer; z-index: 2; }
 .gw-x[hidden] { display: none; }
-.gw-x::before, .gw-x::after, .gwp-x::before, .gwp-x::after, .btg-gx::before, .btg-gx::after, .bmp-x::before, .bmp-x::after, .ibp-x::before, .ibp-x::after, .abp-x::before, .abp-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 1px; background: currentColor; }
-.gw-x::before, .gwp-x::before, .btg-gx::before, .bmp-x::before, .ibp-x::before, .abp-x::before { transform: translate(-50%, -50%) rotate(45deg); }
-.gw-x::after, .gwp-x::after, .btg-gx::after, .bmp-x::after, .ibp-x::after, .abp-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.gw-x::before, .gw-x::after, .gwp-x::before, .gwp-x::after, .btg-gx::before, .btg-gx::after, .bmp-x::before, .bmp-x::after, .ibp-x::before, .ibp-x::after, .abp-x::before, .abp-x::after, .dnp-x::before, .dnp-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 1px; background: currentColor; }
+.gw-x::before, .gwp-x::before, .btg-gx::before, .bmp-x::before, .ibp-x::before, .abp-x::before, .dnp-x::before { transform: translate(-50%, -50%) rotate(45deg); }
+.gw-x::after, .gwp-x::after, .btg-gx::after, .bmp-x::after, .ibp-x::after, .abp-x::after, .dnp-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
 .gw-x:hover { color: #fff; background: rgba(0,0,0,.18); }
 .gw-x:focus-visible, .gwp-x:focus-visible, .btg-gx:focus-visible { outline: 2px solid #f6f0e4; outline-offset: 1px; }
 .gwp-x { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; margin: 0; background: none; border: 0; border-radius: 22px; color: #2b2620; }
@@ -894,8 +894,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 .gwp-card.down .gwp-face, .gwp-card:not(.down) .gwp-back { pointer-events: none; }
 .gwp-top { position: relative; z-index: 1; flex: none; display: flex; justify-content: space-between; align-items: center; padding: calc(var(--gwcw) * .06) calc(var(--gwcw) * .1) 0; color: #f6f0e4; font-style: italic; font-size: 16px; }
 .gwp-top a { position: relative; color: inherit; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; }
-.gwp-rows::before, .gwp-rows::after, .bmp-rows::before, .bmp-rows::after, .ibp-rows::before, .ibp-rows::after, .abp-rows::before, .abp-rows::after { content: ''; flex: .4 1 0; }   /* the pillboxes keep 90% of their old gaps; the remaining 10% is shared equally above and below them */
-.gwp-rows, .bmp-rows, .ibp-rows, .abp-rows { top: -15.4px; }   /* then lifted so that the space from the top links to the first pillbox equals the space from the last pillbox to the Foyer link (the link texts sit inside 44px boxes) */
+.gwp-rows::before, .gwp-rows::after, .bmp-rows::before, .bmp-rows::after, .ibp-rows::before, .ibp-rows::after, .abp-rows::before, .abp-rows::after, .dnp-rows::before, .dnp-rows::after { content: ''; flex: .4 1 0; }   /* the pillboxes keep 90% of their old gaps; the remaining 10% is shared equally above and below them */
+.gwp-rows, .bmp-rows, .ibp-rows, .abp-rows, .dnp-rows { top: -15.4px; }   /* then lifted so that the space from the top links to the first pillbox equals the space from the last pillbox to the Foyer link (the link texts sit inside 44px boxes) */
 .gwp-rows { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: calc(var(--gwcw) * .08); }
 .gwp-row { position: relative; flex: .9 1 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .gwp-sc { position: absolute; top: 50%; transform: translateY(-50%); right: 22px; font-weight: 400; font-size: 17px; line-height: 1; white-space: nowrap; }
@@ -1027,11 +1027,65 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 .ab-ctl { flex: none; display: flex; justify-content: space-around; align-items: center; min-height: 44px; font-style: italic; font-size: 17px; }
 .ab-ctl a { min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center; text-decoration: underline; }
 #abp .ab-p { cursor: grab; }
+:root { --dn-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 140' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='90' height='140' fill='%235a4033'/%3E%3Crect x='1' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='51' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='51' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='51' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='121' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='121' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='121' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E"); }
+#setup.dn-bg { background: #5a4033 var(--dn-art) center / cover no-repeat; }
+#setup.dn-nodlg .dialog { display: none; }
+#dn-notice { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; background: #ffffff; border: 1px solid #cdbba9; border-radius: 10px; padding: 18px 22px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.3); color: #2b1d16; max-width: 86vw; }
+#dn-notice p { margin: 0 0 12px; }
+#dn-notice button { margin: 0 4px; min-height: 44px; min-width: 44px; }
+.dnp-ft span a { max-width: none; overflow: visible; }
+#dn-game { position: fixed; inset: 0; z-index: 6; background: #ffffff; color: #2b1d16; overflow: hidden; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); font-family: Georgia, "Times New Roman", serif; }
+#dn-game[hidden] { display: none; }
+#dn-msg { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 0; right: 0; text-align: center; font-size: 14px; pointer-events: none; z-index: 9; }
+#dnp { position: relative; flex: 1; min-height: 0; padding: 8px; box-sizing: border-box; --dncw: 300px; }
+#dnp, #dnp * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.dnp-card { width: 100%; height: 100%; perspective: 1200px; }
+.dn-inner { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+.dnp-card.down .dn-inner { transform: rotateY(180deg); }
+.dn-face { position: absolute; inset: 0; box-sizing: border-box; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: calc(var(--dncw) * .05); border: 1px solid #2b1d16; box-shadow: 0 2px 8px rgba(43,29,22,.35); }
+.dn-front { background: #5a4033; color: #ffffff; display: flex; flex-direction: column; align-items: stretch; padding: 4px 8px 6px; font-size: 15px; }
+.dn-front a { color: #ffffff; }
+.dn-back { transform: rotateY(180deg); background: #5a4033 var(--dn-art) center / cover no-repeat; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; }
+.dn-back::before { content: ""; position: absolute; inset: calc(var(--dncw) * .05); border: 2px solid #ffffff; border-radius: calc(var(--dncw) * .03); opacity: .9; pointer-events: none; }
+.dnp-card.down .dnp-face, .dnp-card:not(.down) .dnp-back { pointer-events: none; }
+.dnp-ft { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 10px; font-style: italic; font-size: 15px; flex: none; }
+.dnp-ft span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dnp-ft a { flex: none; max-width: 50%; min-height: 44px; display: flex; align-items: center; text-decoration: underline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dnp-slim { display: flex; justify-content: space-between; align-items: center; min-height: 44px; flex: none; font-style: italic; font-size: 15px; }
+.dnp-slim a { text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
+.dn-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.dn-clk { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 20px; font-style: normal; }
+.dnp-top { position: relative; z-index: 1; flex: none; display: flex; justify-content: space-between; align-items: center; padding: calc(var(--dncw) * .06) calc(var(--dncw) * .1) 0; color: #ffffff; font-style: italic; font-size: 16px; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
+.dnp-top a { position: relative; color: inherit; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; }
+.dnp-top a sup.dnp-un { position: absolute; top: calc(50% - 1.15em); right: -.55em; font-style: inherit; font-size: .8em; line-height: 1; color: #ffffff; font-weight: 700; text-decoration: none; }
+.dnp-rows { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: calc(var(--dncw) * .08); }
+.dnp-row { position: relative; flex: .9 1 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.dnp-sc { position: absolute; top: 50%; transform: translateY(-50%); right: 22px; font-weight: 400; font-size: 17px; line-height: 1; white-space: nowrap; }
+.dnp-sc sup { font-size: .7em; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; }
+.dnp-nb { position: relative; width: 66%; height: 44px; box-sizing: border-box; background: #ffffff; color: #2b1d16; border-radius: 99px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: pre; padding: 0 10px; }
+.dnp-x { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; margin: 0; background: none; border: 0; border-radius: 22px; color: #2b1d16; }
+.dnp-cv { flex: 1; min-height: 0; overflow-y: auto; padding-top: 8px; font-size: 17px; line-height: 1.35; }
+.dnp-cv p { margin: 0 0 .4em; overflow-wrap: anywhere; }
+.dnp-cv p.me b { color: #ffffff; }
+.dnp-cv .cv-a { color: #ffffff; }
+.dnp-cvf { flex: none; display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid rgba(255,255,255,.4); }
+#dnp .dnp-cvf input { flex: 1; min-width: 0; font: inherit; font-size: 16px; border: 0; border-bottom: 2px solid #ffffff; background: transparent; color: #ffffff; outline: none; border-radius: 0; padding: 6px 0; -webkit-user-select: text; user-select: text; }
+#dnp .dnp-cvf input::placeholder { color: #e6d3bf; }
+.dnp-cvf a { flex: none; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; font-style: italic; font-size: 15px; }
+.dnp-sb { flex: 1; min-height: 0; overflow: auto; padding-top: 8px; }
+.dn-svg { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dn-nb { font-size: 3.2em; font-weight: 700; text-align: center; }
+#dnp-back .dnp-top a, #dnp-back .bt-bar a { color: #ffffff; font-weight: 400; text-shadow: none; }   /* the links on the back of an bearDance card are white on maroon */
+.dn-ctl { flex: none; display: flex; justify-content: space-around; align-items: center; min-height: 44px; font-style: italic; font-size: 17px; }
+.dn-ctl a { min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center; text-decoration: underline; }
+/* bearDance: the card face is brown with a beige board */
+.dn-svg .dn-pc { pointer-events: none; }
 #bt-tut { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; font-family: Georgia, "Times New Roman", serif; }
 .bt-tut-in { position: relative; width: min(100%, 420px); max-height: 100%; overflow: auto; background: #7a1f2b; color: #ffffff; border: 1px solid #4a0f18; border-radius: 14px; padding: 12px 18px 20px; box-sizing: border-box; }
 .ibp-ft span a, .bmp-ft span a { max-width: none; overflow: visible; }
 .bt-tut-pic { height: min(78vw, 360px); flex: none; }
 #bt-tut-sl { margin-top: 8px; }
+#bt-tut.tut-dn .bt-tut-in { background: #5a4033; border-color: #2b1d16; }
 .bt-tut-in h2 { margin: 8px 0 8px; font-size: 22px; font-weight: 400; font-style: italic; text-align: center; }
 .bt-tut-in p { margin: 12px 0 0; font-size: 16px; line-height: 1.4; }
 .bt-tut-x { color: #ffffff; text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; font-style: italic; }
@@ -8042,15 +8096,17 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     let s = $('ab-svg'); if (!s) return -1; let r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 400, y = (e.clientY - r.top) / r.height * 400;
     if (x < 0 || y < 0 || x >= 400 || y >= 400) return -1; return Math.floor(y / 100) * 4 + Math.floor(x / 100);
   }
-  function abDown(e) {
-    let t = e.target.closest && e.target.closest('#ab-svg .ab-p'); if (!t || !abCanDraw()) return;
-    e.preventDefault(); ab.drag = { c: +t.getAttribute('data-c'), x: e.clientX, y: e.clientY, moved: false, node: t, id: e.pointerId };
+  function abDown(e) {   // the whole space counts as the paw, not only its painted shapes
+    if (!(e.target.closest && e.target.closest('#ab-svg')) || !abCanDraw()) return;
+    let c = abCellAt(e), pl = abPlay(); if (c < 0 || !pl || !pl.cells[c]) return;
+    let t = $('ab-svg').querySelector('.ab-p[data-c="' + c + '"]'); if (!t) return;
+    e.preventDefault(); ab.drag = { c: c, x: e.clientX, y: e.clientY, moved: false, node: t, id: e.pointerId };
     try { $('ab-svg').setPointerCapture(e.pointerId); } catch (x) { }
   }
   function abMove(e) {
     let d = ab.drag; if (!d || d.id !== e.pointerId) return;
     let s = $('ab-svg'); if (!s) return; let k = 400 / s.getBoundingClientRect().width, dx = e.clientX - d.x, dy = e.clientY - d.y;
-    if (!d.moved && Math.hypot(dx, dy) < 8) return;
+    if (!d.moved && Math.hypot(dx, dy) < 4) return;
     d.moved = true; e.preventDefault();
     let c = d.c, x = (c % 4) * 100 + dx * k, y = Math.floor(c / 4) * 100 + dy * k;
     d.node.setAttribute('transform', 'translate(' + (x + 7) + ' ' + (y + 7) + ') scale(.86)'); s.appendChild(d.node);
@@ -8058,9 +8114,18 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   async function abUp(e) {
     let d = ab.drag; if (!d || d.id !== e.pointerId) return; ab.drag = null;
     if (!abCanDraw()) { ab.phF = ''; abpRender(); return; }
-    if (d.moved) { let to = abCellAt(e); if (!(await abDo(d.c, to))) { ab.phF = ''; abpRender(); } return; }
+    if (d.moved) { if (!(await abDo(d.c, abDropOn(d, e)))) { ab.phF = ''; abpRender(); } return; }
     if (ab.sel == null) ab.sel = d.c; else if (ab.sel === d.c) ab.sel = null; else if (!(await abDo(ab.sel, d.c))) ab.sel = d.c;
     ab.hl = null; ab.phF = ''; abpRender();
+  }
+  // Where a dragged paw lands: of the touching paws it can merge with, the one nearest the finger (within about a space and a half), even if the finger is a little off it.
+  function abDropOn(d, e) {
+    let s = $('ab-svg'), pl = abPlay(); if (!s || !pl) return -1; let r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 400, y = (e.clientY - r.top) / r.height * 400, best = -1, bd = 150;
+    abNb(d.c).forEach(function (n) {
+      if (!pl.cells[n] || !abMerge(pl.cells[d.c], pl.cells[n])) return;
+      let dist = Math.hypot(x - ((n % 4) * 100 + 50), y - (Math.floor(n / 4) * 100 + 50)); if (dist < bd) { bd = dist; best = n; }
+    });
+    return best;
   }
   function abCancel() { ab.drag = null; ab.phF = ''; abpRender(); }
   async function abDo(a, b) {
@@ -8290,10 +8355,563 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   });
   // ================= END addaBear MODULE =================
 
-  // ================= tutorials (shared by addaBear, bearMaze and ineBear8): a looping picture and a few words =================
+  // ================= bearDance MODULE (its own module: its own state, storage, server routes (/dn/) and screens; built like ineBear8 and addaBear) =================
+  // Tango's rules on a 6x6 board of noses and claws: each row and column holds three of each; no three alike in a row or column; "=" between two touching cells means the
+  // same, "x" means different.  Some cells are given.  A tap puts a nose, a second tap a claw, a third clears the cell.
+  const DN_NOSE = '<path d="M 50 12 C 78 12 94 28 94 50 C 94 72 74 88 50 88 C 26 88 6 72 6 50 C 6 28 22 12 50 12 Z" fill="#3b2e27"/><path d="M 24 28 C 36 18 64 18 76 28" fill="none" stroke="#7a6657" stroke-width="3.6" stroke-linecap="round" opacity=".85"/><path d="M 24 44 C 18 48 20 62 32 66 C 41 64 45 54 42 46 C 37 41 30 41 24 44 Z M 76 44 C 82 48 80 62 68 66 C 59 64 55 54 58 46 C 63 41 70 41 76 44 Z" fill="#0b0807"/>';
+  const DN_CLAW = '<g transform="matrix(0 -1 -1 0 100 100)"><path d="M 4 98 C 2 86 4 74 12 68 C 52 64 76 44 86 4 C 90 2 93 4 94 8 C 100 66 74 98 22 99 C 12 99 6 99 4 98 Z" fill="#f58a1f"/><path d="M 18 90 C 52 90 82 72 90 24" fill="none" stroke="#ffb15a" stroke-width="3.6" stroke-linecap="round" opacity=".7"/></g>';
+  const DN_STEP = 60, DN_PAD = 7.5, DN_CELL = 57;
+  // Would symbol s at cell i break a rule, given the cells so far (cs: 'n', 'c' or '')?  P: {g, h, v}.
+  function dnOk(cs, i, s, P) {
+    let r = Math.floor(i / 6), c = i % 6, cr = 0, cc = 0;
+    for (let k = 0; k < 6; k++) { if (k !== c && cs[r * 6 + k] === s) cr++; if (k !== r && cs[k * 6 + c] === s) cc++; }
+    if (cr >= 3 || cc >= 3) return false;
+    let at = function (rr, qq) { return rr < 0 || rr > 5 || qq < 0 || qq > 5 ? '' : cs[rr * 6 + qq]; };
+    let dirs = [[0, 1], [1, 0]];
+    for (let d = 0; d < 2; d++) {
+      let dr = dirs[d][0], dq = dirs[d][1];
+      if (at(r - dr, c - dq) === s && at(r - 2 * dr, c - 2 * dq) === s) return false;
+      if (at(r + dr, c + dq) === s && at(r + 2 * dr, c + 2 * dq) === s) return false;
+      if (at(r - dr, c - dq) === s && at(r + dr, c + dq) === s) return false;
+    }
+    let nbs = [[r, c - 1], [r, c + 1], [r - 1, c], [r + 1, c]];
+    for (let k = 0; k < 4; k++) {
+      let o = at(nbs[k][0], nbs[k][1]); if (!o) continue;
+      let sg = dnSign(P, i, nbs[k][0] * 6 + nbs[k][1]);
+      if (sg === '=' && o !== s) return false;
+      if (sg === 'x' && o === s) return false;
+    }
+    return true;
+  }
+  function dnSign(P, a, b) { let ra = Math.floor(a / 6), rb = Math.floor(b / 6); return ra === rb ? P.h[ra * 5 + Math.min(a, b) % 6] : P.v[Math.min(ra, rb) * 6 + a % 6]; }
+  // The one solution of a board (used for hints and the tutorial; the worker holds the real check).
+  function dnSolve(P) {
+    let cs = P.g.split('').map(function (x) { return x === '.' ? '' : x; }), sol = null;
+    let go = function (i) {
+      if (sol) return; while (i < 36 && cs[i]) i++;
+      if (i === 36) { for (let k = 0; k < 6; k++) { let a = 0, b = 0; for (let q = 0; q < 6; q++) { if (cs[k * 6 + q] === 'n') a++; if (cs[q * 6 + k] === 'n') b++; } if (a !== 3 || b !== 3) return; } sol = cs.join(''); return; }
+      for (const s of ['n', 'c']) { if (dnOk(cs, i, s, P)) { cs[i] = s; go(i + 1); if (sol) return; cs[i] = ''; } }
+    };
+    go(0); return sol;
+  }
+  // Cells and signs that break a rule right now (shown in red).
+  function dnErrors(cs, P) {
+    let bad = {}, badSign = {};
+    for (let i = 0; i < 36; i++) {
+      let s = cs[i]; if (!s) continue; cs[i] = ''; let ok = dnOk(cs, i, s, P); cs[i] = s; if (!ok) bad[i] = 1;
+    }
+    for (let r = 0; r < 6; r++) for (let q = 0; q < 5; q++) { let a = r * 6 + q, b = a + 1, sg = P.h[r * 5 + q]; if (sg !== '.' && cs[a] && cs[b] && ((sg === '=') !== (cs[a] === cs[b]))) { badSign['h' + a] = 1; bad[a] = 1; bad[b] = 1; } }
+    for (let r = 0; r < 5; r++) for (let q = 0; q < 6; q++) { let a = r * 6 + q, b = a + 6, sg = P.v[r * 6 + q]; if (sg !== '.' && cs[a] && cs[b] && ((sg === '=') !== (cs[a] === cs[b]))) { badSign['v' + a] = 1; bad[a] = 1; bad[b] = 1; } }
+    return { cells: bad, signs: badSign };
+  }
+  function dnPiece(s, c, tint) {   // a nose or a claw in cell c
+    let sc = s === 'n' ? .82 : .78, k = DN_CELL * sc / 100, x = DN_PAD + (c % 6) * DN_STEP + DN_CELL * (1 - sc) / 2, y = DN_PAD + Math.floor(c / 6) * DN_STEP + DN_CELL * (1 - sc) / 2;
+    return '<g class="dn-pc" transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') scale(' + k.toFixed(4) + ')"' + (tint ? ' opacity=".4"' : '') + '>' + (s === 'n' ? DN_NOSE : DN_CLAW) + '</g>';
+  }
+  function dnBoardSvg(P, cells, own, extra) {   // cells: 36 entries, 'n', 'c' or ''; the given cells are drawn from P
+    let h = '<svg class="dn-svg" ' + (own ? 'id="dn-svg" ' : '') + 'viewBox="0 0 372 372" data-n="6"><rect width="372" height="372" rx="8" fill="#d9c9a6"/>';
+    let err = own ? dnErrors(cells.map(function (x, i) { return P.g[i] !== '.' ? P.g[i] : x; }), P) : { cells: {}, signs: {} };
+    for (let i = 0; i < 36; i++) {
+      let x = DN_PAD + (i % 6) * DN_STEP, y = DN_PAD + Math.floor(i / 6) * DN_STEP, given = P.g[i] !== '.';
+      h += '<rect x="' + x + '" y="' + y + '" width="' + DN_CELL + '" height="' + DN_CELL + '" rx="4" fill="' + (err.cells[i] ? '#f0b9ad' : given ? '#d3c19b' : '#e7d9bd') + '"/>';
+    }
+    for (let i = 0; i < 36; i++) { let s = P.g[i] !== '.' ? P.g[i] : cells[i]; if (s) h += dnPiece(s, i); }
+    let sg = function (cx, cy, ch, bad) { return '<circle cx="' + cx + '" cy="' + cy + '" r="8.5" fill="' + (bad ? '#e0705c' : '#f6f0e4') + '" stroke="#b7a57f" stroke-width="1.2"/><text x="' + cx + '" y="' + (cy + 4.8) + '" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="700" font-size="14" fill="' + (bad ? '#ffffff' : '#2b1d16') + '">' + (ch === 'x' ? '×' : '=') + '</text>'; };
+    for (let r = 0; r < 6; r++) for (let q = 0; q < 5; q++) { let c = P.h[r * 5 + q]; if (c !== '.') h += sg(DN_PAD + (q + 1) * DN_STEP - 1.5, DN_PAD + r * DN_STEP + DN_CELL / 2, c, err.signs['h' + (r * 6 + q)]); }
+    for (let r = 0; r < 5; r++) for (let q = 0; q < 6; q++) { let c = P.v[r * 6 + q]; if (c !== '.') h += sg(DN_PAD + q * DN_STEP + DN_CELL / 2, DN_PAD + (r + 1) * DN_STEP - 1.5, c, err.signs['v' + (r * 6 + q)]); }
+    return h + (extra || '') + '</svg>';
+  }
+
+  // ================= bearDance MODULE (its own module: its own state, storage, server routes (/dn/) and screens) =================
+  // One Tango-style puzzle a day per player (noses and claws on a 6x6 board), scored by the time it takes (the server keeps the clock). Groups of up to six; the card is one per day per player across all of that player's bearDance groups.
+  let dn = { gid: null, token: null, seat: null, st: null, stAt: 0, stRef: null, shown: {}, poll: null, pdown: true, pv: 'face', pt: null, ptom: null, pgl: null, pgh: {}, pday: null, ch: null, tomKey: '', tomScore: null, phB: '', phF: '', phCv: '', chatSeenAt: null, starting: false, pl: null, sel: null, hl: null, drag: null, sending: false, sendAt: 0 };
+  let dnMsgTimer = null, dnHbAt = 0, dnLFlushing = false, dnPushAll = false;
+  const DN_PHONE = (function () { try { let u = navigator.userAgent || ''; return /iPhone|iPod/.test(u) || window.btAndroidPhone(u); } catch (e) { return false; } })();
+  function DN_TZ() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } }
+  function dnEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function dnFmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function dnMsg(t) { let m = $('dn-msg'); if (!m) return; m.textContent = t; clearTimeout(dnMsgTimer); dnMsgTimer = setTimeout(function () { m.textContent = ''; }, 3500); }
+
+  // ---- this device's seats: { gid: { seats: { "0": {token, name} } } } in localStorage "bt_dn" ----
+  function dnKeys() { try { return JSON.parse(localStorage.getItem('bt_dn') || '{}') || {}; } catch (e) { return {}; } }
+  function dnSeatsOf(gid) { let r = dnKeys()[gid]; return r && r.seats ? r.seats : {}; }
+  function dnSaveKey(gid, token, seat, name) { let k = dnKeys(), v = dnSeatsOf(gid); v[seat] = { token: token, name: name || (v[seat] && v[seat].name) || '' }; k[gid] = { seats: v }; localStorage.setItem('bt_dn', JSON.stringify(k)); }
+  function dnMine(gid) {   // the seat on this device that belongs to the signed-in name (else the first one)
+    let seats = dnSeatsOf(gid), sk = Object.keys(seats), owner = (getOwner() || '').toLowerCase(); if (!sk.length) return null;
+    let m = sk.find(function (n) { return (seats[n].name || '').toLowerCase() === owner; }); if (m === undefined) m = sk[0];
+    return { n: +m, token: seats[m].token, name: seats[m].name || '' };
+  }
+  // Another bearDance group on this device where the same name holds a seat: proof, to the worker, that this seat is the same player (one card a day).
+  function dnVouch(exceptGid, name) {
+    try { let k = dnKeys(), nm = String(name || '').toLowerCase(); if (!nm) return null;
+      for (const gid of Object.keys(k)) { if (gid === exceptGid) continue; let sv = dnSeatsOf(gid); for (const n of Object.keys(sv)) if (String(sv[n].name || '').toLowerCase() === nm && sv[n].token) return { gid: gid, token: sv[n].token }; } } catch (e) { }
+    return null;
+  }
+  function dnTabMap() { try { return JSON.parse(sessionStorage.getItem('bt_dn_tab') || '{}') || {}; } catch (e) { return {}; } }
+  function dnTabRec(gid) { let r = dnTabMap()[gid]; return r && r.token ? r : null; }
+  function dnSetTabSeat(gid, seat, token) { try { let m = dnTabMap(); m[gid] = { seat: seat, token: token }; sessionStorage.setItem('bt_dn_tab', JSON.stringify(m)); } catch (e) { } }
+  // A group that no longer exists (the worker answers 404): forget it on this device.
+  function dnPrune(gid) {
+    try { let k = dnKeys(); delete k[gid]; localStorage.setItem('bt_dn', JSON.stringify(k)); } catch (e) { }
+    try { if (localStorage.getItem('bt_dn_last') === gid) localStorage.removeItem('bt_dn_last'); } catch (e) { }
+    try { let m = dnTabMap(); delete m[gid]; sessionStorage.setItem('bt_dn_tab', JSON.stringify(m)); } catch (e) { }
+    try { setHiddenGame(gid, false); } catch (e) { }
+    dnLeaveDrop(gid);
+  }
+  // Removing a group from your own list (the "x") tells the group you have left, 20 seconds later and only if it is still removed, so Undo costs nothing; offline, it waits for the next chance.
+  function dnLQ() { try { return JSON.parse(localStorage.getItem('bt_dn_leave') || '{}') || {}; } catch (e) { return {}; } }
+  function dnLQSave(q) { try { localStorage.setItem('bt_dn_leave', JSON.stringify(q)); } catch (e) { } }
+  function dnLeaveMark(gid) { let me = dnMine(gid); if (!me) return; let q = dnLQ(); q[gid] = { token: me.token, due: Date.now() + 20000, sent: false }; dnLQSave(q); }
+  async function dnLeaveUnmark(gid) { let q = dnLQ(), e = q[gid]; if (!e) return; delete q[gid]; dnLQSave(q); if (e.sent) { try { await dnApi('POST', 'stay', {}, gid, e.token); } catch (x) { } } }
+  function dnLeaveDrop(gid) { let q = dnLQ(); if (q[gid]) { delete q[gid]; dnLQSave(q); } }
+  async function dnLeaveFlush() {
+    if (dnLFlushing) return; dnLFlushing = true;
+    try {
+      let q = dnLQ();
+      for (const gid of Object.keys(q)) {
+        let e = q[gid]; if (e.sent || e.due > Date.now()) continue;
+        if (!hiddenGames()[gid]) { q = dnLQ(); delete q[gid]; dnLQSave(q); continue; }
+        let r = await dnApi('POST', 'leave', {}, gid, e.token); q = dnLQ();
+        if (r.s === 200 && q[gid]) q[gid].sent = true; else if (r.s === 404 || r.s === 401) delete q[gid];
+        dnLQSave(q);
+      }
+    } catch (e) { }
+    dnLFlushing = false;
+  }
+  setInterval(function () { try { if (!document.hidden) dnLeaveFlush(); } catch (e) { } }, 5000);
+  async function dnApi(method, act, body, gid, token) {
+    gid = gid || dn.gid; token = token === undefined ? dn.token : token;
+    let url = act === 'games' ? API + '/dn/games' : API + '/dn/' + encodeURIComponent(gid) + '/' + act + (method === 'GET' ? '?tz=' + encodeURIComponent(DN_TZ()) : '');
+    let h = {}; if (token) h['X-Seat-Token'] = token; if (body) h['Content-Type'] = 'application/json';
+    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
+    catch (e) { return { s: 0, j: { error: 'offline' } }; }
+  }
+  function dnSetSt(j) { dn.st = j; dn.stAt = Date.now(); }
+
+  // ---- web push (the device's push address is told to each bearDance group; the notification tap opens ?kind=beardance&dn=<gid>) ----
+  function dnPushCan() { return btPushCan(); }
+  function dnPushOn() { return btPushOn(); }
+  function dnB64uBytes(t) { let b = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function dnPushBase() { return location.origin + location.pathname.replace(/[^\/]*$/, ''); }
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) { let d = e.data; if (!d || d.t !== 'open' || d.k !== 'dn' || typeof d.g !== 'string') return; if (!DN_PHONE) return; if (d.g === dn.gid && $('dn-game') && !$('dn-game').hidden) { if (dn.st) { dn.pv = 'face'; dn.pt = null; dnpRender(); dnpFlip(false); } return; } let pk = dnMine(d.g); if (pk) dnUse(d.g, pk.n, pk.token); }); } catch (e) { }
+  async function dnPushSync(all, gid) {
+    if (!dnPushCan() || !dnPushOn()) return false;
+    try {
+      let kr = await fetch(API + '/push/key', { cache: 'no-store' }), key = (await kr.json()).key; if (!key) return false;
+      let reg = await navigator.serviceWorker.register(dnPushBase() + 'sw.js', { scope: dnPushBase() }); await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription(), old = ''; try { old = localStorage.getItem('bt_push_key') || ''; } catch (e) { }
+      if (sub && old !== key) { await sub.unsubscribe(); sub = null; }
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: dnB64uBytes(key) });
+      try { localStorage.setItem('bt_push_key', key); } catch (e) { }
+      let ids = all ? Object.keys(dnKeys()) : (gid ? [gid] : []), j = sub.toJSON();
+      await Promise.all(ids.map(function (g) { let s = dnMine(g); return s && s.token ? dnApi('POST', 'push', { sub: j }, g, s.token) : null; }));
+      if (all) dnPushAll = true;
+      return true;
+    } catch (e) { return false; }
+  }
+  function dnPushHook(gid) { if (!dnPushCan() || !dnPushOn()) return; setTimeout(function () { dnPushSync(!dnPushAll, gid); }, 1500); }
+  // ---- registration, when a bearDance link or new group needs it, continues here ----
+  function dnAfterRegister() { let g = null; try { g = new URLSearchParams(location.search).get('dn'); } catch (e) { } if (g) dnBoot(g); else btSetupShow('dn'); }
+
+  // ---- joining by the shared link ----
+  async function dnBoot(gid) {
+    let owner = getOwner(), seats = dnSeatsOf(gid), tab = dnTabRec(gid);
+    hideEntryPage(); $('bt-headsup').hidden = true;
+    if (!DN_PHONE) {   // bearDance is a phone game: a larger screen says so and offers the Foyer
+      $('setup').hidden = true;
+      return dnNotice('bearDance is played on a phone.', [['to Foyer', function () { dnNoticeClose(); foyerUrl(); showEntryPage(); try { initEntryPaws(); populateEntryGames(); } catch (e) { } }]]);
+    }
+    if (tab) return dnUse(gid, tab.seat, tab.token);                          // this tab already has a seat (e.g. a reload)
+    let mine = dnMine(gid), pushed = false; try { pushed = new URLSearchParams(location.search).get('push') === '1'; } catch (e) { }
+    if (mine && (pushed || (owner && mine.name.toLowerCase() === owner.toLowerCase()))) return dnUse(gid, mine.n, mine.token);   // a tapped notification, or my own seat: straight in
+    if (Object.keys(seats).length) return dnChoose(gid, seats);               // this browser holds some other seat(s): ask which one this tab is
+    if (!owner) { postRegisterTarget = 'beardance'; $('setup').hidden = false; renderBoxes(); return; }
+    return dnJoin(gid, owner, false);
+  }
+  function dnUse(gid, seat, token) {
+    dnPushHook(gid); dn.chatSeenAt = null; dn.st = null; dn.shown = {}; dn.ch = null; dn.gid = gid; dn.token = token; dn.seat = +seat; dn.pv = 'face'; dn.pt = null; dn.pdown = true; dn.ptom = null;
+    dnSetTabSeat(gid, +seat, token); try { setHiddenGame(gid, false); } catch (e) { } dnLeaveUnmark(gid);
+    try { localStorage.setItem('bt_dn_last', gid); } catch (e) { }
+    return dnEnter();
+  }
+  btHand.register('beardance', {
+    current: function () { let gg = $('dn-game'); if (!(gg && !gg.hidden && dn.gid && dn.token)) return null; return { gid: dn.gid, seat: dn.seat, name: (dnSeatsOf(dn.gid)[dn.seat] || {}).name || getOwner() || '', token: dn.token }; },
+    adopt: async function (b) { dnSaveKey(b.gameId, b.token, b.seat, b.name); await dnUse(b.gameId, b.seat, b.token); return ''; }
+  });
+  function dnBackdrop() { dnNoticeClose(); $('setup').hidden = false; $('box-start').hidden = true; $('box-register').hidden = true; $('setup').classList.add('dn-nodlg', 'dn-bg'); }
+  function dnChoose(gid, seats) {
+    dnBackdrop();
+    let b = Object.keys(seats).map(function (n) { return ['Continue as ' + (seats[n].name || ('player ' + (+n + 1))), function () { dnUse(gid, n, seats[n].token); }]; });
+    b.push(['Join as someone else', function () { dnAskName(gid); }]);
+    dnNotice('This browser already holds a seat in this game. Which player is this tab?', b);
+  }
+  function dnAskName(gid) {
+    dnBackdrop();
+    let d = document.createElement('div'); d.id = 'dn-notice';
+    let p = document.createElement('p'); p.textContent = 'Name for the new player (any name, no registration needed):'; d.appendChild(p);
+    let i = document.createElement('input'); i.maxLength = 24; i.autocomplete = 'off'; i.style.cssText = 'display:block;margin:8px auto;font:inherit;font-size:16px;text-align:center'; d.appendChild(i);
+    let go = function () { let n = i.value.trim(); if (n) dnJoin(gid, n, false); else i.focus(); };
+    let ok = document.createElement('button'); ok.textContent = 'Join'; ok.onclick = go; d.appendChild(ok);
+    let bk = document.createElement('button'); bk.textContent = 'Back'; bk.onclick = function () { dnBoot(gid); }; d.appendChild(bk);
+    i.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+    document.body.appendChild(d); setTimeout(function () { i.focus(); }, 50);
+  }
+  async function dnJoin(gid, owner, restore) {
+    dnBackdrop();
+    let r = await dnApi('POST', 'join', { name: owner, tz: DN_TZ(), restore: !!restore, vouch: restore ? undefined : dnVouch(gid, owner) }, gid, null);
+    if (r.s === 200 || r.s === 201) {
+      let tok = r.j.token || ((dnSeatsOf(gid)[r.j.seat] || {}).token);
+      if (r.j.token) dnSaveKey(gid, r.j.token, r.j.seat, owner);
+      return dnUse(gid, r.j.seat, tok);
+    }
+    let back = ['OK', dnLeave];
+    if (r.s === 409 && /taken/.test(r.j.error || '')) {
+      let sv = dnSeatsOf(gid), mine = Object.keys(sv).find(function (n) { return (sv[n].name || '').toLowerCase() === owner.toLowerCase(); });
+      if (mine != null) return dnUse(gid, mine, sv[mine].token);   // this browser already holds that seat: just use it
+      return dnNotice('This game already has a player named ' + owner + '.', [['Restore my seat', function () { dnJoin(gid, owner, true); }], ['Use a different name', function () { dnAskName(gid); }], back]);
+    }
+    if (r.s === 409) return dnNotice('This game is full.', [back]);
+    if (r.s === 404) return dnNotice(restore ? 'No seat with that name was found.' : 'That game was not found.', [back]);
+    dnNotice('Could not join right now. Please try again.', [back]);
+  }
+  function dnNotice(text, buttons) {
+    dnNoticeClose();
+    let d = document.createElement('div'); d.id = 'dn-notice'; let p = document.createElement('p'); p.textContent = text; d.appendChild(p);
+    buttons.forEach(function (b) { let x = document.createElement('button'); x.textContent = b[0]; x.onclick = b[1]; d.appendChild(x); });
+    document.body.appendChild(d);
+  }
+  function dnNoticeClose() { let d = $('dn-notice'); if (d) d.remove(); }
+  function dnClose() {
+    clearInterval(dn.poll); dn.poll = null;
+    try { btLink.close('dn'); } catch (e) { }
+    dn.gid = null; dn.token = null; dn.seat = null; dn.st = null; dn.shown = {}; dn.ch = null; dn.chatSeenAt = null; dn.pl = null; dn.drag = null;
+    let g = $('dn-game'); if (g) g.hidden = true;
+  }
+  function dnLeave() {
+    dnClose(); dnNoticeClose(); $('setup').hidden = true; try { $('setup').classList.remove('dn-nodlg', 'dn-bg'); } catch (e) { }
+    if (DN_PHONE) { btPhoneLaunch().then(function (ok) { if (!ok) btFoyer(); }); return; }
+    foyerUrl(); showEntryPage(); try { initEntryPaws(); } catch (e) { } try { populateEntryGames(); } catch (e) { }
+  }
+
+  // ---- the game screen: one card (back = the players, face = the letter grid) ----
+  function dnBuild() {
+    if ($('dn-game')) return;
+    let g = document.createElement('div'); g.id = 'dn-game'; g.className = 'bt-gamescreen'; g.hidden = true;
+    g.innerHTML = '<div id="dn-msg"></div><div id="dnp"><div class="dnp-card down" id="dnp-card"><div class="dn-inner"><div class="dn-face dn-front dnp-face" id="dnp-face"></div><div class="dn-face dn-back dnp-back" id="dnp-back"></div></div></div></div>';
+    document.body.appendChild(g);
+    let p = $('dnp');
+    p.addEventListener('click', dnpClick);
+    p.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'dnp-cvin') { e.preventDefault(); dnpSendChat(); } });
+    addEventListener('resize', dnpLayout); addEventListener('orientationchange', function () { setTimeout(dnpLayout, 250); });
+  }
+  async function dnEnter(first) {
+    btEntering('dn');
+    hideEntryPage(); $('setup').hidden = true; $('bt-headsup').hidden = true; dnNoticeClose(); try { $('setup').classList.remove('dn-nodlg', 'dn-bg'); } catch (e) { }
+    dnBuild(); $('dn-game').hidden = false;
+    try { let u = new URL(location.href); u.searchParams.set('kind', 'beardance'); u.searchParams.set('dn', dn.gid); u.searchParams.delete('gw'); u.searchParams.delete('p'); u.searchParams.delete('invite'); u.searchParams.delete('push'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { }
+    if (first && first.me) { dnSetSt(first); dnpRender(); }
+    await dnRefresh(); if (!dn.gid) return; dnConnect();
+    clearInterval(dn.poll); dn.poll = setInterval(function () { if (document.hidden) return; if (btLink.isOpen('dn') && Date.now() - dnHbAt < 25000) return; dnRefresh(); }, 30000);   // no look-again while the socket answers
+  }
+  function dnConnect() {
+    try { btLink.open('dn', { url: API.replace(/^http/, 'ws') + '/dn/' + encodeURIComponent(dn.gid) + '/ws', protocols: ['bt.' + dn.token], retryMs: 8000, keep: function () { return !$('dn-game').hidden; }, onopen: function () { dnHbAt = Date.now(); dnRefresh(); }, onmessage: function (ev) { dnHbAt = Date.now(); if (ev && ev.data === '{"t":"hb"}') return; dnRefresh(); } }); } catch (e) { }
+  }
+  setInterval(function () {
+    try {
+      if (document.hidden || !dn.gid || !btLink.isOpen('dn')) return;
+      if (dnHbAt && Date.now() - dnHbAt > 25000) { btLink.drop('dn'); return; }
+      btLink.send('dn', '{"t":"hb"}');
+    } catch (e) { }
+  }, 10000);
+  document.addEventListener('visibilitychange', function () { try { if (!document.hidden && dn.gid && $('dn-game') && !$('dn-game').hidden) { dnHbAt = 0; btLink.send('dn', '{"t":"hb"}'); dnRefresh(); } } catch (e) { } });
+  async function dnRefresh() {
+    if (!dn.gid) return;
+    let r = await dnApi('GET', 'status');
+    if (r.s === 404) { let gone = dn.gid; dnPrune(gone); dnLeave(); return; }
+    if (r.s === 401) { dnMsg('This device does not hold a seat in this game.'); return; }
+    if (r.s !== 200) return;
+    dnSetSt(r.j);
+    Object.keys(dn.shown).forEach(function (n) { let s = r.j.seats.find(function (x) { return String(x.n) === n; }); if (!s || !s.flip || s.day !== dn.shown[n].day) delete dn.shown[n]; });
+    dnpRender(); dnUpgradeShown();
+  }
+  // Once you have finished, cards you flipped for a time only can show the words found.
+  async function dnUpgradeShown() {
+    let st = dn.st; if (!st || st.me.status === 'playing' || dn.upgrading) return;
+    let ns = Object.keys(dn.shown).filter(function (n) { let s = dn.shown[n]; return s && s.sol === undefined; });
+    if (!ns.length) return; dn.upgrading = true;
+    try { for (const n of ns) { let it = st.seats.find(function (x) { return String(x.n) === n; }); if (!it || !it.reveal) continue; let r = await dnApi('POST', 'reveal', { target: +n, tz: DN_TZ() }); if (r.s === 200 && dn.shown[n]) dn.shown[n] = r.j; } } finally { dn.upgrading = false; }
+    dnpRender();
+  }
+  async function dnNewDay() { let r = await dnApi('POST', 'newday', { tz: DN_TZ() }); if (r.s === 200) { dn.ch = null; dnSetSt(r.j); dn.ptom = null; dnpRender(); } else dnRefresh(); }
+
+  // ---- the clock (the server holds t0; this only displays it) ----
+  function dnElapsed(me) { if (!me || !me.t0 || !dn.st) return 0; return Math.max(0, (dn.st.now - me.t0 + (Date.now() - (dn.stAt || Date.now()))) / 1000); }
+  function dnClkText() {
+    let me = dn.st && dn.st.me; if (!me) return '';
+    if (me.status === 'won') return dnFmt(me.score);
+    if (me.status !== 'playing' || me.canNewDay) return '';
+    return me.t0 ? dnFmt(dnElapsed(me)) : '';
+  }
+  setInterval(function () { let c = $('dn-clk'); if (c && dn.st) { let t = dnClkText(); if (c.textContent !== t) c.textContent = t; } }, 500);
+
+  // ---- the board: an SVG of 6x6 spaces; the given cells are fixed, the others take a nose, then a claw, then nothing, with each tap.  "=" and "x" sit on the line between two spaces. ----
+  function dnCells(me) { return Array.apply(null, Array(36)).map(function () { return ''; }); }
+  function dnFull(me, pl) { return me.puz.g.split('').map(function (c, i) { return c !== '.' ? c : (pl && pl.cells[i]) || ''; }); }
+  // This card's board as played on this device (the symbols now and the steps taken), kept so a reload does not lose it; the clock is the server's.
+  function dnPlay() {
+    let me = dn.st && dn.st.me; if (!me || !me.puz) return null;
+    let key = me.day + '|' + String(me.name).toLowerCase();
+    if (!dn.pl || dn.pl.key !== key) {
+      let pl = null; try { let o = JSON.parse(localStorage.getItem('bt_dn_play') || 'null'); if (o && o.key === key && Array.isArray(o.cells) && o.cells.length === 36 && Array.isArray(o.hist)) pl = o; } catch (e) { }
+      dn.pl = pl || { key: key, cells: dnCells(), hist: [] }; dn.sel = null; dn.hl = null;
+    }
+    return dn.pl;
+  }
+  function dnPlaySave() { try { localStorage.setItem('bt_dn_play', JSON.stringify(dn.pl)); } catch (e) { } }
+  function dnCanDraw() { let me = dn.st && dn.st.me; return !!(me && me.puz && me.status === 'playing' && !me.canNewDay && me.t0 > 0 && !dn.pdown && dn.pv === 'face' && dn.pt == null); }
+  function dnCellAt(e) {
+    let s = $('dn-svg'); if (!s) return -1; let r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 372, y = (e.clientY - r.top) / r.height * 372;
+    if (x < 0 || y < 0 || x >= 372 || y >= 372) return -1;
+    let c = Math.min(5, Math.max(0, Math.floor((x - DN_PAD / 2) / DN_STEP))), q = Math.min(5, Math.max(0, Math.floor((y - DN_PAD / 2) / DN_STEP))); return q * 6 + c;
+  }
+  // A tap: nothing -> nose -> claw -> nothing.  The given cells do not change.
+  async function dnTap(e) {
+    if (!dnCanDraw()) return; let me = dn.st.me, pl = dnPlay(), c = dnCellAt(e); if (c < 0 || !pl || me.puz.g[c] !== '.') return;
+    pl.hist.push(pl.cells.join('')); if (pl.hist.length > 400) pl.hist.shift();
+    pl.cells[c] = pl.cells[c] === '' ? 'n' : pl.cells[c] === 'n' ? 'c' : ''; dn.hl = null; dn.ghost = null; dnPlaySave(); dn.phF = ''; dnpRender();
+    if (dnFull(me, pl).every(Boolean)) { if (dnClean(me, pl)) await dnSubmit(); else dnMsg('Red shows what breaks a rule.'); }
+  }
+  function dnClean(me, pl) { let e = dnErrors(dnFull(me, pl), me.puz), k; for (k in e.cells) return false; for (k in e.signs) return false; return true; }
+  function dnBoardOf(me, own, cells, extra) { return dnBoardSvg(me.puz, cells, own, extra); }
+  // One filled grid with no broken rule goes to the worker, which compares it with the day's solution and, if it holds, records the time.
+  async function dnSubmit() {
+    let me = dn.st && dn.st.me, pl = dnPlay(); if (!me || !pl || dn.sending) return; dn.sending = true; dn.sendAt = Date.now();
+    try {
+      let r = await dnApi('POST', 'solve', { cells: dnFull(me, pl).join(''), tz: DN_TZ() });
+      if (r.s === 200 && r.j && r.j.me) { dnSetSt(r.j); dnMsg(r.j.hit ? 'Solved!' : 'That is not today’s solution'); dnpRender(); }
+      else { dnMsg('That could not be sent; trying again'); dnRefresh(); }
+    } finally { dn.sending = false; }
+  }
+  function dnRetry() {
+    let me = dn.st && dn.st.me, pl = dn.pl;
+    if (!me || me.status !== 'playing' || !pl || dn.sending || !me.puz || Date.now() - dn.sendAt < 5000) return;
+    if (dnFull(me, pl).every(Boolean) && dnClean(me, pl)) dnSubmit();
+  }
+  function dnTool(act) {
+    let me = dn.st && dn.st.me, pl = dnPlay(); if (!pl || !dnCanDraw()) return;
+    if (act === 'undo') { if (!pl.hist.length) return; pl.cells = pl.hist.pop().split(''); dn.hl = null; dn.ghost = null; }
+    else if (act === 'reset') { pl.cells = dnCells(); pl.hist = []; dn.hl = null; dn.ghost = null; }
+    else {
+      let sol = dnSolve(me.puz); if (!sol) { dnMsg('No hint for this board.'); return; }
+      let full = dnFull(me, pl), bad = -1, empty = -1;
+      for (let i = 0; i < 36; i++) { if (me.puz.g[i] !== '.') continue; if (full[i] && full[i] !== sol[i]) { bad = i; break; } if (!full[i] && empty < 0) empty = i; }
+      let at = bad >= 0 ? bad : empty; if (at < 0) return;
+      dn.hl = at; dn.ghost = bad >= 0 ? '' : sol[at]; clearTimeout(dn.hlT); dn.hlT = setTimeout(function () { dn.hl = null; dn.ghost = null; dn.phF = ''; dnpRender(); }, 2500);
+    }
+    dnPlaySave(); dn.phF = ''; dnpRender();
+  }
+  function dnHintMark() {   // a ring on the cell the hint is about, with the symbol that belongs there shown faintly (or a cross-out when the cell holds the wrong one)
+    if (dn.hl == null) return ''; let c = dn.hl, x = DN_PAD + (c % 6) * DN_STEP + DN_CELL / 2, y = DN_PAD + Math.floor(c / 6) * DN_STEP + DN_CELL / 2;
+    return (dn.ghost ? dnPiece(dn.ghost, c, true) : '') + '<rect x="' + (x - DN_CELL / 2) + '" y="' + (y - DN_CELL / 2) + '" width="' + DN_CELL + '" height="' + DN_CELL + '" rx="4" fill="none" stroke="#2b1d16" stroke-width="3.2" stroke-dasharray="7 5"/>';
+  }
+
+
+  // The clock starts when the grid is first shown face-up.
+  async function dnMaybeStart() {
+    let me = dn.st && dn.st.me;
+    if (!me || me.status !== 'playing' || me.canNewDay || me.t0 || dn.starting || dn.pdown || dn.pv !== 'face' || dn.pt != null) return;
+    dn.starting = true;
+    try { let r = await dnApi('POST', 'start', { tz: DN_TZ() }); if (r.s === 200) { dnSetSt(r.j); dnpRender(); } } finally { dn.starting = false; }
+  }
+
+  // ---- Bear Bot Tom: his time for your puzzle today (the worker models an average human time; it is fixed for you and the day) ----
+  function dnTomStore() { try { return JSON.parse(localStorage.getItem('bt_dn_tom') || '{}') || {}; } catch (e) { return {}; } }
+  function dnTomSync() {
+    let st = dn.st; if (!st) return; let key = dn.gid + ':' + st.me.day; if (dn.tomKey === key) return;
+    dn.tomKey = key; let v = dnTomStore()[key]; dn.tomScore = (typeof v === 'number') ? v : null;
+  }
+  function dnTomUsed(j) {
+    let st = dn.st; if (!st || !j || typeof j.score !== 'number') return;
+    let key = dn.gid + ':' + st.me.day; dn.tomKey = key; dn.tomScore = j.score;
+    try { let m = dnTomStore(), o = {}; Object.keys(m).forEach(function (k) { if (k.split(':').pop() === st.me.day) o[k] = m[k]; }); o[key] = j.score; localStorage.setItem('bt_dn_tom', JSON.stringify(o)); } catch (e) { }
+  }
+
+  // ---- My Stats (kept on this device, per name) ----
+  function dnStatsKey(name) { return 'bt_dn_stats_' + String(name || '').toLowerCase(); }
+  function dnStatsLoad(name) { try { let a = JSON.parse(localStorage.getItem(dnStatsKey(name)) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function dnStatsRecord(me) {
+    if (!me || !me.day || me.status === 'playing') return;
+    let sc = me.status === 'won' ? String(me.score) : (me.t0 ? 'incomplete' : 'no-show'), a = dnStatsLoad(me.name), k = a.findIndex(function (x) { return x.d === me.day; });
+    if (k >= 0) { if (a[k].s === sc) return; a[k] = { d: me.day, s: sc }; } else a.push({ d: me.day, s: sc });
+    a.sort(function (x, y) { return x.d < y.d ? 1 : x.d > y.d ? -1 : 0; });
+    try { localStorage.setItem(dnStatsKey(me.name), JSON.stringify(a.slice(0, 400))); } catch (e) { }
+  }
+  function dnStatsHtml(me, st) {
+    let rec = dnStatsLoad(me.name).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }), wins = rec.filter(function (r) { return /^\d+$/.test(r.s); });
+    let secs = wins.map(function (r) { return +r.s; }), best = secs.length ? Math.min.apply(null, secs) : null, avg = secs.length ? secs.reduce(function (a, b) { return a + b; }, 0) / secs.length : null;
+    let dn = function (d) { let p = d.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }, cur = 0, run = 0, prev = null;
+    wins.forEach(function (r) { let x = dn(r.d); run = prev !== null && x === prev + 1 ? run + 1 : 1; prev = x; });
+    if (wins.length) { let lastDay = dn(wins[wins.length - 1].d), today = st.today ? dn(st.today) : lastDay; cur = today - lastDay <= 1 ? run : 0; }
+    let recent = wins.slice(-7), top = Math.max.apply(null, secs.concat([1]));
+    return btStatsHtml({ cells: [[wins.length, 'Solved'], [best == null ? '-' : dnFmt(best), 'Best'], [avg == null ? '-' : dnFmt(avg), 'Average'], [cur, 'Streak']], head: 'RECENT TIMES',
+      bars: recent.map(function (r, i) { let p = r.d.split('-'); return { k: (+p[1]) + '/' + (+p[2]), w: Math.max(14, Math.round(+r.s / top * 100)), text: dnFmt(+r.s), hi: i === recent.length - 1 }; }) });
+  }
+
+  // ---- the card ----
+  function dnpFlip(down) { dn.pdown = !!down; let c = $('dnp-card'); if (c) c.classList.toggle('down', dn.pdown); if (!down) setTimeout(dnMaybeStart, 0); }
+  function dnpLabel(it) { return it.lapsed ? (it.noshow ? '∞' : 'dnf') : (it.score != null ? dnFmt(it.score) : ''); }
+  function dnpOthers(st) {
+    let seats = st.seats, ord = st.order.map(function (nm) { return seats.find(function (s) { return s.name === nm; }); }).filter(Boolean);
+    seats.forEach(function (s) { if (ord.indexOf(s) < 0) ord.push(s); });
+    return ord.filter(function (s) { return s.n !== st.me.n; }).slice(0, 5);
+  }
+  function dnpBackHtml(st) {
+    const bp = new BtPills('dnp', dnEsc, st);
+    let pill = function (name, lb, day, html) { return bp.pill(name, lb, day, html); };
+    let gonePill = function (it) { return bp.gone(it); };
+    let un = dnpUnread(st);
+    let h = '<div class="dnp-top"><a href="#" data-a="newgroup">new group</a><a href="#" data-a="chat">chat' + (un ? '<sup class="dnp-un">' + un + '</sup>' : '') + '</a><a href="#" data-a="groups">my groups</a></div><div class="dnp-rows">';
+    let own = st.seats.find(function (s) { return s.n === st.me.n; });
+    h += '<div class="dnp-row" data-a="card">' + pill('my card', own ? dnpLabel(own) : '', own ? own.day : '') + '</div>';
+    let o = dnpOthers(st);
+    for (let k = 0; k < 5; k++) {
+      let it = o[k];
+      if (!it) { h += '<div class="dnp-row"></div>'; continue; }
+      h += '<div class="dnp-row" data-n="' + it.n + '">' + (it.gone ? gonePill(it) : pill(it.name, dnpLabel(it), it.day)) + '</div>';
+    }
+    h += '<div class="dnp-row" data-a="tom">' + pill('Bear Bot Tom', dn.tomScore != null ? dnFmt(dn.tomScore) : '', st.me.day) + '</div>';
+    h += '<div class="dnp-row" data-a="stats">' + pill('My Stats', '') + '</div>';
+    return h + btBackBarHtml() + '</div>';
+  }
+  function dnpFaceHtml(st) {
+    let me = st.me, title = dnEsc(st.title || ''), top = function (left) { return '<div class="dnp-ft"><span>' + dnEsc(left) + '</span><a href="#" data-a="back">' + title + '</a></div>'; };
+    let wrapOf = function (inner) { return '<div class="dn-wrap">' + inner + '</div>'; }, P = me.puz;
+    if (dn.pv === 'groups') return top('') + btGroupsHtml('dn');
+    let t = dn.pt;
+    if (t === 'chat') return top('Convo-Ursidae') + '<div class="dnp-cv" id="dnp-cvlog"></div><div class="dnp-cvf"><input id="dnp-cvin" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="say something" aria-label="Message"><a href="#" data-a="cvsend">send</a></div>';
+    if (t === 'stats') return top('My Stats') + '<div class="dnp-sb">' + dnStatsHtml(me, st) + '</div>';
+    if (t === 'tom' && dn.ptom) return top('Bear Bot Tom') + wrapOf('<div class="dn-nb">' + dnFmt(dn.ptom.score) + '</div>') + '<div class="dnp-slim"><span>' + dnEsc(me.day || '') + '</span><span>solved in ' + dnFmt(dn.ptom.score) + '</span></div>';
+    let it = typeof t === 'number' ? st.seats.find(function (x) { return x.n === t; }) : null, shown = it ? dn.shown[it.n] : null;
+    if (it && shown) {
+      let same = shown.day === me.day, time = it.score != null && same ? it.score : shown.time, sol = typeof shown.sol === 'string' && shown.sol.length === 36 ? shown.sol : '';
+      let body = same && P && sol ? dnBoardSvg(P, sol.split(''), false) : '<div class="dn-nb">' + (time != null ? dnFmt(time) : '') + '</div>';
+      return top(it.name) + wrapOf(body) + '<div class="dnp-slim"><span>' + dnEsc(shown.day || '') + '</span><span>' + (time != null ? 'solved in ' + dnFmt(time) : 'not solved') + '</span></div>';
+    }
+    let pl = P ? dnPlay() : null, won = me.status === 'won', playing = me.status === 'playing' && !me.canNewDay;
+    let cells = won && typeof me.sol === 'string' && me.sol.length === 36 ? me.sol.split('') : (pl ? pl.cells : []);
+    let board = P ? dnBoardSvg(P, cells, playing, playing ? dnHintMark() : '') : '<div class="dn-nb">&hellip;</div>';
+    return top('').replace('<span></span>', '<span><a href="#" data-a="tut">tutorial</a></span>') + wrapOf(board) +
+      (playing && P ? '<div class="dn-ctl"><a href="#" data-a="undo">undo</a><a href="#" data-a="hint">hint</a><a href="#" data-a="reset">reset</a></div>' : '') +
+      '<div class="dnp-slim"><span>' + dnEsc(me.day || '') + (me.canNewDay ? ' &nbsp;<a href="#" data-a="newpuz">new puzzle</a>' : '') + '</span><span class="dn-clk" id="dn-clk">' + dnEsc(dnClkText()) + '</span></div>';
+  }
+
+  function dnpRender() {
+    let st = dn.st; if (!st || !$('dnp')) return;
+    let me = st.me;
+    dnStatsRecord(me); dnTomSync();
+    if (dn.pday !== me.day) { dn.pday = me.day; dn.ptom = null; dn.ch = null; if (dn.pt === 'tom') dn.pt = null; }
+    if (typeof dn.pt === 'number' && !dn.shown[dn.pt]) dn.pt = null;
+    let b = dnpBackHtml(st), f = dnpFaceHtml(st);
+    if (b !== dn.phB) { dn.phB = b; $('dnp-back').innerHTML = b; }
+    if (dn.pv !== 'groups' && dn.pt === 'chat') {   // the shell is built once; messages are filled in without touching the box being typed in
+      if (!$('dnp-cvin')) { dn.phF = f; $('dnp-face').innerHTML = f; dn.phCv = ''; }
+      let ch = st.chat || [], lastAt = ch.length ? ch[ch.length - 1].at : 0, sig = dn.gid + ':' + ch.length + ':' + lastAt;
+      dn.chatSeenAt = lastAt; if (!dn.pdown) { dnpSeenSet(dn.gid, lastAt); let b2 = dnpBackHtml(st); if (b2 !== dn.phB) { dn.phB = b2; $('dnp-back').innerHTML = b2; } }
+      if (sig !== dn.phCv) {
+        dn.phCv = sig; let log = $('dnp-cvlog'); log.innerHTML = '';
+        if (!ch.length) { let p = document.createElement('p'); p.className = 'dim'; p.textContent = 'No messages yet.'; log.appendChild(p); }
+        ch.forEach(function (m) { let p = document.createElement('p'), b = document.createElement('b'); if (m.n === me.n) p.className = 'me'; b.textContent = m.name + ': '; p.appendChild(b); btLinkify(p, btEmoji(m.text)); log.appendChild(p); });
+        log.scrollTop = log.scrollHeight;
+      }
+    } else if (f !== dn.phF) { dn.phF = f; $('dnp-face').innerHTML = f; }
+    $('dnp-card').classList.toggle('down', dn.pdown);
+    dnpLayout(); dnRetry();
+    let c = $('dn-clk'); if (c) c.textContent = dnClkText();
+    if (!dn.pdown) dnMaybeStart();
+  }
+  function dnpLayout() {
+    let c = $('dnp-card'); if (!c || !dn.st) return;
+    $('dnp').style.setProperty('--dncw', c.clientWidth + 'px'); $('dnp').style.setProperty('--btcw', c.clientWidth + 'px');
+    BtPills.fit($('dnp-back'), 'dnp');
+  }
+  // Chat: how many messages from others have come since this group's chat was last on screen (remembered per group on this device).
+  function dnpSeenGet(gid) { try { let v = JSON.parse(localStorage.getItem('bt_dn_seen') || '{}')[gid]; return typeof v === 'number' ? v : null; } catch (e) { return null; } }
+  function dnpSeenSet(gid, at) { try { let m = JSON.parse(localStorage.getItem('bt_dn_seen') || '{}') || {}; if (m[gid] === at) return; m[gid] = at; localStorage.setItem('bt_dn_seen', JSON.stringify(m)); } catch (e) { } }
+  function dnpUnread(st) {
+    let ch = st.chat || [], last = ch.length ? ch[ch.length - 1].at : 0, seen = dnpSeenGet(dn.gid);
+    if (seen === null) { dnpSeenSet(dn.gid, last); return 0; }   // a group opened for the first time starts with nothing unread
+    return ch.filter(function (m) { return m.at > seen && m.name !== st.me.name; }).length;
+  }
+  // A player who has left shows "player seceded"; any player may be removed from the card by the "x" (the worker decides who may).
+  async function dnDropAsk(it) {
+    if (!confirm('Remove ' + it.name + ' from this group?')) return;
+    let r = await dnApi('POST', 'drop', { target: it.n }); if (r.s === 200 && r.j && r.j.me) { dnSetSt(r.j); dnpRender(); } else dnRefresh();
+  }
+  async function dnpClick(e) {
+    if (e.target.closest && e.target.closest('#dn-svg')) { dnTap(e); return; }
+    let dx = e.target.closest('[data-x]'); if (dx) { e.preventDefault(); e.stopPropagation(); let n = +dx.getAttribute('data-x'), it = dn.st && dn.st.seats.find(function (x) { return x.n === n; }); if (it) dnDropAsk(it); return; }
+    if (btGroupsClick(e, 'dn')) return;
+    let a = e.target.closest('[data-a]'), r = e.target.closest('[data-n]');
+    if (a) {
+      e.preventDefault(); let act = a.getAttribute('data-a');
+      if (act === 'card') { dn.pv = 'face'; dn.pt = null; dnpRender(); dnpFlip(false); }
+      else if (act === 'back') dnpFlip(true);
+      else if (act === 'groups') { dn.pv = 'groups'; dn.pt = null; dn.pgh = {}; dnpRender(); dnpFlip(false); btGroupsLoad('dn'); }
+      else if (act === 'newgroup') btNewGroup('dn');
+      else if (act === 'foyer') btFoyer();
+      else if (act === 'tut') btTutorial('dn');
+      else if (act === 'undo' || act === 'reset' || act === 'hint') dnTool(act);
+      else if (act === 'chat') { dn.pv = 'face'; dn.pt = 'chat'; dnpFlip(false); dnpRender(); }
+      else if (act === 'cvsend') dnpSendChat();
+      else if (act === 'newpuz') dnNewDay();
+      else if (act === 'stats') { dn.pv = 'face'; dn.pt = 'stats'; dnpRender(); dnpFlip(false); }
+      else if (act === 'tom') {
+        let r2 = await dnApi('POST', 'tom', {});
+        if (r2.s !== 200 || !r2.j || typeof r2.j.score !== 'number') { dnMsg('Bear Bot Tom could not play'); return; }
+        dn.ptom = r2.j; dnTomUsed(r2.j); dn.pv = 'face'; dn.pt = 'tom'; dnpRender(); dnpFlip(false);
+      }
+      return;
+    }
+    if (r) {
+      let st = dn.st; if (!st) return; let n = +r.getAttribute('data-n'), it = st.seats.find(function (x) { return x.n === n; }); if (!it) return;
+      if (!dn.shown[n]) {
+        if (!it.flip) { dnMsg(it.done ? "You can't flip a player who has moved on to a newer day" : 'That player has not finished yet'); return; }
+        let r3 = await dnApi('POST', it.reveal ? 'reveal' : 'flip', { target: n, tz: DN_TZ() });
+        if (r3.s !== 200) { dnRefresh(); return; }
+        dn.shown[n] = r3.j;
+      }
+      dn.pv = 'face'; dn.pt = n; dnpRender(); dnpFlip(false);
+    }
+  }
+  async function dnpSendChat() {
+    let i = $('dnp-cvin'); if (!i) return; let tx = i.value.trim(); if (!tx) return; i.value = '';
+    let r = await dnApi('POST', 'chat', { text: tx });
+    if (r.s === 200 && r.j && r.j.me) { dnSetSt(r.j); dnpRender(); return; }
+    i.value = tx; dnMsg('That message could not be sent');
+  }
+  // Opening the app on a phone goes to the bearDance group used last.
+  async function dnLaunch() {
+    let ids = Object.keys(dnKeys()), last = null; try { last = localStorage.getItem('bt_dn_last'); } catch (e) { }
+    let hid = hiddenGames(); ids = ids.filter(function (g) { return !hid[g]; });
+    let gid = ids.indexOf(last) >= 0 ? last : ids[ids.length - 1]; if (!gid) return false;
+    let mine = dnMine(gid); if (!mine) return false;
+    hideEntryPage(); await dnUse(gid, mine.n, mine.token); return true;
+  }
+  btRegister({
+    id: 'dn', label: 'bearDance', kind: 'beardance', q: 'dn', nodlg: 'dn-nodlg', bg: 'dn-bg', st: dn,
+    boot: dnBoot, close: dnClose, pushSync: dnPushSync, afterRegister: dnAfterRegister,
+    api: dnApi, tz: DN_TZ, vouch: dnVouch, keys: dnKeys, prune: dnPrune, use: dnUse, enter: dnEnter, render: function () { dnpRender(); }, flip: dnpFlip, leaveMark: dnLeaveMark, leaveUnmark: dnLeaveUnmark, launch: dnLaunch,
+    allowed: function () { if (DN_PHONE) return true; try { message('bearDance is played on a phone.'); } catch (e) { } return false; },
+    created: function (j, owner) { dn.gid = j.gid; dn.token = j.token; dn.seat = 0; dnSaveKey(dn.gid, dn.token, 0, owner); dnSetTabSeat(dn.gid, 0, dn.token); },
+    mine: function (gid) { return dnMine(gid); },
+    shown: function () { let g = $('dn-game'); return !!(g && !g.hidden && dn.gid); }
+  });
+  // ================= END bearDance MODULE =================
+
+  // ================= tutorials (shared by addaBear, bearDance, bearMaze and ineBear8): a looping picture and a few words =================
   function btTutorial(kind) {
     let old = $('bt-tut'); if (old) { old.remove(); }
-    let d = document.createElement('div'); d.id = 'bt-tut';
+    let d = document.createElement('div'); d.id = 'bt-tut'; d.className = 'tut-' + kind;
     d.innerHTML = '<div class="bt-tut-in"><a href="#" class="bt-tut-x" data-x="1">close</a><div class="bt-tut-pic ib-wrap" id="bt-tut-pic"></div><div id="bt-tut-sl"></div></div>';
     d.addEventListener('click', function (e) { e.preventDefault(); if (e.target.closest('[data-x]') || e.target === d) d.remove(); });
     document.body.appendChild(d);
@@ -8303,6 +8921,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     (async function () {
       while (alive()) {
         if (kind === 'ab') await abDemo(pic, alive, wait, tween);
+        else if (kind === 'dn') await dnDemo(pic, alive, wait);
         else if (kind === 'bm') await bmDemo(pic, alive, wait);
         else await ibDemo(pic, sl, alive, wait);
         await wait(1800);
@@ -8329,6 +8948,22 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       if (!alive()) return;
       cells[b] = abMerge(cells[a], cells[b]); cells[a] = null; draw(); await wait(550);
     }
+  }
+  // bearDance: an example board, filled in by the game's own solver, a tap for a nose and two for a claw.
+  async function dnDemo(pic, alive, wait) {
+    let P = { g: 'n..............nc...................', h: '..x...=...=...............=...', v: '..............x.=...x.........' }, sol = dnSolve(P); if (!sol) return;
+    let cells = Array.apply(null, Array(36)).map(function () { return ''; });
+    let draw = function (at) {
+      let x = at == null ? '' : '<circle cx="' + (DN_PAD + (at % 6) * DN_STEP + DN_CELL / 2) + '" cy="' + (DN_PAD + Math.floor(at / 6) * DN_STEP + DN_CELL / 2) + '" r="17" fill="rgba(255,255,255,.55)" stroke="#2b1d16" stroke-width="3"/>';
+      pic.innerHTML = dnBoardSvg(P, cells, false, x);
+    };
+    draw(); await wait(1400);
+    for (let i = 0; i < 36 && alive(); i++) {
+      if (P.g[i] !== '.') continue;
+      draw(i); await wait(260); cells[i] = 'n'; draw(i); await wait(260);
+      if (sol[i] === 'c') { cells[i] = 'c'; draw(i); await wait(260); }
+    }
+    draw(); await wait(900);
   }
   // bearMaze: a small maze with its walls and numbered stops, drawn through from 1 to the last number.
   async function bmDemo(pic, alive, wait) {
