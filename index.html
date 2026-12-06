@@ -843,9 +843,9 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 #gwp { display: none; }
 .gw-x { position: absolute; left: calc(var(--gwcw) * .065 + 2px); top: calc(var(--gwcw) * .05 + 2px); width: 30px; height: 30px; padding: 0; margin: 0; background: none; border: 0; border-radius: 6px; color: #f6f0e4; cursor: pointer; z-index: 2; }
 .gw-x[hidden] { display: none; }
-.gw-x::before, .gw-x::after, .gwp-x::before, .gwp-x::after, .btg-gx::before, .btg-gx::after, .bmp-x::before, .bmp-x::after, .ibp-x::before, .ibp-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 1px; background: currentColor; }
-.gw-x::before, .gwp-x::before, .btg-gx::before, .bmp-x::before, .ibp-x::before { transform: translate(-50%, -50%) rotate(45deg); }
-.gw-x::after, .gwp-x::after, .btg-gx::after, .bmp-x::after, .ibp-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.gw-x::before, .gw-x::after, .gwp-x::before, .gwp-x::after, .btg-gx::before, .btg-gx::after, .bmp-x::before, .bmp-x::after, .ibp-x::before, .ibp-x::after, .abp-x::before, .abp-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 1px; background: currentColor; }
+.gw-x::before, .gwp-x::before, .btg-gx::before, .bmp-x::before, .ibp-x::before, .abp-x::before { transform: translate(-50%, -50%) rotate(45deg); }
+.gw-x::after, .gwp-x::after, .btg-gx::after, .bmp-x::after, .ibp-x::after, .abp-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
 .gw-x:hover { color: #fff; background: rgba(0,0,0,.18); }
 .gw-x:focus-visible, .gwp-x:focus-visible, .btg-gx:focus-visible { outline: 2px solid #f6f0e4; outline-offset: 1px; }
 .gwp-x { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; margin: 0; background: none; border: 0; border-radius: 22px; color: #2b2620; }
@@ -894,8 +894,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 .gwp-card.down .gwp-face, .gwp-card:not(.down) .gwp-back { pointer-events: none; }
 .gwp-top { position: relative; z-index: 1; flex: none; display: flex; justify-content: space-between; align-items: center; padding: calc(var(--gwcw) * .06) calc(var(--gwcw) * .1) 0; color: #f6f0e4; font-style: italic; font-size: 16px; }
 .gwp-top a { position: relative; color: inherit; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; }
-.gwp-rows::before, .gwp-rows::after, .bmp-rows::before, .bmp-rows::after, .ibp-rows::before, .ibp-rows::after { content: ''; flex: .4 1 0; }   /* the pillboxes keep 90% of their old gaps; the remaining 10% is shared equally above and below them */
-.gwp-rows, .bmp-rows, .ibp-rows { top: -15.4px; }   /* then lifted so that the space from the top links to the first pillbox equals the space from the last pillbox to the Foyer link (the link texts sit inside 44px boxes) */
+.gwp-rows::before, .gwp-rows::after, .bmp-rows::before, .bmp-rows::after, .ibp-rows::before, .ibp-rows::after, .abp-rows::before, .abp-rows::after { content: ''; flex: .4 1 0; }   /* the pillboxes keep 90% of their old gaps; the remaining 10% is shared equally above and below them */
+.gwp-rows, .bmp-rows, .ibp-rows, .abp-rows { top: -15.4px; }   /* then lifted so that the space from the top links to the first pillbox equals the space from the last pillbox to the Foyer link (the link texts sit inside 44px boxes) */
 .gwp-rows { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: calc(var(--gwcw) * .08); }
 .gwp-row { position: relative; flex: .9 1 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .gwp-sc { position: absolute; top: 50%; transform: translateY(-50%); right: 22px; font-weight: 400; font-size: 17px; line-height: 1; white-space: nowrap; }
@@ -967,18 +967,66 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 #ib-notice { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; background: #ffffff; border: 1px solid #d9bfc3; border-radius: 10px; padding: 18px 22px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.3); color: #4a0f18; max-width: 86vw; }
 #ib-notice p { margin: 0 0 12px; }
 #ib-notice button { margin: 0 4px; min-height: 44px; min-width: 44px; }
+:root { --ab-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 140' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='90' height='140' fill='%237a1f2b'/%3E%3Crect x='1' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='51' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='51' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='51' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='121' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='121' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='121' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E"); }
+#setup.ab-bg { background: #7a1f2b var(--ab-art) center / cover no-repeat; }
+#setup.ab-nodlg .dialog { display: none; }
+#ab-notice { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; background: #ffffff; border: 1px solid #d9bfc3; border-radius: 10px; padding: 18px 22px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.3); color: #4a0f18; max-width: 86vw; }
+#ab-notice p { margin: 0 0 12px; }
+#ab-notice button { margin: 0 4px; min-height: 44px; min-width: 44px; }
+.abp-ft span a { max-width: none; overflow: visible; }
 #ab-game { position: fixed; inset: 0; z-index: 6; background: #ffffff; color: #4a0f18; overflow: hidden; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); font-family: Georgia, "Times New Roman", serif; }
 #ab-game[hidden] { display: none; }
 #ab-msg { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 0; right: 0; text-align: center; font-size: 14px; pointer-events: none; z-index: 9; }
-#abp { position: relative; flex: 1; min-height: 0; padding: 8px; box-sizing: border-box; --ibcw: 300px; }
+#abp { position: relative; flex: 1; min-height: 0; padding: 8px; box-sizing: border-box; --abcw: 300px; }
 #abp, #abp * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-#abp .ib-wrap svg.ab-bd { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); touch-action: none; display: block; }
-#abp .ab-t { cursor: grab; }
+.abp-card { width: 100%; height: 100%; perspective: 1200px; }
+.ab-inner { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+.abp-card.down .ab-inner { transform: rotateY(180deg); }
+.ab-face { position: absolute; inset: 0; box-sizing: border-box; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: calc(var(--abcw) * .05); border: 1px solid #4a0f18; box-shadow: 0 2px 8px rgba(74,15,24,.35); }
+.ab-front { background: #7a1f2b; color: #ffffff; display: flex; flex-direction: column; align-items: stretch; padding: 4px 8px 6px; font-size: 15px; }
+.ab-front a { color: #ffffff; }
+.ab-back { transform: rotateY(180deg); background: #7a1f2b var(--ab-art) center / cover no-repeat; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; }
+.ab-back::before { content: ""; position: absolute; inset: calc(var(--abcw) * .05); border: 2px solid #ffffff; border-radius: calc(var(--abcw) * .03); opacity: .9; pointer-events: none; }
+.abp-card.down .abp-face, .abp-card:not(.down) .abp-back { pointer-events: none; }
+.abp-ft { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 10px; font-style: italic; font-size: 15px; flex: none; }
+.abp-ft span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.abp-ft a { flex: none; max-width: 50%; min-height: 44px; display: flex; align-items: center; text-decoration: underline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.abp-slim { display: flex; justify-content: space-between; align-items: center; min-height: 44px; flex: none; font-style: italic; font-size: 15px; }
+.abp-slim a { text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
+.ab-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.ab-clk { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 20px; font-style: normal; }
+.abp-top { position: relative; z-index: 1; flex: none; display: flex; justify-content: space-between; align-items: center; padding: calc(var(--abcw) * .06) calc(var(--abcw) * .1) 0; color: #ffffff; font-style: italic; font-size: 16px; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
+.abp-top a { position: relative; color: inherit; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; }
+.abp-top a sup.abp-un { position: absolute; top: calc(50% - 1.15em); right: -.55em; font-style: inherit; font-size: .8em; line-height: 1; color: #ffffff; font-weight: 700; text-decoration: none; }
+.abp-rows { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: calc(var(--abcw) * .08); }
+.abp-row { position: relative; flex: .9 1 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.abp-sc { position: absolute; top: 50%; transform: translateY(-50%); right: 22px; font-weight: 400; font-size: 17px; line-height: 1; white-space: nowrap; }
+.abp-sc sup { font-size: .7em; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; }
+.abp-nb { position: relative; width: 66%; height: 44px; box-sizing: border-box; background: #ffffff; color: #4a0f18; border-radius: 99px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: pre; padding: 0 10px; }
+.abp-x { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; margin: 0; background: none; border: 0; border-radius: 22px; color: #4a0f18; }
+.abp-cv { flex: 1; min-height: 0; overflow-y: auto; padding-top: 8px; font-size: 17px; line-height: 1.35; }
+.abp-cv p { margin: 0 0 .4em; overflow-wrap: anywhere; }
+.abp-cv p.me b { color: #ffffff; }
+.abp-cv .cv-a { color: #ffffff; }
+.abp-cvf { flex: none; display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid rgba(255,255,255,.4); }
+#abp .abp-cvf input { flex: 1; min-width: 0; font: inherit; font-size: 16px; border: 0; border-bottom: 2px solid #ffffff; background: transparent; color: #ffffff; outline: none; border-radius: 0; padding: 6px 0; -webkit-user-select: text; user-select: text; }
+#abp .abp-cvf input::placeholder { color: #e9c6cb; }
+.abp-cvf a { flex: none; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; font-style: italic; font-size: 15px; }
+.abp-sb { flex: 1; min-height: 0; overflow: auto; padding-top: 8px; }
+.ab-svg { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ab-t rect { fill: #96303f; }
+.ab-tb { fill: none; stroke: #000000; stroke-width: 5.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.ab-t { color: #ffffff; }
+.ab-t text { fill: #ffffff; font: 400 5.6px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-anchor: middle; pointer-events: none; }   /* the letters of Wordage's tiles: the same font, weight and lower case, at the same share of the tile */
+.ab-nb { font-size: 3.2em; font-weight: 700; text-align: center; }
+.ab-cur { flex: none; min-height: 28px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 700; font-size: 19px; letter-spacing: .18em; }
+.ab-slots { flex: none; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 6px; min-height: 66px; padding: 2px 0 6px; }
+.ab-sl { background: rgba(255,255,255,.16); color: #ffffff; border-radius: 99px; padding: 3px 11px; font-weight: 700; letter-spacing: .14em; font-size: 15px; min-width: 52px; text-align: center; box-sizing: border-box; }
+.ab-sl.on { background: #ffffff; color: #7a1f2b; }
+#abp-back .abp-top a, #abp-back .bt-bar a { color: #ffffff; font-weight: 400; text-shadow: none; }   /* the links on the back of an addaBear card are white on maroon */
 .ab-ctl { flex: none; display: flex; justify-content: space-around; align-items: center; min-height: 44px; font-style: italic; font-size: 17px; }
 .ab-ctl a { min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center; text-decoration: underline; }
-.ab-stats { flex: 1; overflow: auto; padding: 8px 6px; font-size: 17px; }
-.ab-sr { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.25); }
-.ab-sh { margin-top: 14px; font-style: italic; opacity: .85; }
+#abp .ab-p { cursor: grab; }
 #bt-tut { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; font-family: Georgia, "Times New Roman", serif; }
 .bt-tut-in { position: relative; width: min(100%, 420px); max-height: 100%; overflow: auto; background: #7a1f2b; color: #ffffff; border: 1px solid #4a0f18; border-radius: 14px; padding: 12px 18px 20px; box-sizing: border-box; }
 .ibp-ft span a, .bmp-ft span a { max-width: none; overflow: visible; }
@@ -7671,20 +7719,11 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   });
   // ================= END ineBear8 MODULE =================
 
-  // ================= addaBear MODULE (a daily 4x4 merge puzzle; played alone on this device, no server) =================
-  // Drag a paw onto a touching paw with the same number and they become one paw with the sum; the paw you moved leaves an empty space and nothing slides.
-  // A "+N" paw adds N to any number it is dropped on (or that is dropped on it), a "x N" paw multiplies it; each is used up by the one merge.  One paw left wins.
-  // The day's board is built backwards from one paw (so it can always be won) by a seeded generator, and checked by the same search that gives hints.
-  const AB_EPOCH = Date.UTC(2026, 10, 16);   // a Monday, like the other daily games
+  // ================= addaBear MODULE (its own module: its own state, storage, server routes (/ab/) and screens; built like ineBear8) =================
+  // The board is 4x4 (a space is 100 units); a paw sits on each space that has one.  Drag a paw onto a touching paw of the same number (or tap one, then the other) and
+  // they become one paw with the sum; a +N paw adds N to any number, a x N paw multiplies it, each once.  The moved paw leaves its space empty: nothing slides.  One paw left wins.
   const AB_COL = ['#86c2cc', '#2e8aa8', '#e68a82', '#c94a3c', '#e0a33a', '#8c6bb1', '#3f9b6a', '#1f5f8b', '#b5527f', '#6b4a2f', '#2b4a63', '#111111'];   // Wordage's four bonus colours, then more
   const AB_DARKTXT = { 0: 1, 2: 1, 4: 1 };
-  const AB_PLAN = [   // by weekday, Monday first: how many number paws and which modifier paws
-    { n: 7, m: [] }, { n: 8, m: [] }, { n: 8, m: ['+'] }, { n: 9, m: ['+'] }, { n: 9, m: ['x'] }, { n: 10, m: ['+', 'x'] }, { n: 11, m: ['+', 'x'] }];
-  const AB_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  let ab = { gid: null, token: null, seat: null, st: null, pv: 'face', pt: null, pgl: null, pgh: {}, pdown: false, day: '', idx: 0, cells: [], start: [], hist: [], acc: 0, hints: 0, done: false, secs: null, sel: null, hl: null, drag: null, tick: null, last: 0, msgT: null };
-  function abDayStr() { let d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function abDayIdx(s) { let p = s.split('-').map(Number); return Math.floor((Date.UTC(p[0], p[1] - 1, p[2]) - AB_EPOCH) / 86400000); }
-  function abRng(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function abNb(c) { let r = Math.floor(c / 4), q = c % 4, o = []; if (r > 0) o.push(c - 4); if (r < 3) o.push(c + 4); if (q > 0) o.push(c - 1); if (q < 3) o.push(c + 1); return o; }
   function abMerge(A, B) {   // the paw left on B's space when A is dropped on B, or null
     if (!A || !B) return null;
@@ -7714,49 +7753,6 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     }
     return go(cells, cells.filter(Boolean).length);
   }
-  function abGen(idx) {
-    let w = ((idx % 7) + 7) % 7, plan = AB_PLAN[w], total = plan.n + plan.m.length, steps = total - 1;
-    for (let att = 0; att < 400; att++) {
-      let rnd = abRng(idx * 7919 + att * 104729 + 12345), pick = function (a) { return a[Math.floor(rnd() * a.length)]; };
-      let cells = new Array(16).fill(null), roots = w >= 4 ? [32, 48, 64, 96] : [16, 32, 64];
-      cells[Math.floor(rnd() * 16)] = { k: 'n', v: pick(roots) };
-      let wl = plan.m.slice(), ok = true;
-      for (let s = 0; s < steps && ok; s++) {
-        let left = steps - s, useW = wl.length && rnd() < wl.length / left * 1.3 || wl.length >= left;
-        let opts = [];
-        for (let c = 0; c < 16; c++) {
-          let t = cells[c]; if (!t || t.k !== 'n') continue;
-          let em = abNb(c).filter(function (x) { return !cells[x]; }); if (!em.length) continue;
-          if (useW) {
-            let kind = wl[0];
-            if (kind === '+') { for (let N = 1; N <= 8; N++) if (t.v > N) opts.push([c, em, { k: '+', v: N }, t.v - N]); }
-            else { [2, 4].forEach(function (N) { if (t.v % N === 0 && t.v / N >= 1) opts.push([c, em, { k: 'x', v: N }, t.v / N]); }); }
-          } else if (t.v % 2 === 0) opts.push([c, em, { k: 'n', v: t.v / 2 }, t.v / 2]);
-        }
-        if (!opts.length) { ok = false; break; }
-        let o = pick(opts), e = pick(o[1]);
-        cells[o[0]] = { k: 'n', v: o[3] }; cells[e] = o[2];
-        if (useW) wl.shift();
-      }
-      if (!ok || wl.length) continue;
-      if (cells.filter(Boolean).length !== total) continue;
-      if (abSolve(cells)) return cells;
-    }
-    return null;
-  }
-  function abLoad() {
-    let day = abDayStr(), saved = null;
-    try { saved = JSON.parse(localStorage.getItem('bt_ab') || 'null'); } catch (e) { }
-    ab.day = day; ab.idx = abDayIdx(day);
-    ab.start = abGen(ab.idx) || [];
-    if (saved && saved.day === day && Array.isArray(saved.cells)) { ab.cells = saved.cells; ab.hist = saved.hist || []; ab.acc = saved.acc || 0; ab.hints = saved.hints || 0; ab.done = !!saved.done; ab.secs = saved.secs == null ? null : saved.secs; }
-    else { ab.cells = JSON.parse(JSON.stringify(ab.start)); ab.hist = []; ab.acc = 0; ab.hints = 0; ab.done = false; ab.secs = null; }
-    ab.sel = null; ab.hl = null; ab.drag = null; ab.pt = null; ab.pv = 'face';
-  }
-  function abSave() { try { localStorage.setItem('bt_ab', JSON.stringify({ day: ab.day, cells: ab.cells, hist: ab.hist, acc: ab.acc, hints: ab.hints, done: ab.done, secs: ab.secs })); } catch (e) { } }
-  function abStats() { try { return JSON.parse(localStorage.getItem('bt_ab_stats') || '{}') || {}; } catch (e) { return {}; } }
-  function abFmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-  function abMsg(t) { let m = $('ab-msg'); if (!m) return; m.textContent = t; clearTimeout(ab.msgT); ab.msgT = setTimeout(function () { m.textContent = ''; }, 3500); }
   function abColor(v) { let l = Math.log2(v); return l === Math.floor(l) ? AB_COL[Math.min(11, l)] : '#cbbfae'; }
   function abDark(v) { let l = Math.log2(v); return l !== Math.floor(l) || AB_DARKTXT[Math.min(11, l)]; }
   const AB_PAW = '<circle cx="23" cy="28" r="14"/><circle cx="50" cy="15" r="16"/><circle cx="77" cy="28" r="14"/><path d="M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z"/>';   // the paw Wordage's bonus squares use
@@ -7764,142 +7760,533 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     let x = (c % 4) * 100 + (dx || 0), y = Math.floor(c / 4) * 100 + (dy || 0), wild = t.k !== 'n';
     let fill = wild ? '#fff6d6' : abColor(t.v), tx = wild ? '#4a1f1c' : (abDark(t.v) ? '#16353a' : '#ffffff');
     let lab = wild ? (t.k === '+' ? '+' : '\u00d7') + t.v : String(t.v), fs = lab.length >= 4 ? 22 : lab.length === 3 ? 27 : 33;
-    return '<g class="ab-t" data-c="' + c + '" transform="translate(' + (x + 7) + ' ' + (y + 7) + ') scale(.86)"><g fill="' + fill + '">' + AB_PAW + '</g>' +
+    return '<g class="ab-p" data-c="' + c + '" transform="translate(' + (x + 7) + ' ' + (y + 7) + ') scale(.86)"><g fill="' + fill + '">' + AB_PAW + '</g>' +
       '<text x="50" y="' + (66 + fs * .36) + '" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="700" font-size="' + fs + '" fill="' + tx + '">' + lab + '</text></g>';
   }
-  function abBoardHtml() {
-    let h = '<svg class="ab-bd" id="ab-bd" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="addaBear board">';
-    for (let c = 0; c < 16; c++) if (!ab.cells[c]) h += '<circle cx="' + ((c % 4) * 100 + 50) + '" cy="' + (Math.floor(c / 4) * 100 + 50) + '" r="7" fill="#ffffff" opacity=".28"/>';
-    ab.cells.forEach(function (t, c) { if (t) h += abTile(c, t); });
-    [ab.sel, ab.hl && ab.hl[0], ab.hl && ab.hl[1]].forEach(function (c, i) {
-      if (c == null) return; h += '<circle class="ab-ring" cx="' + ((c % 4) * 100 + 50) + '" cy="' + (Math.floor(c / 4) * 100 + 50) + '" r="47" fill="none" stroke="#ffffff" stroke-width="' + (i ? 5 : 4) + '" stroke-dasharray="' + (i ? '10 8' : '0') + '"/>';
-    });
-    return h + '</svg>';
+
+  // ================= addaBear MODULE (its own module: its own state, storage, server routes (/ab/) and screens) =================
+  // One word puzzle a day per player, scored by the time it takes (the server keeps the clock). Groups of up to six; the card is one per day per player across all of that player's addaBear groups.
+  let ab = { gid: null, token: null, seat: null, st: null, stAt: 0, stRef: null, shown: {}, poll: null, pdown: true, pv: 'face', pt: null, ptom: null, pgl: null, pgh: {}, pday: null, ch: null, tomKey: '', tomScore: null, phB: '', phF: '', phCv: '', chatSeenAt: null, starting: false, pl: null, sel: null, hl: null, drag: null, sending: false, sendAt: 0 };
+  let abMsgTimer = null, abHbAt = 0, abLFlushing = false, abPushAll = false;
+  const AB_PHONE = (function () { try { let u = navigator.userAgent || ''; return /iPhone|iPod/.test(u) || window.btAndroidPhone(u); } catch (e) { return false; } })();
+  function AB_TZ() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } }
+  function abEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function abFmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function abMsg(t) { let m = $('ab-msg'); if (!m) return; m.textContent = t; clearTimeout(abMsgTimer); abMsgTimer = setTimeout(function () { m.textContent = ''; }, 3500); }
+
+  // ---- this device's seats: { gid: { seats: { "0": {token, name} } } } in localStorage "bt_ab" ----
+  function abKeys() { try { return JSON.parse(localStorage.getItem('bt_ab') || '{}') || {}; } catch (e) { return {}; } }
+  function abSeatsOf(gid) { let r = abKeys()[gid]; return r && r.seats ? r.seats : {}; }
+  function abSaveKey(gid, token, seat, name) { let k = abKeys(), v = abSeatsOf(gid); v[seat] = { token: token, name: name || (v[seat] && v[seat].name) || '' }; k[gid] = { seats: v }; localStorage.setItem('bt_ab', JSON.stringify(k)); }
+  function abMine(gid) {   // the seat on this device that belongs to the signed-in name (else the first one)
+    let seats = abSeatsOf(gid), sk = Object.keys(seats), owner = (getOwner() || '').toLowerCase(); if (!sk.length) return null;
+    let m = sk.find(function (n) { return (seats[n].name || '').toLowerCase() === owner; }); if (m === undefined) m = sk[0];
+    return { n: +m, token: seats[m].token, name: seats[m].name || '' };
   }
-  function abClock() { return abFmt(ab.done && ab.secs != null ? ab.secs : ab.acc); }
-  function abFaceHtml() {
-    let top = function (left, right) { return '<div class="ibp-ft"><span>' + left + '</span><a href="#" data-a="back">addaBear</a></div>'; };
-    if (ab.pt === 'stats') {
-      let S = abStats(), days = Object.keys(S).sort(), n = days.length, secs = days.map(function (d) { return S[d].secs; }), best = n ? Math.min.apply(null, secs) : null, avg = n ? secs.reduce(function (a, b) { return a + b; }, 0) / n : null;
-      let rows = days.slice(-7).reverse().map(function (d) { return '<div class="ab-sr"><span>' + d + '</span><span>' + abFmt(S[d].secs) + (S[d].hints ? ' &middot; ' + S[d].hints + ' hint' + (S[d].hints > 1 ? 's' : '') : '') + '</span></div>'; }).join('');
-      return top('<a href="#" data-a="card">card</a>') + '<div class="ab-stats"><div class="ab-sr"><span>puzzles solved</span><span>' + n + '</span></div><div class="ab-sr"><span>best time</span><span>' + (best == null ? '-' : abFmt(best)) + '</span></div><div class="ab-sr"><span>average time</span><span>' + (avg == null ? '-' : abFmt(avg)) + '</span></div><div class="ab-sh">last seven</div>' + rows + '</div>';
+  // Another addaBear group on this device where the same name holds a seat: proof, to the worker, that this seat is the same player (one card a day).
+  function abVouch(exceptGid, name) {
+    try { let k = abKeys(), nm = String(name || '').toLowerCase(); if (!nm) return null;
+      for (const gid of Object.keys(k)) { if (gid === exceptGid) continue; let sv = abSeatsOf(gid); for (const n of Object.keys(sv)) if (String(sv[n].name || '').toLowerCase() === nm && sv[n].token) return { gid: gid, token: sv[n].token }; } } catch (e) { }
+    return null;
+  }
+  function abTabMap() { try { return JSON.parse(sessionStorage.getItem('bt_ab_tab') || '{}') || {}; } catch (e) { return {}; } }
+  function abTabRec(gid) { let r = abTabMap()[gid]; return r && r.token ? r : null; }
+  function abSetTabSeat(gid, seat, token) { try { let m = abTabMap(); m[gid] = { seat: seat, token: token }; sessionStorage.setItem('bt_ab_tab', JSON.stringify(m)); } catch (e) { } }
+  // A group that no longer exists (the worker answers 404): forget it on this device.
+  function abPrune(gid) {
+    try { let k = abKeys(); delete k[gid]; localStorage.setItem('bt_ab', JSON.stringify(k)); } catch (e) { }
+    try { if (localStorage.getItem('bt_ab_last') === gid) localStorage.removeItem('bt_ab_last'); } catch (e) { }
+    try { let m = abTabMap(); delete m[gid]; sessionStorage.setItem('bt_ab_tab', JSON.stringify(m)); } catch (e) { }
+    try { setHiddenGame(gid, false); } catch (e) { }
+    abLeaveDrop(gid);
+  }
+  // Removing a group from your own list (the "x") tells the group you have left, 20 seconds later and only if it is still removed, so Undo costs nothing; offline, it waits for the next chance.
+  function abLQ() { try { return JSON.parse(localStorage.getItem('bt_ab_leave') || '{}') || {}; } catch (e) { return {}; } }
+  function abLQSave(q) { try { localStorage.setItem('bt_ab_leave', JSON.stringify(q)); } catch (e) { } }
+  function abLeaveMark(gid) { let me = abMine(gid); if (!me) return; let q = abLQ(); q[gid] = { token: me.token, due: Date.now() + 20000, sent: false }; abLQSave(q); }
+  async function abLeaveUnmark(gid) { let q = abLQ(), e = q[gid]; if (!e) return; delete q[gid]; abLQSave(q); if (e.sent) { try { await abApi('POST', 'stay', {}, gid, e.token); } catch (x) { } } }
+  function abLeaveDrop(gid) { let q = abLQ(); if (q[gid]) { delete q[gid]; abLQSave(q); } }
+  async function abLeaveFlush() {
+    if (abLFlushing) return; abLFlushing = true;
+    try {
+      let q = abLQ();
+      for (const gid of Object.keys(q)) {
+        let e = q[gid]; if (e.sent || e.due > Date.now()) continue;
+        if (!hiddenGames()[gid]) { q = abLQ(); delete q[gid]; abLQSave(q); continue; }
+        let r = await abApi('POST', 'leave', {}, gid, e.token); q = abLQ();
+        if (r.s === 200 && q[gid]) q[gid].sent = true; else if (r.s === 404 || r.s === 401) delete q[gid];
+        abLQSave(q);
+      }
+    } catch (e) { }
+    abLFlushing = false;
+  }
+  setInterval(function () { try { if (!document.hidden) abLeaveFlush(); } catch (e) { } }, 5000);
+  async function abApi(method, act, body, gid, token) {
+    gid = gid || ab.gid; token = token === undefined ? ab.token : token;
+    let url = act === 'games' ? API + '/ab/games' : API + '/ab/' + encodeURIComponent(gid) + '/' + act + (method === 'GET' ? '?tz=' + encodeURIComponent(AB_TZ()) : '');
+    let h = {}; if (token) h['X-Seat-Token'] = token; if (body) h['Content-Type'] = 'application/json';
+    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
+    catch (e) { return { s: 0, j: { error: 'offline' } }; }
+  }
+  function abSetSt(j) { ab.st = j; ab.stAt = Date.now(); }
+
+  // ---- web push (the device's push address is told to each addaBear group; the notification tap opens ?kind=addabear&ab=<gid>) ----
+  function abPushCan() { return btPushCan(); }
+  function abPushOn() { return btPushOn(); }
+  function abB64uBytes(t) { let b = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function abPushBase() { return location.origin + location.pathname.replace(/[^\/]*$/, ''); }
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) { let d = e.data; if (!d || d.t !== 'open' || d.k !== 'ab' || typeof d.g !== 'string') return; if (!AB_PHONE) return; if (d.g === ab.gid && $('ab-game') && !$('ab-game').hidden) { if (ab.st) { ab.pv = 'face'; ab.pt = null; abpRender(); abpFlip(false); } return; } let pk = abMine(d.g); if (pk) abUse(d.g, pk.n, pk.token); }); } catch (e) { }
+  async function abPushSync(all, gid) {
+    if (!abPushCan() || !abPushOn()) return false;
+    try {
+      let kr = await fetch(API + '/push/key', { cache: 'no-store' }), key = (await kr.json()).key; if (!key) return false;
+      let reg = await navigator.serviceWorker.register(abPushBase() + 'sw.js', { scope: abPushBase() }); await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription(), old = ''; try { old = localStorage.getItem('bt_push_key') || ''; } catch (e) { }
+      if (sub && old !== key) { await sub.unsubscribe(); sub = null; }
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: abB64uBytes(key) });
+      try { localStorage.setItem('bt_push_key', key); } catch (e) { }
+      let ids = all ? Object.keys(abKeys()) : (gid ? [gid] : []), j = sub.toJSON();
+      await Promise.all(ids.map(function (g) { let s = abMine(g); return s && s.token ? abApi('POST', 'push', { sub: j }, g, s.token) : null; }));
+      if (all) abPushAll = true;
+      return true;
+    } catch (e) { return false; }
+  }
+  function abPushHook(gid) { if (!abPushCan() || !abPushOn()) return; setTimeout(function () { abPushSync(!abPushAll, gid); }, 1500); }
+  // ---- registration, when a addaBear link or new group needs it, continues here ----
+  function abAfterRegister() { let g = null; try { g = new URLSearchParams(location.search).get('ab'); } catch (e) { } if (g) abBoot(g); else btSetupShow('ab'); }
+
+  // ---- joining by the shared link ----
+  async function abBoot(gid) {
+    let owner = getOwner(), seats = abSeatsOf(gid), tab = abTabRec(gid);
+    hideEntryPage(); $('bt-headsup').hidden = true;
+    if (!AB_PHONE) {   // addaBear is a phone game: a larger screen says so and offers the Foyer
+      $('setup').hidden = true;
+      return abNotice('addaBear is played on a phone.', [['to Foyer', function () { abNoticeClose(); foyerUrl(); showEntryPage(); try { initEntryPaws(); populateEntryGames(); } catch (e) { } }]]);
     }
-    let w = ((ab.idx % 7) + 7) % 7;
-    return top('<a href="#" data-a="tut">tutorial</a>') + '<div class="ib-wrap">' + (ab.start.length ? abBoardHtml() : '<div class="ib-nb">&hellip;</div>') + '</div>' +
-      '<div class="ab-ctl"><a href="#" data-a="undo">undo</a><a href="#" data-a="hint">hint</a><a href="#" data-a="reset">reset</a></div>' +
-      '<div class="ibp-slim"><span></span><span class="ib-clk" id="ab-clk">' + abClock() + '</span></div>';
+    if (tab) return abUse(gid, tab.seat, tab.token);                          // this tab already has a seat (e.g. a reload)
+    let mine = abMine(gid), pushed = false; try { pushed = new URLSearchParams(location.search).get('push') === '1'; } catch (e) { }
+    if (mine && (pushed || (owner && mine.name.toLowerCase() === owner.toLowerCase()))) return abUse(gid, mine.n, mine.token);   // a tapped notification, or my own seat: straight in
+    if (Object.keys(seats).length) return abChoose(gid, seats);               // this browser holds some other seat(s): ask which one this tab is
+    if (!owner) { postRegisterTarget = 'addabear'; $('setup').hidden = false; renderBoxes(); return; }
+    return abJoin(gid, owner, false);
   }
-  function abBackHtml() {
-    let pill = function (t) { return '<div class="ibp-nb"><span style="font-size:22px">' + t + '</span></div>'; };
-    let h = '<div class="ibp-top"><a href="#" data-a="foyer">foyer</a></div><div class="ibp-rows">';
-    h += '<div class="ibp-row" data-a="card">' + pill('my card') + '</div><div class="ibp-row" data-a="stats">' + pill('my stats') + '</div>';
-    for (let k = 0; k < 4; k++) h += '<div class="ibp-row"></div>';
-    return h + '</div>';
+  function abUse(gid, seat, token) {
+    abPushHook(gid); ab.chatSeenAt = null; ab.st = null; ab.shown = {}; ab.ch = null; ab.gid = gid; ab.token = token; ab.seat = +seat; ab.pv = 'face'; ab.pt = null; ab.pdown = true; ab.ptom = null;
+    abSetTabSeat(gid, +seat, token); try { setHiddenGame(gid, false); } catch (e) { } abLeaveUnmark(gid);
+    try { localStorage.setItem('bt_ab_last', gid); } catch (e) { }
+    return abEnter();
   }
-  function abRender() {
-    if (!$('abp')) return;
-    if (ab.day !== abDayStr()) { abLoad(); }
-    let f = abFaceHtml(), b = abBackHtml();
-    if (ab.drag && ab.drag.moved) return;   // never rebuild the board under a finger
-    if (f !== ab.phF) { ab.phF = f; $('abp-face').innerHTML = f; }
-    if (b !== ab.phB) { ab.phB = b; $('abp-back').innerHTML = b; }
-    $('abp-card').classList.toggle('down', ab.pdown);
-    abLayout();
+  btHand.register('addabear', {
+    current: function () { let gg = $('ab-game'); if (!(gg && !gg.hidden && ab.gid && ab.token)) return null; return { gid: ab.gid, seat: ab.seat, name: (abSeatsOf(ab.gid)[ab.seat] || {}).name || getOwner() || '', token: ab.token }; },
+    adopt: async function (b) { abSaveKey(b.gameId, b.token, b.seat, b.name); await abUse(b.gameId, b.seat, b.token); return ''; }
+  });
+  function abBackdrop() { abNoticeClose(); $('setup').hidden = false; $('box-start').hidden = true; $('box-register').hidden = true; $('setup').classList.add('ab-nodlg', 'ab-bg'); }
+  function abChoose(gid, seats) {
+    abBackdrop();
+    let b = Object.keys(seats).map(function (n) { return ['Continue as ' + (seats[n].name || ('player ' + (+n + 1))), function () { abUse(gid, n, seats[n].token); }]; });
+    b.push(['Join as someone else', function () { abAskName(gid); }]);
+    abNotice('This browser already holds a seat in this game. Which player is this tab?', b);
   }
-  function abLayout() { let c = $('abp-card'); if (!c) return; $('abp').style.setProperty('--ibcw', c.clientWidth + 'px'); }
-  function abpFlip(down) { ab.pdown = !!down; let c = $('abp-card'); if (c) c.classList.toggle('down', ab.pdown); }
+  function abAskName(gid) {
+    abBackdrop();
+    let d = document.createElement('div'); d.id = 'ab-notice';
+    let p = document.createElement('p'); p.textContent = 'Name for the new player (any name, no registration needed):'; d.appendChild(p);
+    let i = document.createElement('input'); i.maxLength = 24; i.autocomplete = 'off'; i.style.cssText = 'display:block;margin:8px auto;font:inherit;font-size:16px;text-align:center'; d.appendChild(i);
+    let go = function () { let n = i.value.trim(); if (n) abJoin(gid, n, false); else i.focus(); };
+    let ok = document.createElement('button'); ok.textContent = 'Join'; ok.onclick = go; d.appendChild(ok);
+    let bk = document.createElement('button'); bk.textContent = 'Back'; bk.onclick = function () { abBoot(gid); }; d.appendChild(bk);
+    i.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+    document.body.appendChild(d); setTimeout(function () { i.focus(); }, 50);
+  }
+  async function abJoin(gid, owner, restore) {
+    abBackdrop();
+    let r = await abApi('POST', 'join', { name: owner, tz: AB_TZ(), restore: !!restore, vouch: restore ? undefined : abVouch(gid, owner) }, gid, null);
+    if (r.s === 200 || r.s === 201) {
+      let tok = r.j.token || ((abSeatsOf(gid)[r.j.seat] || {}).token);
+      if (r.j.token) abSaveKey(gid, r.j.token, r.j.seat, owner);
+      return abUse(gid, r.j.seat, tok);
+    }
+    let back = ['OK', abLeave];
+    if (r.s === 409 && /taken/.test(r.j.error || '')) {
+      let sv = abSeatsOf(gid), mine = Object.keys(sv).find(function (n) { return (sv[n].name || '').toLowerCase() === owner.toLowerCase(); });
+      if (mine != null) return abUse(gid, mine, sv[mine].token);   // this browser already holds that seat: just use it
+      return abNotice('This game already has a player named ' + owner + '.', [['Restore my seat', function () { abJoin(gid, owner, true); }], ['Use a different name', function () { abAskName(gid); }], back]);
+    }
+    if (r.s === 409) return abNotice('This game is full.', [back]);
+    if (r.s === 404) return abNotice(restore ? 'No seat with that name was found.' : 'That game was not found.', [back]);
+    abNotice('Could not join right now. Please try again.', [back]);
+  }
+  function abNotice(text, buttons) {
+    abNoticeClose();
+    let d = document.createElement('div'); d.id = 'ab-notice'; let p = document.createElement('p'); p.textContent = text; d.appendChild(p);
+    buttons.forEach(function (b) { let x = document.createElement('button'); x.textContent = b[0]; x.onclick = b[1]; d.appendChild(x); });
+    document.body.appendChild(d);
+  }
+  function abNoticeClose() { let d = $('ab-notice'); if (d) d.remove(); }
+  function abClose() {
+    clearInterval(ab.poll); ab.poll = null;
+    try { btLink.close('ab'); } catch (e) { }
+    ab.gid = null; ab.token = null; ab.seat = null; ab.st = null; ab.shown = {}; ab.ch = null; ab.chatSeenAt = null; ab.pl = null; ab.drag = null;
+    let g = $('ab-game'); if (g) g.hidden = true;
+  }
+  function abLeave() {
+    abClose(); abNoticeClose(); $('setup').hidden = true; try { $('setup').classList.remove('ab-nodlg', 'ab-bg'); } catch (e) { }
+    if (AB_PHONE) { btPhoneLaunch().then(function (ok) { if (!ok) btFoyer(); }); return; }
+    foyerUrl(); showEntryPage(); try { initEntryPaws(); } catch (e) { } try { populateEntryGames(); } catch (e) { }
+  }
+
+  // ---- the game screen: one card (back = the players, face = the letter grid) ----
   function abBuild() {
     if ($('ab-game')) return;
     let g = document.createElement('div'); g.id = 'ab-game'; g.className = 'bt-gamescreen'; g.hidden = true;
-    g.innerHTML = '<div id="ab-msg"></div><div id="abp"><div class="ibp-card down" id="abp-card"><div class="ib-inner"><div class="ib-face ib-front ibp-face" id="abp-face"></div><div class="ib-face ib-back ibp-back" id="abp-back"></div></div></div></div>';
+    g.innerHTML = '<div id="ab-msg"></div><div id="abp"><div class="abp-card down" id="abp-card"><div class="ab-inner"><div class="ab-face ab-front abp-face" id="abp-face"></div><div class="ab-face ab-back abp-back" id="abp-back"></div></div></div></div>';
     document.body.appendChild(g);
     let p = $('abp');
     p.addEventListener('click', abpClick);
     p.addEventListener('pointerdown', abDown); p.addEventListener('pointermove', abMove); p.addEventListener('pointerup', abUp); p.addEventListener('pointercancel', abCancel);
-    addEventListener('resize', abLayout); addEventListener('orientationchange', function () { setTimeout(abLayout, 250); });
+    p.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'abp-cvin') { e.preventDefault(); abpSendChat(); } });
+    addEventListener('resize', abpLayout); addEventListener('orientationchange', function () { setTimeout(abpLayout, 250); });
   }
-  function abEnter() {
+  async function abEnter(first) {
     btEntering('ab');
-    hideEntryPage(); $('setup').hidden = true; $('bt-headsup').hidden = true;
-    abBuild(); abLoad(); $('ab-game').hidden = false; ab.pdown = false; ab.phF = ab.phB = '';
-    try { let u = new URL(location.href); u.searchParams.set('kind', 'addabear'); u.searchParams.set('ab', '1'); u.searchParams.delete('gw'); u.searchParams.delete('p'); u.searchParams.delete('invite'); u.searchParams.delete('push'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { }
-    abRender(); abTickStart();
-    return true;
+    hideEntryPage(); $('setup').hidden = true; $('bt-headsup').hidden = true; abNoticeClose(); try { $('setup').classList.remove('ab-nodlg', 'ab-bg'); } catch (e) { }
+    abBuild(); $('ab-game').hidden = false;
+    try { let u = new URL(location.href); u.searchParams.set('kind', 'addabear'); u.searchParams.set('ab', ab.gid); u.searchParams.delete('gw'); u.searchParams.delete('p'); u.searchParams.delete('invite'); u.searchParams.delete('push'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { }
+    if (first && first.me) { abSetSt(first); abpRender(); }
+    await abRefresh(); if (!ab.gid) return; abConnect();
+    clearInterval(ab.poll); ab.poll = setInterval(function () { if (document.hidden) return; if (btLink.isOpen('ab') && Date.now() - abHbAt < 25000) return; abRefresh(); }, 30000);   // no look-again while the socket answers
   }
-  function abClose() { clearInterval(ab.tick); ab.tick = null; abSave(); let g = $('ab-game'); if (g) g.hidden = true; }
-  function abTickStart() {
-    clearInterval(ab.tick); ab.last = Date.now();
-    ab.tick = setInterval(function () {
-      let now = Date.now(), dt = (now - ab.last) / 1000; ab.last = now;
-      let g = $('ab-game'); if (!g || g.hidden || document.hidden) return;
-      if (ab.day !== abDayStr()) { abLoad(); abRender(); return; }
-      if (ab.done || ab.pdown || !ab.start.length || dt > 5) return;
-      ab.acc += dt; let c = $('ab-clk'); if (c) c.textContent = abClock();
-      if (Math.floor(ab.acc) % 5 === 0) abSave();
-    }, 250);
+  function abConnect() {
+    try { btLink.open('ab', { url: API.replace(/^http/, 'ws') + '/ab/' + encodeURIComponent(ab.gid) + '/ws', protocols: ['bt.' + ab.token], retryMs: 8000, keep: function () { return !$('ab-game').hidden; }, onopen: function () { abHbAt = Date.now(); abRefresh(); }, onmessage: function (ev) { abHbAt = Date.now(); if (ev && ev.data === '{"t":"hb"}') return; abRefresh(); } }); } catch (e) { }
   }
-  function abLeft() { return ab.cells.filter(Boolean).length; }
-  function abCanMove() { for (let a = 0; a < 16; a++) if (ab.cells[a]) for (let j = 0, nb = abNb(a); j < nb.length; j++) if (ab.cells[nb[j]] && abMerge(ab.cells[a], ab.cells[nb[j]])) return true; return false; }
-  function abDo(a, b) {
-    if (ab.done || a === b || !ab.cells[a] || !ab.cells[b] || abNb(a).indexOf(b) < 0) return false;
-    let r = abMerge(ab.cells[a], ab.cells[b]); if (!r) return false;
-    ab.hist.push(JSON.stringify(ab.cells)); ab.cells[b] = r; ab.cells[a] = null; ab.sel = null; ab.hl = null;
-    if (abLeft() === 1) {
-      ab.done = true; ab.secs = Math.floor(ab.acc);
-      try { let S = abStats(); S[ab.day] = { secs: ab.secs, hints: ab.hints }; localStorage.setItem('bt_ab_stats', JSON.stringify(S)); } catch (e) { }
+  setInterval(function () {
+    try {
+      if (document.hidden || !ab.gid || !btLink.isOpen('ab')) return;
+      if (abHbAt && Date.now() - abHbAt > 25000) { btLink.drop('ab'); return; }
+      btLink.send('ab', '{"t":"hb"}');
+    } catch (e) { }
+  }, 10000);
+  document.addEventListener('visibilitychange', function () { try { if (!document.hidden && ab.gid && $('ab-game') && !$('ab-game').hidden) { abHbAt = 0; btLink.send('ab', '{"t":"hb"}'); abRefresh(); } } catch (e) { } });
+  async function abRefresh() {
+    if (!ab.gid) return;
+    let r = await abApi('GET', 'status');
+    if (r.s === 404) { let gone = ab.gid; abPrune(gone); abLeave(); return; }
+    if (r.s === 401) { abMsg('This device does not hold a seat in this game.'); return; }
+    if (r.s !== 200) return;
+    abSetSt(r.j);
+    Object.keys(ab.shown).forEach(function (n) { let s = r.j.seats.find(function (x) { return String(x.n) === n; }); if (!s || !s.flip || s.day !== ab.shown[n].day) delete ab.shown[n]; });
+    abpRender(); abUpgradeShown();
+  }
+  // Once you have finished, cards you flipped for a time only can show the words found.
+  async function abUpgradeShown() {
+    let st = ab.st; if (!st || st.me.status === 'playing' || ab.upgrading) return;
+    let ns = Object.keys(ab.shown).filter(function (n) { let s = ab.shown[n]; return s && s.moves === undefined; });
+    if (!ns.length) return; ab.upgrading = true;
+    try { for (const n of ns) { let it = st.seats.find(function (x) { return String(x.n) === n; }); if (!it || !it.reveal) continue; let r = await abApi('POST', 'reveal', { target: +n, tz: AB_TZ() }); if (r.s === 200 && ab.shown[n]) ab.shown[n] = r.j; } } finally { ab.upgrading = false; }
+    abpRender();
+  }
+  async function abNewDay() { let r = await abApi('POST', 'newday', { tz: AB_TZ() }); if (r.s === 200) { ab.ch = null; abSetSt(r.j); ab.ptom = null; abpRender(); } else abRefresh(); }
+
+  // ---- the clock (the server holds t0; this only displays it) ----
+  function abElapsed(me) { if (!me || !me.t0 || !ab.st) return 0; return Math.max(0, (ab.st.now - me.t0 + (Date.now() - (ab.stAt || Date.now()))) / 1000); }
+  function abClkText() {
+    let me = ab.st && ab.st.me; if (!me) return '';
+    if (me.status === 'won') return abFmt(me.score);
+    if (me.status !== 'playing' || me.canNewDay) return '';
+    return me.t0 ? abFmt(abElapsed(me)) : '';
+  }
+  setInterval(function () { let c = $('ab-clk'); if (c && ab.st) { let t = abClkText(); if (c.textContent !== t) c.textContent = t; } }, 500);
+
+  // ---- the board: an SVG of letter tiles (a cell is 10 units); empty cells are blank. Words are traced by dragging over neighbouring tiles (up, down, left, right). ----
+  // Letters are white on maroon tiles; a black tube encloses the letters of each word found and of the word being traced.
+  // ---- the board: an SVG of 16 spaces; a paw sits on each space that has one.  Drag a paw onto a touching paw, or tap one and then the other. ----
+  function abTiles(me) { return me.puz.cells.map(function (c) { return c ? { k: c[0], v: c[1] } : null; }); }
+  function abFinal(me) {   // the board after the moves of a won card
+    let cs = abTiles(me);
+    String(me.moves || '').split(',').filter(Boolean).forEach(function (m) { let p = m.split('-').map(Number), r = abMerge(cs[p[0]], cs[p[1]]); if (r) { cs[p[1]] = r; cs[p[0]] = null; } });
+    return cs;
+  }
+  // This card's board as played on this device (the paws now and the moves made), kept so a reload does not lose it; the clock is the server's.
+  function abPlay() {
+    let me = ab.st && ab.st.me; if (!me || !me.puz) return null;
+    let key = me.day + '|' + String(me.name).toLowerCase();
+    if (!ab.pl || ab.pl.key !== key) {
+      let pl = null; try { let o = JSON.parse(localStorage.getItem('bt_ab_play') || 'null'); if (o && o.key === key && Array.isArray(o.cells) && Array.isArray(o.moves) && Array.isArray(o.hist)) pl = o; } catch (e) { }
+      ab.pl = pl || { key: key, cells: abTiles(me), moves: [], hist: [] }; ab.sel = null; ab.hl = null;
     }
-    abSave(); ab.phF = ''; abRender();
-    if (!ab.done && !abCanMove()) abMsg('No merges left - undo or reset.');
-    return true;
+    return ab.pl;
   }
+  function abPlaySave() { try { localStorage.setItem('bt_ab_play', JSON.stringify(ab.pl)); } catch (e) { } }
+  function abBoardSvg(cells, own, extra) {
+    let h = '<svg class="ab-svg" ' + (own ? 'id="ab-svg" ' : '') + 'viewBox="0 0 400 400" data-n="4">';
+    for (let c = 0; c < 16; c++) if (!cells[c]) h += '<circle cx="' + ((c % 4) * 100 + 50) + '" cy="' + (Math.floor(c / 4) * 100 + 50) + '" r="7" fill="#ffffff" opacity=".28"/>';
+    cells.forEach(function (t, c) { if (t) h += abTile(c, t); });
+    if (own) [ab.sel, ab.hl && ab.hl[0], ab.hl && ab.hl[1]].forEach(function (c, i) {
+      if (c == null) return; h += '<circle cx="' + ((c % 4) * 100 + 50) + '" cy="' + (Math.floor(c / 4) * 100 + 50) + '" r="47" fill="none" stroke="#ffffff" stroke-width="' + (i ? 5 : 4) + '" stroke-dasharray="' + (i ? '10 8' : '0') + '"/>';
+    });
+    return h + (extra || '') + '</svg>';
+  }
+  // Another player's solution, shown on the day's board: the moves in order, each an arrow from the paw moved to the paw it landed on.
+  function abArrows(moves) {
+    let h = '', ms = String(moves || '').split(',').filter(Boolean);
+    ms.forEach(function (m, i) {
+      let p = m.split('-').map(Number), ax = (p[0] % 4) * 100 + 50, ay = Math.floor(p[0] / 4) * 100 + 50, bx = (p[1] % 4) * 100 + 50, by = Math.floor(p[1] / 4) * 100 + 50;
+      let mx = (ax + bx) / 2, my = (ay + by) / 2, dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+      h += '<line x1="' + (ax + ux * 22) + '" y1="' + (ay + uy * 22) + '" x2="' + (bx - ux * 26) + '" y2="' + (by - uy * 26) + '" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".92"/>' +
+        '<circle cx="' + mx + '" cy="' + my + '" r="15" fill="#ffffff"/><text x="' + mx + '" y="' + (my + 6) + '" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="700" font-size="17" fill="#7a1f2b">' + (i + 1) + '</text>';
+    });
+    return h;
+  }
+  function abCanDraw() { let me = ab.st && ab.st.me; return !!(me && me.puz && me.status === 'playing' && !me.canNewDay && me.t0 > 0 && !ab.pdown && ab.pv === 'face' && ab.pt == null); }
   function abCellAt(e) {
-    let s = $('ab-bd'); if (!s) return -1; let r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 400, y = (e.clientY - r.top) / r.height * 400;
+    let s = $('ab-svg'); if (!s) return -1; let r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 400, y = (e.clientY - r.top) / r.height * 400;
     if (x < 0 || y < 0 || x >= 400 || y >= 400) return -1; return Math.floor(y / 100) * 4 + Math.floor(x / 100);
   }
   function abDown(e) {
-    let t = e.target.closest && e.target.closest('.ab-t'); if (!t || ab.done) return;
-    ab.drag = { c: +t.getAttribute('data-c'), x: e.clientX, y: e.clientY, moved: false, node: t, id: e.pointerId };
-    try { $('ab-bd').setPointerCapture(e.pointerId); } catch (x) { }
+    let t = e.target.closest && e.target.closest('#ab-svg .ab-p'); if (!t || !abCanDraw()) return;
+    e.preventDefault(); ab.drag = { c: +t.getAttribute('data-c'), x: e.clientX, y: e.clientY, moved: false, node: t, id: e.pointerId };
+    try { $('ab-svg').setPointerCapture(e.pointerId); } catch (x) { }
   }
   function abMove(e) {
     let d = ab.drag; if (!d || d.id !== e.pointerId) return;
-    let s = $('ab-bd'), k = 400 / s.getBoundingClientRect().width, dx = (e.clientX - d.x), dy = (e.clientY - d.y);
+    let s = $('ab-svg'); if (!s) return; let k = 400 / s.getBoundingClientRect().width, dx = e.clientX - d.x, dy = e.clientY - d.y;
     if (!d.moved && Math.hypot(dx, dy) < 8) return;
     d.moved = true; e.preventDefault();
     let c = d.c, x = (c % 4) * 100 + dx * k, y = Math.floor(c / 4) * 100 + dy * k;
     d.node.setAttribute('transform', 'translate(' + (x + 7) + ' ' + (y + 7) + ') scale(.86)'); s.appendChild(d.node);
   }
-  function abUp(e) {
+  async function abUp(e) {
     let d = ab.drag; if (!d || d.id !== e.pointerId) return; ab.drag = null;
-    if (d.moved) { let to = abCellAt(e); if (!abDo(d.c, to)) { ab.phF = ''; abRender(); } return; }
-    if (ab.sel == null) ab.sel = d.c; else if (ab.sel === d.c) ab.sel = null; else if (!abDo(ab.sel, d.c)) ab.sel = d.c;
-    ab.phF = ''; abRender();
+    if (!abCanDraw()) { ab.phF = ''; abpRender(); return; }
+    if (d.moved) { let to = abCellAt(e); if (!(await abDo(d.c, to))) { ab.phF = ''; abpRender(); } return; }
+    if (ab.sel == null) ab.sel = d.c; else if (ab.sel === d.c) ab.sel = null; else if (!(await abDo(ab.sel, d.c))) ab.sel = d.c;
+    ab.hl = null; ab.phF = ''; abpRender();
   }
-  function abCancel() { ab.drag = null; ab.phF = ''; abRender(); }
-  function abpClick(e) {
-    let a = e.target.closest('[data-a]'); if (!a) return;
-    e.preventDefault(); let act = a.getAttribute('data-a');
-    if (act === 'card') { ab.pt = null; abRender(); abpFlip(false); }
-    else if (act === 'back') abpFlip(true);
-    else if (act === 'foyer') btFoyer();
-    else if (act === 'stats') { ab.pt = 'stats'; abRender(); abpFlip(false); }
-    else if (act === 'tut') btTutorial('ab');
-    else if (act === 'undo') { if (ab.done || !ab.hist.length) return; ab.cells = JSON.parse(ab.hist.pop()); ab.sel = null; ab.hl = null; abSave(); ab.phF = ''; abRender(); }
-    else if (act === 'reset') { if (ab.done) return; ab.cells = JSON.parse(JSON.stringify(ab.start)); ab.hist = []; ab.sel = null; ab.hl = null; abSave(); ab.phF = ''; abRender(); }
-    else if (act === 'hint') {
-      if (ab.done) return;
-      let sol = abSolve(ab.cells); if (!sol || !sol.length) { abMsg('No way through from here - undo or reset.'); return; }
-      ab.hints++; ab.hl = sol[0]; ab.sel = null; abSave(); ab.phF = ''; abRender();
-      setTimeout(function () { ab.hl = null; ab.phF = ''; abRender(); }, 2500);
+  function abCancel() { ab.drag = null; ab.phF = ''; abpRender(); }
+  async function abDo(a, b) {
+    let pl = abPlay(); if (!pl || a === b || a < 0 || b < 0 || !pl.cells[a] || !pl.cells[b] || abNb(a).indexOf(b) < 0) return false;
+    let r = abMerge(pl.cells[a], pl.cells[b]); if (!r) return false;
+    pl.hist.push(JSON.stringify(pl.cells)); pl.moves.push([a, b]); pl.cells[b] = r; pl.cells[a] = null; ab.sel = null; ab.hl = null; abPlaySave(); ab.phF = '';
+    if (pl.cells.filter(Boolean).length === 1) { abpRender(); await abSubmit(); return true; }
+    abpRender();
+    if (!abCanMove(pl.cells)) abMsg('No merges left - undo or reset.');
+    return true;
+  }
+  function abCanMove(cs) { for (let a = 0; a < 16; a++) if (cs[a]) for (let j = 0, nb = abNb(a); j < nb.length; j++) if (cs[nb[j]] && abMerge(cs[a], cs[nb[j]])) return true; return false; }
+  // One paw left: the moves go to the worker, which replays them on the day's board and, if they hold, records the time.
+  async function abSubmit() {
+    let pl = abPlay(); if (!pl || ab.sending) return; ab.sending = true; ab.sendAt = Date.now();
+    try {
+      let r = await abApi('POST', 'solve', { moves: pl.moves, tz: AB_TZ() });
+      if (r.s === 200 && r.j && r.j.me) { abSetSt(r.j); abMsg(r.j.hit ? 'Solved!' : 'That did not solve today’s board'); abpRender(); }
+      else { abMsg('That could not be sent; trying again'); abRefresh(); }
+    } finally { ab.sending = false; }
+  }
+  function abRetry() {
+    let me = ab.st && ab.st.me, pl = ab.pl;
+    if (!me || me.status !== 'playing' || !pl || ab.sending || !pl.moves.length || Date.now() - ab.sendAt < 5000) return;
+    if (pl.cells.filter(Boolean).length === 1) abSubmit();
+  }
+  function abTool(act) {
+    let pl = abPlay(); if (!pl || !abCanDraw()) return;
+    if (act === 'undo') { if (!pl.hist.length) return; pl.cells = JSON.parse(pl.hist.pop()); pl.moves.pop(); ab.sel = null; ab.hl = null; }
+    else if (act === 'reset') { pl.cells = abTiles(ab.st.me); pl.moves = []; pl.hist = []; ab.sel = null; ab.hl = null; }
+    else {
+      let sol = abSolve(pl.cells); if (!sol || !sol.length) { abMsg('No way through from here - undo or reset.'); return; }
+      ab.hl = sol[0]; ab.sel = null; clearTimeout(ab.hlT); ab.hlT = setTimeout(function () { ab.hl = null; ab.phF = ''; abpRender(); }, 2500);
     }
+    abPlaySave(); ab.phF = ''; abpRender();
+  }
+
+  // The clock starts when the grid is first shown face-up.
+  async function abMaybeStart() {
+    let me = ab.st && ab.st.me;
+    if (!me || me.status !== 'playing' || me.canNewDay || me.t0 || ab.starting || ab.pdown || ab.pv !== 'face' || ab.pt != null) return;
+    ab.starting = true;
+    try { let r = await abApi('POST', 'start', { tz: AB_TZ() }); if (r.s === 200) { abSetSt(r.j); abpRender(); } } finally { ab.starting = false; }
+  }
+
+  // ---- Bear Bot Tom: his time for your puzzle today (the worker models an average human time; it is fixed for you and the day) ----
+  function abTomStore() { try { return JSON.parse(localStorage.getItem('bt_ab_tom') || '{}') || {}; } catch (e) { return {}; } }
+  function abTomSync() {
+    let st = ab.st; if (!st) return; let key = ab.gid + ':' + st.me.day; if (ab.tomKey === key) return;
+    ab.tomKey = key; let v = abTomStore()[key]; ab.tomScore = (typeof v === 'number') ? v : null;
+  }
+  function abTomUsed(j) {
+    let st = ab.st; if (!st || !j || typeof j.score !== 'number') return;
+    let key = ab.gid + ':' + st.me.day; ab.tomKey = key; ab.tomScore = j.score;
+    try { let m = abTomStore(), o = {}; Object.keys(m).forEach(function (k) { if (k.split(':').pop() === st.me.day) o[k] = m[k]; }); o[key] = j.score; localStorage.setItem('bt_ab_tom', JSON.stringify(o)); } catch (e) { }
+  }
+
+  // ---- My Stats (kept on this device, per name) ----
+  function abStatsKey(name) { return 'bt_ab_stats_' + String(name || '').toLowerCase(); }
+  function abStatsLoad(name) { try { let a = JSON.parse(localStorage.getItem(abStatsKey(name)) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function abStatsRecord(me) {
+    if (!me || !me.day || me.status === 'playing') return;
+    let sc = me.status === 'won' ? String(me.score) : (me.t0 ? 'incomplete' : 'no-show'), a = abStatsLoad(me.name), k = a.findIndex(function (x) { return x.d === me.day; });
+    if (k >= 0) { if (a[k].s === sc) return; a[k] = { d: me.day, s: sc }; } else a.push({ d: me.day, s: sc });
+    a.sort(function (x, y) { return x.d < y.d ? 1 : x.d > y.d ? -1 : 0; });
+    try { localStorage.setItem(abStatsKey(me.name), JSON.stringify(a.slice(0, 400))); } catch (e) { }
+  }
+  function abStatsHtml(me, st) {
+    let rec = abStatsLoad(me.name).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }), wins = rec.filter(function (r) { return /^\d+$/.test(r.s); });
+    let secs = wins.map(function (r) { return +r.s; }), best = secs.length ? Math.min.apply(null, secs) : null, avg = secs.length ? secs.reduce(function (a, b) { return a + b; }, 0) / secs.length : null;
+    let dn = function (d) { let p = d.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }, cur = 0, run = 0, prev = null;
+    wins.forEach(function (r) { let x = dn(r.d); run = prev !== null && x === prev + 1 ? run + 1 : 1; prev = x; });
+    if (wins.length) { let lastDay = dn(wins[wins.length - 1].d), today = st.today ? dn(st.today) : lastDay; cur = today - lastDay <= 1 ? run : 0; }
+    let recent = wins.slice(-7), top = Math.max.apply(null, secs.concat([1]));
+    return btStatsHtml({ cells: [[wins.length, 'Solved'], [best == null ? '-' : abFmt(best), 'Best'], [avg == null ? '-' : abFmt(avg), 'Average'], [cur, 'Streak']], head: 'RECENT TIMES',
+      bars: recent.map(function (r, i) { let p = r.d.split('-'); return { k: (+p[1]) + '/' + (+p[2]), w: Math.max(14, Math.round(+r.s / top * 100)), text: abFmt(+r.s), hi: i === recent.length - 1 }; }) });
+  }
+
+  // ---- the card ----
+  function abpFlip(down) { ab.pdown = !!down; let c = $('abp-card'); if (c) c.classList.toggle('down', ab.pdown); if (!down) setTimeout(abMaybeStart, 0); }
+  function abpLabel(it) { return it.lapsed ? (it.noshow ? '∞' : 'dnf') : (it.score != null ? abFmt(it.score) : ''); }
+  function abpOthers(st) {
+    let seats = st.seats, ord = st.order.map(function (nm) { return seats.find(function (s) { return s.name === nm; }); }).filter(Boolean);
+    seats.forEach(function (s) { if (ord.indexOf(s) < 0) ord.push(s); });
+    return ord.filter(function (s) { return s.n !== st.me.n; }).slice(0, 5);
+  }
+  function abpBackHtml(st) {
+    const bp = new BtPills('abp', abEsc, st);
+    let pill = function (name, lb, day, html) { return bp.pill(name, lb, day, html); };
+    let gonePill = function (it) { return bp.gone(it); };
+    let un = abpUnread(st);
+    let h = '<div class="abp-top"><a href="#" data-a="newgroup">new group</a><a href="#" data-a="chat">chat' + (un ? '<sup class="abp-un">' + un + '</sup>' : '') + '</a><a href="#" data-a="groups">my groups</a></div><div class="abp-rows">';
+    let own = st.seats.find(function (s) { return s.n === st.me.n; });
+    h += '<div class="abp-row" data-a="card">' + pill('my card', own ? abpLabel(own) : '', own ? own.day : '') + '</div>';
+    let o = abpOthers(st);
+    for (let k = 0; k < 5; k++) {
+      let it = o[k];
+      if (!it) { h += '<div class="abp-row"></div>'; continue; }
+      h += '<div class="abp-row" data-n="' + it.n + '">' + (it.gone ? gonePill(it) : pill(it.name, abpLabel(it), it.day)) + '</div>';
+    }
+    h += '<div class="abp-row" data-a="tom">' + pill('Bear Bot Tom', ab.tomScore != null ? abFmt(ab.tomScore) : '', st.me.day) + '</div>';
+    h += '<div class="abp-row" data-a="stats">' + pill('My Stats', '') + '</div>';
+    return h + btBackBarHtml() + '</div>';
+  }
+  function abpFaceHtml(st) {
+    let me = st.me, title = abEsc(st.title || ''), top = function (left) { return '<div class="abp-ft"><span>' + abEsc(left) + '</span><a href="#" data-a="back">' + title + '</a></div>'; };
+    let wrapOf = function (inner) { return '<div class="ab-wrap">' + inner + '</div>'; }, P = me.puz;
+    if (ab.pv === 'groups') return top('') + btGroupsHtml('ab');
+    let t = ab.pt;
+    if (t === 'chat') return top('Convo-Ursidae') + '<div class="abp-cv" id="abp-cvlog"></div><div class="abp-cvf"><input id="abp-cvin" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="say something" aria-label="Message"><a href="#" data-a="cvsend">send</a></div>';
+    if (t === 'stats') return top('My Stats') + '<div class="abp-sb">' + abStatsHtml(me, st) + '</div>';
+    if (t === 'tom' && ab.ptom) return top('Bear Bot Tom') + wrapOf('<div class="ab-nb">' + abFmt(ab.ptom.score) + '</div>') + '<div class="abp-slim"><span>' + abEsc(me.day || '') + '</span><span>solved in ' + abFmt(ab.ptom.score) + '</span></div>';
+    let it = typeof t === 'number' ? st.seats.find(function (x) { return x.n === t; }) : null, shown = it ? ab.shown[it.n] : null;
+    if (it && shown) {
+      let same = shown.day === me.day, time = it.score != null && same ? it.score : shown.time, mv = typeof shown.moves === 'string' ? shown.moves : '';
+      let body = same && P && mv ? abBoardSvg(abTiles(me), false, abArrows(mv)) : '<div class="ab-nb">' + (time != null ? abFmt(time) : '') + '</div>';
+      return top(it.name) + wrapOf(body) + '<div class="abp-slim"><span>' + abEsc(shown.day || '') + '</span><span>' + (time != null ? 'solved in ' + abFmt(time) : 'not solved') + '</span></div>';
+    }
+    let pl = P ? abPlay() : null, won = me.status === 'won', playing = me.status === 'playing' && !me.canNewDay;
+    let board = P ? abBoardSvg(won ? abFinal(me) : pl.cells, playing, '') : '<div class="ab-nb">&hellip;</div>';
+    return top('').replace('<span></span>', '<span><a href="#" data-a="tut">tutorial</a></span>') + wrapOf(board) +
+      (playing && P ? '<div class="ab-ctl"><a href="#" data-a="undo">undo</a><a href="#" data-a="hint">hint</a><a href="#" data-a="reset">reset</a></div>' : '') +
+      '<div class="abp-slim"><span>' + abEsc(me.day || '') + (me.canNewDay ? ' &nbsp;<a href="#" data-a="newpuz">new puzzle</a>' : '') + '</span><span class="ab-clk" id="ab-clk">' + abEsc(abClkText()) + '</span></div>';
+  }
+
+  function abpRender() {
+    if (ab.drag && ab.drag.moved) return;   // never rebuild the board under a finger
+    let st = ab.st; if (!st || !$('abp')) return;
+    let me = st.me;
+    abStatsRecord(me); abTomSync();
+    if (ab.pday !== me.day) { ab.pday = me.day; ab.ptom = null; ab.ch = null; if (ab.pt === 'tom') ab.pt = null; }
+    if (typeof ab.pt === 'number' && !ab.shown[ab.pt]) ab.pt = null;
+    let b = abpBackHtml(st), f = abpFaceHtml(st);
+    if (b !== ab.phB) { ab.phB = b; $('abp-back').innerHTML = b; }
+    if (ab.pv !== 'groups' && ab.pt === 'chat') {   // the shell is built once; messages are filled in without touching the box being typed in
+      if (!$('abp-cvin')) { ab.phF = f; $('abp-face').innerHTML = f; ab.phCv = ''; }
+      let ch = st.chat || [], lastAt = ch.length ? ch[ch.length - 1].at : 0, sig = ab.gid + ':' + ch.length + ':' + lastAt;
+      ab.chatSeenAt = lastAt; if (!ab.pdown) { abpSeenSet(ab.gid, lastAt); let b2 = abpBackHtml(st); if (b2 !== ab.phB) { ab.phB = b2; $('abp-back').innerHTML = b2; } }
+      if (sig !== ab.phCv) {
+        ab.phCv = sig; let log = $('abp-cvlog'); log.innerHTML = '';
+        if (!ch.length) { let p = document.createElement('p'); p.className = 'dim'; p.textContent = 'No messages yet.'; log.appendChild(p); }
+        ch.forEach(function (m) { let p = document.createElement('p'), b = document.createElement('b'); if (m.n === me.n) p.className = 'me'; b.textContent = m.name + ': '; p.appendChild(b); btLinkify(p, btEmoji(m.text)); log.appendChild(p); });
+        log.scrollTop = log.scrollHeight;
+      }
+    } else if (f !== ab.phF) { ab.phF = f; $('abp-face').innerHTML = f; }
+    $('abp-card').classList.toggle('down', ab.pdown);
+    abpLayout(); abRetry();
+    let c = $('ab-clk'); if (c) c.textContent = abClkText();
+    if (!ab.pdown) abMaybeStart();
+  }
+  function abpLayout() {
+    let c = $('abp-card'); if (!c || !ab.st) return;
+    $('abp').style.setProperty('--abcw', c.clientWidth + 'px'); $('abp').style.setProperty('--btcw', c.clientWidth + 'px');
+    BtPills.fit($('abp-back'), 'abp');
+  }
+  // Chat: how many messages from others have come since this group's chat was last on screen (remembered per group on this device).
+  function abpSeenGet(gid) { try { let v = JSON.parse(localStorage.getItem('bt_ab_seen') || '{}')[gid]; return typeof v === 'number' ? v : null; } catch (e) { return null; } }
+  function abpSeenSet(gid, at) { try { let m = JSON.parse(localStorage.getItem('bt_ab_seen') || '{}') || {}; if (m[gid] === at) return; m[gid] = at; localStorage.setItem('bt_ab_seen', JSON.stringify(m)); } catch (e) { } }
+  function abpUnread(st) {
+    let ch = st.chat || [], last = ch.length ? ch[ch.length - 1].at : 0, seen = abpSeenGet(ab.gid);
+    if (seen === null) { abpSeenSet(ab.gid, last); return 0; }   // a group opened for the first time starts with nothing unread
+    return ch.filter(function (m) { return m.at > seen && m.name !== st.me.name; }).length;
+  }
+  // A player who has left shows "player seceded"; any player may be removed from the card by the "x" (the worker decides who may).
+  async function abDropAsk(it) {
+    if (!confirm('Remove ' + it.name + ' from this group?')) return;
+    let r = await abApi('POST', 'drop', { target: it.n }); if (r.s === 200 && r.j && r.j.me) { abSetSt(r.j); abpRender(); } else abRefresh();
+  }
+  async function abpClick(e) {
+    let dx = e.target.closest('[data-x]'); if (dx) { e.preventDefault(); e.stopPropagation(); let n = +dx.getAttribute('data-x'), it = ab.st && ab.st.seats.find(function (x) { return x.n === n; }); if (it) abDropAsk(it); return; }
+    if (btGroupsClick(e, 'ab')) return;
+    let a = e.target.closest('[data-a]'), r = e.target.closest('[data-n]');
+    if (a) {
+      e.preventDefault(); let act = a.getAttribute('data-a');
+      if (act === 'card') { ab.pv = 'face'; ab.pt = null; abpRender(); abpFlip(false); }
+      else if (act === 'back') abpFlip(true);
+      else if (act === 'tut') btTutorial('ab');
+      else if (act === 'groups') { ab.pv = 'groups'; ab.pt = null; ab.pgh = {}; abpRender(); abpFlip(false); btGroupsLoad('ab'); }
+      else if (act === 'newgroup') btNewGroup('ab');
+      else if (act === 'foyer') btFoyer();
+      else if (act === 'tut') btTutorial('ab');
+      else if (act === 'undo' || act === 'reset' || act === 'hint') abTool(act);
+      else if (act === 'chat') { ab.pv = 'face'; ab.pt = 'chat'; abpFlip(false); abpRender(); }
+      else if (act === 'cvsend') abpSendChat();
+      else if (act === 'newpuz') abNewDay();
+      else if (act === 'stats') { ab.pv = 'face'; ab.pt = 'stats'; abpRender(); abpFlip(false); }
+      else if (act === 'tom') {
+        let r2 = await abApi('POST', 'tom', {});
+        if (r2.s !== 200 || !r2.j || typeof r2.j.score !== 'number') { abMsg('Bear Bot Tom could not play'); return; }
+        ab.ptom = r2.j; abTomUsed(r2.j); ab.pv = 'face'; ab.pt = 'tom'; abpRender(); abpFlip(false);
+      }
+      return;
+    }
+    if (r) {
+      let st = ab.st; if (!st) return; let n = +r.getAttribute('data-n'), it = st.seats.find(function (x) { return x.n === n; }); if (!it) return;
+      if (!ab.shown[n]) {
+        if (!it.flip) { abMsg(it.done ? "You can't flip a player who has moved on to a newer day" : 'That player has not finished yet'); return; }
+        let r3 = await abApi('POST', it.reveal ? 'reveal' : 'flip', { target: n, tz: AB_TZ() });
+        if (r3.s !== 200) { abRefresh(); return; }
+        ab.shown[n] = r3.j;
+      }
+      ab.pv = 'face'; ab.pt = n; abpRender(); abpFlip(false);
+    }
+  }
+  async function abpSendChat() {
+    let i = $('abp-cvin'); if (!i) return; let tx = i.value.trim(); if (!tx) return; i.value = '';
+    let r = await abApi('POST', 'chat', { text: tx });
+    if (r.s === 200 && r.j && r.j.me) { abSetSt(r.j); abpRender(); return; }
+    i.value = tx; abMsg('That message could not be sent');
+  }
+  // Opening the app on a phone goes to the addaBear group used last.
+  async function abLaunch() {
+    let ids = Object.keys(abKeys()), last = null; try { last = localStorage.getItem('bt_ab_last'); } catch (e) { }
+    let hid = hiddenGames(); ids = ids.filter(function (g) { return !hid[g]; });
+    let gid = ids.indexOf(last) >= 0 ? last : ids[ids.length - 1]; if (!gid) return false;
+    let mine = abMine(gid); if (!mine) return false;
+    hideEntryPage(); await abUse(gid, mine.n, mine.token); return true;
   }
   btRegister({
     id: 'ab', label: 'addaBear', kind: 'addabear', q: 'ab', nodlg: 'ab-nodlg', bg: 'ab-bg', st: ab,
-    boot: function () { return abEnter(); }, close: abClose, pushSync: function () { }, afterRegister: function () { },
-    api: async function () { return { s: 404, j: null }; }, tz: IB_TZ, vouch: function () { return null; }, keys: function () { return {}; }, prune: function () { }, use: function () { return abEnter(); }, enter: function () { return abEnter(); },
-    render: abRender, flip: abpFlip, leaveMark: function () { }, leaveUnmark: function () { }, created: function () { }, mine: function () { return null; },
-    launch: async function (fromFoyer) { let last = ''; try { last = localStorage.getItem('bt_phone_last') || ''; } catch (e) { } if (!fromFoyer && last !== 'ab') return false; abEnter(); return true; },
-    shown: function () { let g = $('ab-game'); return !!(g && !g.hidden); }
+    boot: abBoot, close: abClose, pushSync: abPushSync, afterRegister: abAfterRegister,
+    api: abApi, tz: AB_TZ, vouch: abVouch, keys: abKeys, prune: abPrune, use: abUse, enter: abEnter, render: function () { abpRender(); }, flip: abpFlip, leaveMark: abLeaveMark, leaveUnmark: abLeaveUnmark, launch: abLaunch,
+    allowed: function () { if (AB_PHONE) return true; try { message('addaBear is played on a phone.'); } catch (e) { } return false; },
+    created: function (j, owner) { ab.gid = j.gid; ab.token = j.token; ab.seat = 0; abSaveKey(ab.gid, ab.token, 0, owner); abSetTabSeat(ab.gid, 0, ab.token); },
+    mine: function (gid) { return abMine(gid); },
+    shown: function () { let g = $('ab-game'); return !!(g && !g.hidden && ab.gid); }
   });
   // ================= END addaBear MODULE =================
 
@@ -7934,7 +8321,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     draw(); await wait(1200);
     for (let s = 0; s < sol.length && alive(); s++) {
       let a = sol[s][0], b = sol[s][1], ax = (a % 4) * 100, ay = Math.floor(a / 4) * 100, bx = (b % 4) * 100, by = Math.floor(b / 4) * 100;
-      let svg = pic.querySelector('svg'), node = svg.querySelector('.ab-t[data-c="' + a + '"]'); if (!node) return;
+      let svg = pic.querySelector('svg'), node = svg.querySelector('.ab-p[data-c="' + a + '"]'); if (!node) return;
       svg.appendChild(node);
       let f = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); f.setAttribute('r', 20); f.setAttribute('fill', 'rgba(255,255,255,.55)'); f.setAttribute('stroke', '#4a0f18'); f.setAttribute('stroke-width', 3); svg.appendChild(f);
       f.setAttribute('cx', ax + 50); f.setAttribute('cy', ay + 50); await wait(350);
