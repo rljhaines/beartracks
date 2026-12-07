@@ -6720,6 +6720,16 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 
   // ================= END CRIBBAGE MODULE =================
 
+  // ---- whether this page is in front of the player (the games' clocks run only then) ----
+  let BT_WIN_FOCUS = true; const btFocusHooks = [];
+  function btInFocus() { return document.visibilityState === 'visible' && BT_WIN_FOCUS; }
+  function btFocusFire() { btFocusHooks.forEach(function (f) { try { f(); } catch (e) { } }); }
+  window.addEventListener('blur', function () { BT_WIN_FOCUS = false; btFocusFire(); });
+  window.addEventListener('focus', function () { BT_WIN_FOCUS = true; btFocusFire(); });
+  window.addEventListener('pageshow', function () { BT_WIN_FOCUS = true; btFocusFire(); });
+  window.addEventListener('pagehide', function () { BT_WIN_FOCUS = false; btFocusFire(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') BT_WIN_FOCUS = true; btFocusFire(); });
+
   // ================= bearMaze MODULE (its own module: its own state, storage, server routes (/bm/) and screens) =================
   // One hedge maze a day per player, scored by the time it takes (the server keeps the clock). Groups of up to six; the card is one per day per player across all of that player's bearMaze groups.
   let bm = { gid: null, token: null, seat: null, st: null, stAt: 0, stRef: null, shown: {}, poll: null, pdown: true, pv: 'face', pt: null, ptom: null, pgl: null, pgh: {}, pday: null, mz: null, tomKey: '', tomScore: null, phB: '', phF: '', phCv: '', chatSeenAt: null, starting: false };
@@ -6781,10 +6791,10 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     gid = gid || bm.gid; token = token === undefined ? bm.token : token;
     let url = act === 'games' ? API + '/bm/games' : API + '/bm/' + encodeURIComponent(gid) + '/' + act + (method === 'GET' ? '?tz=' + encodeURIComponent(BM_TZ()) : '');
     let h = {}; if (token) h['X-Seat-Token'] = token; if (body) h['Content-Type'] = 'application/json';
-    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
+    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', keepalive: act === 'clock' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
     catch (e) { return { s: 0, j: { error: 'offline' } }; }
   }
-  function bmSetSt(j) { bm.st = j; bm.stAt = Date.now(); }
+  function bmSetSt(j) { bm.st = j; bm.stAt = Date.now(); if (j && j.me) bm.cl = { el: j.me.el || 0, since: j.me.run && bm.want ? Date.now() : 0 }; }
 
   // ---- web push (the device's push address is told to each bearMaze group; the notification tap opens ?kind=bearmaze&bm=<gid>) ----
   function bmPushCan() { return btPushCan(); }
@@ -6882,7 +6892,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function bmClose() {
     clearInterval(bm.poll); bm.poll = null;
     try { btLink.close('bm'); } catch (e) { }
-    bm.gid = null; bm.token = null; bm.seat = null; bm.st = null; bm.shown = {}; bm.mz = null; bm.chatSeenAt = null;
+    bm.gid = null; bm.token = null; bm.seat = null; bm.st = null; bm.cl = null; bm.want = undefined; bm.clSent = undefined; bm.clSending = false; bm.shown = {}; bm.mz = null; bm.chatSeenAt = null;
     let g = $('bm-game'); if (g) g.hidden = true;
   }
   function bmLeave() {
@@ -6944,7 +6954,33 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   async function bmNewDay() { let r = await bmApi('POST', 'newday', { tz: BM_TZ() }); if (r.s === 200) { bm.mz = null; bmSetSt(r.j); bm.ptom = null; bmpRender(); } else bmRefresh(); }
 
   // ---- the clock (the server holds t0; this only displays it) ----
-  function bmElapsed(me) { if (!me || !me.t0 || !bm.st) return 0; return Math.max(0, (bm.st.now - me.t0 + (Date.now() - (bm.stAt || Date.now()))) / 1000); }
+  // The clock runs only while this game's puzzle is in front of the player: its face is showing, no tutorial, and the page is visible and in focus.
+  // The server keeps the time; this tells it when the puzzle is in view and when it is not, and keeps saying so every few seconds (a heartbeat that stops stops the clock).
+  function bmLive() {
+    let me = bm.st && bm.st.me, g = $('bm-game');
+    return !!(me && g && !g.hidden && me.status === 'playing' && !me.canNewDay && me.t0 > 0 && !bm.pdown && bm.pv === 'face' && bm.pt == null && !$('bt-tut') && btInFocus());
+  }
+  function bmElapsedMs() { let c = bm.cl || { el: 0, since: 0 }; return c.el + (c.since ? Date.now() - c.since : 0); }
+  function bmClockTick() {
+    let me = bm.st && bm.st.me; if (!me) return;
+    let want = bmLive(), now = Date.now(); if (!bm.cl) bm.cl = { el: me.el || 0, since: 0 };
+    if (want !== bm.want) {   // the display stops or starts at once; the server is told straight after
+      if (!want && bm.cl.since) { bm.cl.el += now - bm.cl.since; bm.cl.since = 0; }
+      else if (want && !bm.cl.since) bm.cl.since = now;
+      bm.want = want;
+    }
+    if (me.t0 && me.status === 'playing' && !me.canNewDay && !bm.clSending && (bm.want !== bm.clSent || (bm.want && now - (bm.clBeat || 0) > 8000))) bmClockSend(bm.want);
+  }
+  async function bmClockSend(run) {
+    bm.clSending = true; bm.clSent = run; bm.clBeat = Date.now();
+    try {
+      let r = await bmApi('POST', 'clock', { run: run, tz: BM_TZ() });
+      if (r.s === 200 && r.j && r.j.me) { if (bm.want === run) bmSetSt(r.j); } else bm.clSent = null;
+    } finally { bm.clSending = false; }
+    if (bm.want !== run) bmClockTick();
+  }
+  setInterval(bmClockTick, 250); btFocusHooks.push(bmClockTick);
+  function bmElapsed(me) { if (!me || !me.t0 || !bm.st) return 0; return Math.max(0, bmElapsedMs() / 1000); }
   function bmClkText() {
     let me = bm.st && bm.st.me; if (!me) return '';
     if (me.status === 'won') return bmFmt(me.score);
@@ -7311,10 +7347,10 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     gid = gid || ib.gid; token = token === undefined ? ib.token : token;
     let url = act === 'games' ? API + '/ib/games' : API + '/ib/' + encodeURIComponent(gid) + '/' + act + (method === 'GET' ? '?tz=' + encodeURIComponent(IB_TZ()) : '');
     let h = {}; if (token) h['X-Seat-Token'] = token; if (body) h['Content-Type'] = 'application/json';
-    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
+    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', keepalive: act === 'clock' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
     catch (e) { return { s: 0, j: { error: 'offline' } }; }
   }
-  function ibSetSt(j) { ib.st = j; ib.stAt = Date.now(); }
+  function ibSetSt(j) { ib.st = j; ib.stAt = Date.now(); if (j && j.me) ib.cl = { el: j.me.el || 0, since: j.me.run && ib.want ? Date.now() : 0 }; }
 
   // ---- web push (the device's push address is told to each ineBear8 group; the notification tap opens ?kind=inebear8&ib=<gid>) ----
   function ibPushCan() { return btPushCan(); }
@@ -7412,7 +7448,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function ibClose() {
     clearInterval(ib.poll); ib.poll = null;
     try { btLink.close('ib'); } catch (e) { }
-    ib.gid = null; ib.token = null; ib.seat = null; ib.st = null; ib.shown = {}; ib.ch = null; ib.chatSeenAt = null;
+    ib.gid = null; ib.token = null; ib.seat = null; ib.st = null; ib.cl = null; ib.want = undefined; ib.clSent = undefined; ib.clSending = false; ib.shown = {}; ib.ch = null; ib.chatSeenAt = null;
     let g = $('ib-game'); if (g) g.hidden = true;
   }
   function ibLeave() {
@@ -7474,7 +7510,33 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   async function ibNewDay() { let r = await ibApi('POST', 'newday', { tz: IB_TZ() }); if (r.s === 200) { ib.ch = null; ibSetSt(r.j); ib.ptom = null; ibpRender(); } else ibRefresh(); }
 
   // ---- the clock (the server holds t0; this only displays it) ----
-  function ibElapsed(me) { if (!me || !me.t0 || !ib.st) return 0; return Math.max(0, (ib.st.now - me.t0 + (Date.now() - (ib.stAt || Date.now()))) / 1000); }
+  // The clock runs only while this game's puzzle is in front of the player: its face is showing, no tutorial, and the page is visible and in focus.
+  // The server keeps the time; this tells it when the puzzle is in view and when it is not, and keeps saying so every few seconds (a heartbeat that stops stops the clock).
+  function ibLive() {
+    let me = ib.st && ib.st.me, g = $('ib-game');
+    return !!(me && g && !g.hidden && me.status === 'playing' && !me.canNewDay && me.t0 > 0 && !ib.pdown && ib.pv === 'face' && ib.pt == null && !$('bt-tut') && btInFocus());
+  }
+  function ibElapsedMs() { let c = ib.cl || { el: 0, since: 0 }; return c.el + (c.since ? Date.now() - c.since : 0); }
+  function ibClockTick() {
+    let me = ib.st && ib.st.me; if (!me) return;
+    let want = ibLive(), now = Date.now(); if (!ib.cl) ib.cl = { el: me.el || 0, since: 0 };
+    if (want !== ib.want) {   // the display stops or starts at once; the server is told straight after
+      if (!want && ib.cl.since) { ib.cl.el += now - ib.cl.since; ib.cl.since = 0; }
+      else if (want && !ib.cl.since) ib.cl.since = now;
+      ib.want = want;
+    }
+    if (me.t0 && me.status === 'playing' && !me.canNewDay && !ib.clSending && (ib.want !== ib.clSent || (ib.want && now - (ib.clBeat || 0) > 8000))) ibClockSend(ib.want);
+  }
+  async function ibClockSend(run) {
+    ib.clSending = true; ib.clSent = run; ib.clBeat = Date.now();
+    try {
+      let r = await ibApi('POST', 'clock', { run: run, tz: IB_TZ() });
+      if (r.s === 200 && r.j && r.j.me) { if (ib.want === run) ibSetSt(r.j); } else ib.clSent = null;
+    } finally { ib.clSending = false; }
+    if (ib.want !== run) ibClockTick();
+  }
+  setInterval(ibClockTick, 250); btFocusHooks.push(ibClockTick);
+  function ibElapsed(me) { if (!me || !me.t0 || !ib.st) return 0; return Math.max(0, ibElapsedMs() / 1000); }
   function ibClkText() {
     let me = ib.st && ib.st.me; if (!me) return '';
     if (me.status === 'won') return ibFmt(me.score);
@@ -7879,10 +7941,10 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     gid = gid || ab.gid; token = token === undefined ? ab.token : token;
     let url = act === 'games' ? API + '/ab/games' : API + '/ab/' + encodeURIComponent(gid) + '/' + act + (method === 'GET' ? '?tz=' + encodeURIComponent(AB_TZ()) : '');
     let h = {}; if (token) h['X-Seat-Token'] = token; if (body) h['Content-Type'] = 'application/json';
-    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
+    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', keepalive: act === 'clock' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
     catch (e) { return { s: 0, j: { error: 'offline' } }; }
   }
-  function abSetSt(j) { ab.st = j; ab.stAt = Date.now(); }
+  function abSetSt(j) { ab.st = j; ab.stAt = Date.now(); if (j && j.me) ab.cl = { el: j.me.el || 0, since: j.me.run && ab.want ? Date.now() : 0 }; }
 
   // ---- web push (the device's push address is told to each addaBear group; the notification tap opens ?kind=addabear&ab=<gid>) ----
   function abPushCan() { return btPushCan(); }
@@ -7980,7 +8042,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function abClose() {
     clearInterval(ab.poll); ab.poll = null;
     try { btLink.close('ab'); } catch (e) { }
-    ab.gid = null; ab.token = null; ab.seat = null; ab.st = null; ab.shown = {}; ab.ch = null; ab.chatSeenAt = null; ab.pl = null; ab.drag = null;
+    ab.gid = null; ab.token = null; ab.seat = null; ab.st = null; ab.cl = null; ab.want = undefined; ab.clSent = undefined; ab.clSending = false; ab.shown = {}; ab.ch = null; ab.chatSeenAt = null; ab.pl = null; ab.drag = null;
     let g = $('ab-game'); if (g) g.hidden = true;
   }
   function abLeave() {
@@ -8042,7 +8104,33 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   async function abNewDay() { let r = await abApi('POST', 'newday', { tz: AB_TZ() }); if (r.s === 200) { ab.ch = null; abSetSt(r.j); ab.ptom = null; abpRender(); } else abRefresh(); }
 
   // ---- the clock (the server holds t0; this only displays it) ----
-  function abElapsed(me) { if (!me || !me.t0 || !ab.st) return 0; return Math.max(0, (ab.st.now - me.t0 + (Date.now() - (ab.stAt || Date.now()))) / 1000); }
+  // The clock runs only while this game's puzzle is in front of the player: its face is showing, no tutorial, and the page is visible and in focus.
+  // The server keeps the time; this tells it when the puzzle is in view and when it is not, and keeps saying so every few seconds (a heartbeat that stops stops the clock).
+  function abLive() {
+    let me = ab.st && ab.st.me, g = $('ab-game');
+    return !!(me && g && !g.hidden && me.status === 'playing' && !me.canNewDay && me.t0 > 0 && !ab.pdown && ab.pv === 'face' && ab.pt == null && !$('bt-tut') && btInFocus());
+  }
+  function abElapsedMs() { let c = ab.cl || { el: 0, since: 0 }; return c.el + (c.since ? Date.now() - c.since : 0); }
+  function abClockTick() {
+    let me = ab.st && ab.st.me; if (!me) return;
+    let want = abLive(), now = Date.now(); if (!ab.cl) ab.cl = { el: me.el || 0, since: 0 };
+    if (want !== ab.want) {   // the display stops or starts at once; the server is told straight after
+      if (!want && ab.cl.since) { ab.cl.el += now - ab.cl.since; ab.cl.since = 0; }
+      else if (want && !ab.cl.since) ab.cl.since = now;
+      ab.want = want;
+    }
+    if (me.t0 && me.status === 'playing' && !me.canNewDay && !ab.clSending && (ab.want !== ab.clSent || (ab.want && now - (ab.clBeat || 0) > 8000))) abClockSend(ab.want);
+  }
+  async function abClockSend(run) {
+    ab.clSending = true; ab.clSent = run; ab.clBeat = Date.now();
+    try {
+      let r = await abApi('POST', 'clock', { run: run, tz: AB_TZ() });
+      if (r.s === 200 && r.j && r.j.me) { if (ab.want === run) abSetSt(r.j); } else ab.clSent = null;
+    } finally { ab.clSending = false; }
+    if (ab.want !== run) abClockTick();
+  }
+  setInterval(abClockTick, 250); btFocusHooks.push(abClockTick);
+  function abElapsed(me) { if (!me || !me.t0 || !ab.st) return 0; return Math.max(0, abElapsedMs() / 1000); }
   function abClkText() {
     let me = ab.st && ab.st.me; if (!me) return '';
     if (me.status === 'won') return abFmt(me.score);
@@ -8558,10 +8646,10 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     gid = gid || dn.gid; token = token === undefined ? dn.token : token;
     let url = act === 'games' ? API + '/dn/games' : API + '/dn/' + encodeURIComponent(gid) + '/' + act + (method === 'GET' ? '?tz=' + encodeURIComponent(DN_TZ()) : '');
     let h = {}; if (token) h['X-Seat-Token'] = token; if (body) h['Content-Type'] = 'application/json';
-    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
+    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', keepalive: act === 'clock' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
     catch (e) { return { s: 0, j: { error: 'offline' } }; }
   }
-  function dnSetSt(j) { dn.st = j; dn.stAt = Date.now(); }
+  function dnSetSt(j) { dn.st = j; dn.stAt = Date.now(); if (j && j.me) dn.cl = { el: j.me.el || 0, since: j.me.run && dn.want ? Date.now() : 0 }; }
 
   // ---- web push (the device's push address is told to each bearDance group; the notification tap opens ?kind=beardance&dn=<gid>) ----
   function dnPushCan() { return btPushCan(); }
@@ -8659,7 +8747,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function dnClose() {
     clearInterval(dn.poll); dn.poll = null;
     try { btLink.close('dn'); } catch (e) { }
-    dn.gid = null; dn.token = null; dn.seat = null; dn.st = null; dn.shown = {}; dn.ch = null; dn.chatSeenAt = null; dn.pl = null; dn.drag = null;
+    dn.gid = null; dn.token = null; dn.seat = null; dn.st = null; dn.cl = null; dn.want = undefined; dn.clSent = undefined; dn.clSending = false; dn.shown = {}; dn.ch = null; dn.chatSeenAt = null; dn.pl = null; dn.drag = null;
     let g = $('dn-game'); if (g) g.hidden = true;
   }
   function dnLeave() {
@@ -8720,7 +8808,33 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   async function dnNewDay() { let r = await dnApi('POST', 'newday', { tz: DN_TZ() }); if (r.s === 200) { dn.ch = null; dnSetSt(r.j); dn.ptom = null; dnpRender(); } else dnRefresh(); }
 
   // ---- the clock (the server holds t0; this only displays it) ----
-  function dnElapsed(me) { if (!me || !me.t0 || !dn.st) return 0; return Math.max(0, (dn.st.now - me.t0 + (Date.now() - (dn.stAt || Date.now()))) / 1000); }
+  // The clock runs only while this game's puzzle is in front of the player: its face is showing, no tutorial, and the page is visible and in focus.
+  // The server keeps the time; this tells it when the puzzle is in view and when it is not, and keeps saying so every few seconds (a heartbeat that stops stops the clock).
+  function dnLive() {
+    let me = dn.st && dn.st.me, g = $('dn-game');
+    return !!(me && g && !g.hidden && me.status === 'playing' && !me.canNewDay && me.t0 > 0 && !dn.pdown && dn.pv === 'face' && dn.pt == null && !$('bt-tut') && btInFocus());
+  }
+  function dnElapsedMs() { let c = dn.cl || { el: 0, since: 0 }; return c.el + (c.since ? Date.now() - c.since : 0); }
+  function dnClockTick() {
+    let me = dn.st && dn.st.me; if (!me) return;
+    let want = dnLive(), now = Date.now(); if (!dn.cl) dn.cl = { el: me.el || 0, since: 0 };
+    if (want !== dn.want) {   // the display stops or starts at once; the server is told straight after
+      if (!want && dn.cl.since) { dn.cl.el += now - dn.cl.since; dn.cl.since = 0; }
+      else if (want && !dn.cl.since) dn.cl.since = now;
+      dn.want = want;
+    }
+    if (me.t0 && me.status === 'playing' && !me.canNewDay && !dn.clSending && (dn.want !== dn.clSent || (dn.want && now - (dn.clBeat || 0) > 8000))) dnClockSend(dn.want);
+  }
+  async function dnClockSend(run) {
+    dn.clSending = true; dn.clSent = run; dn.clBeat = Date.now();
+    try {
+      let r = await dnApi('POST', 'clock', { run: run, tz: DN_TZ() });
+      if (r.s === 200 && r.j && r.j.me) { if (dn.want === run) dnSetSt(r.j); } else dn.clSent = null;
+    } finally { dn.clSending = false; }
+    if (dn.want !== run) dnClockTick();
+  }
+  setInterval(dnClockTick, 250); btFocusHooks.push(dnClockTick);
+  function dnElapsed(me) { if (!me || !me.t0 || !dn.st) return 0; return Math.max(0, dnElapsedMs() / 1000); }
   function dnClkText() {
     let me = dn.st && dn.st.me; if (!me) return '';
     if (me.status === 'won') return dnFmt(me.score);
