@@ -1128,7 +1128,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 #bbp .bbp-cvf input::placeholder { color: #d6dde6; }
 .bbp-cvf a { flex: none; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; font-style: italic; font-size: 15px; }
 .bbp-sb { flex: 1; min-height: 0; overflow: auto; padding-top: 8px; }
-.bb-svg { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.bb-svg { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .bb-nb { font-size: 3.2em; font-weight: 700; text-align: center; }
 #bbp-back .bbp-top a, #bbp-back .bt-bar a { color: #ffffff; font-weight: 400; text-shadow: none; }   /* the links on the back of an bearBattle card are white on maroon */
 .bb-ctl { flex: none; display: flex; justify-content: space-around; align-items: center; min-height: 44px; font-style: italic; font-size: 17px; }
@@ -9356,7 +9356,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 
   // ================= bearBattle MODULE (its own module: its own state, storage, server routes (/bb/) and screens) =================
   // One Tango-style puzzle a day per player (noses and claws on a 6x6 board), scored by the time it takes (the server keeps the clock). Groups of up to six; the card is one per day per player across all of that player's bearBattle groups.
-  let bb = { gid: null, token: null, seat: null, st: null, stAt: 0, stRef: null, shown: {}, poll: null, pdown: true, pv: 'face', pt: null, ptom: null, pgl: null, pgh: {}, pday: null, ch: null, tomKey: '', tomScore: null, phB: '', phF: '', phCv: '', chatSeenAt: null, starting: false, pl: null, sel: null, hl: null, drag: null, sending: false, sendAt: 0 };
+  let bb = { gid: null, token: null, seat: null, st: null, stAt: 0, stRef: null, shown: {}, poll: null, pdown: true, pv: 'face', pt: null, ptom: null, pgl: null, pgh: {}, pday: null, ch: null, tomKey: '', tomScore: null, phB: '', phF: '', phCv: '', chatSeenAt: null, starting: false, pl: null, sel: null, hl: null, drag: null, sending: false, sendAt: 0, sw: null, noClick: false };
   let bbMsgTimer = null, bbHbAt = 0, bbLFlushing = false, bbPushAll = false;
   const BB_PHONE = (function () { try { let u = navigator.userAgent || ''; return /iPhone|iPod/.test(u) || window.btAndroidPhone(u); } catch (e) { return false; } })();
   function BB_TZ() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } }
@@ -9533,6 +9533,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     document.body.appendChild(g);
     let p = $('bbp');
     p.addEventListener('click', bbpClick);
+    p.addEventListener('pointerdown', bbSwDown); p.addEventListener('pointermove', bbSwMove); p.addEventListener('pointerup', bbSwUp); p.addEventListener('pointercancel', bbSwCancel);
     p.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'bbp-cvin') { e.preventDefault(); bbpSendChat(); } });
     addEventListener('resize', bbpLayout); addEventListener('orientationchange', function () { setTimeout(bbpLayout, 250); });
   }
@@ -9812,8 +9813,50 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (!confirm('Remove ' + it.name + ' from this group?')) return;
     let r = await bbApi('POST', 'drop', { target: it.n }); if (r.s === 200 && r.j && r.j.me) { bbSetSt(r.j); bbpRender(); } else bbRefresh();
   }
+  // A swipe across the grid paints X onto empty spaces (when it starts on an empty space) or clears X from spaces (when it starts on an X).
+  // Paws are never touched, and the swipe carries on through and past them, in any direction, over any spaces its path crosses (diagonals included).
+  function bbSwCell(x, y) {
+    let s = $('bb-svg'), me = bb.st && bb.st.me; if (!s || !me || !me.puz) return -1;
+    let n = me.puz.n, D = bbDim(n), r = s.getBoundingClientRect(), u = (x - r.left) / r.width * D, v = (y - r.top) / r.height * D;
+    if (u < BB_PAD || v < BB_PAD || u >= D - BB_PAD || v >= D - BB_PAD) return -1;
+    return Math.floor((v - BB_PAD) / BB_STEP) * n + Math.floor((u - BB_PAD) / BB_STEP);
+  }
+  function bbSwDown(e) {
+    bb.sw = null; if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!e.target.closest || !e.target.closest('#bb-svg') || !bbCanDraw()) return;
+    let pl = bbPlay(), c = bbSwCell(e.clientX, e.clientY); if (!pl || c < 0) return;
+    let v = pl.cells[c];   // a swipe that starts on a paw paints nothing; it is only a tap there
+    bb.sw = { id: e.pointerId, paw: v !== '' && v !== 'x', from: v === '' ? 'x' : '', want: v === '' ? '' : 'x', start: c, x: e.clientX, y: e.clientY, moved: false, pushed: false, ex: e.clientX, ey: e.clientY };
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) { }
+  }
+  function bbSwApply(c) {
+    let pl = bb.pl, w = bb.sw; if (!pl || !w || c < 0 || pl.cells[c] !== w.want) return false;
+    if (!w.pushed) { pl.hist.push(pl.cells.join(',')); if (pl.hist.length > 400) pl.hist.shift(); w.pushed = true; }
+    pl.cells[c] = w.from; return true;
+  }
+  function bbSwMove(e) {
+    let w = bb.sw; if (!w || e.pointerId !== w.id || w.paw) return;
+    if (!bbCanDraw()) { bbSwCancel(e); return; }
+    let s = $('bb-svg'); if (!s) return; let r = s.getBoundingClientRect(), step = Math.max(2, r.width / 60), dx = e.clientX - w.x, dy = e.clientY - w.y, len = Math.hypot(dx, dy), k = Math.max(1, Math.ceil(len / step)), ch = false;
+    for (let i = 1; i <= k; i++) {
+      let c = bbSwCell(w.x + dx * i / k, w.y + dy * i / k);
+      if (c < 0) continue;
+      if (!w.moved) { if (c === w.start) continue; w.moved = true; if (bbSwApply(w.start)) ch = true; }
+      if (bbSwApply(c)) ch = true;
+    }
+    w.x = e.clientX; w.y = e.clientY;
+    if (w.moved) e.preventDefault();
+    if (ch) { bb.hl = null; bb.ghost = null; bbPlaySave(); bb.phF = ''; bbpRender(); }
+  }
+  function bbSwUp(e) {
+    let w = bb.sw; if (!w || e.pointerId !== w.id) return; bb.sw = null;
+    // the tap is acted on here, not waited for as a click, so it works whether or not the browser goes on to send one
+    if (!w.moved && Math.hypot(e.clientX - w.ex, e.clientY - w.ey) < 12) { bb.noClick = true; setTimeout(function () { bb.noClick = false; }, 400); bbTap(e); }
+    else { bb.noClick = true; setTimeout(function () { bb.noClick = false; }, 60); }
+  }
+  function bbSwCancel(e) { let w = bb.sw; bb.sw = null; if (w && w.moved) { bb.noClick = true; setTimeout(function () { bb.noClick = false; }, 60); } }
   async function bbpClick(e) {
-    if (e.target.closest && e.target.closest('#bb-svg')) { bbTap(e); return; }
+    if (e.target.closest && e.target.closest('#bb-svg')) { if (bb.noClick) return; bbTap(e); return; }
     let dx = e.target.closest('[data-x]'); if (dx) { e.preventDefault(); e.stopPropagation(); let n = +dx.getAttribute('data-x'), it = bb.st && bb.st.seats.find(function (x) { return x.n === n; }); if (it) bbDropAsk(it); return; }
     if (btGroupsClick(e, 'bb')) return;
     let a = e.target.closest('[data-a]'), r = e.target.closest('[data-n]');
