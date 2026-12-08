@@ -843,9 +843,9 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 #gwp { display: none; }
 .gw-x { position: absolute; left: calc(var(--gwcw) * .065 + 2px); top: calc(var(--gwcw) * .05 + 2px); width: 30px; height: 30px; padding: 0; margin: 0; background: none; border: 0; border-radius: 6px; color: #f6f0e4; cursor: pointer; z-index: 2; }
 .gw-x[hidden] { display: none; }
-.gw-x::before, .gw-x::after, .gwp-x::before, .gwp-x::after, .btg-gx::before, .btg-gx::after, .bmp-x::before, .bmp-x::after, .ibp-x::before, .ibp-x::after, .abp-x::before, .abp-x::after, .dnp-x::before, .dnp-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 1px; background: currentColor; }
-.gw-x::before, .gwp-x::before, .btg-gx::before, .bmp-x::before, .ibp-x::before, .abp-x::before, .dnp-x::before { transform: translate(-50%, -50%) rotate(45deg); }
-.gw-x::after, .gwp-x::after, .btg-gx::after, .bmp-x::after, .ibp-x::after, .abp-x::after, .dnp-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.gw-x::before, .gw-x::after, .gwp-x::before, .gwp-x::after, .btg-gx::before, .btg-gx::after, .bmp-x::before, .bmp-x::after, .ibp-x::before, .ibp-x::after, .abp-x::before, .abp-x::after, .dnp-x::before, .dnp-x::after, .bbp-x::before, .bbp-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 1px; background: currentColor; }
+.gw-x::before, .gwp-x::before, .btg-gx::before, .bmp-x::before, .ibp-x::before, .abp-x::before, .dnp-x::before, .bbp-x::before { transform: translate(-50%, -50%) rotate(45deg); }
+.gw-x::after, .gwp-x::after, .btg-gx::after, .bmp-x::after, .ibp-x::after, .abp-x::after, .dnp-x::after, .bbp-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
 .gw-x:hover { color: #fff; background: rgba(0,0,0,.18); }
 .gw-x:focus-visible, .gwp-x:focus-visible, .btg-gx:focus-visible { outline: 2px solid #f6f0e4; outline-offset: 1px; }
 .gwp-x { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; margin: 0; background: none; border: 0; border-radius: 22px; color: #2b2620; }
@@ -894,8 +894,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 .gwp-card.down .gwp-face, .gwp-card:not(.down) .gwp-back { pointer-events: none; }
 .gwp-top { position: relative; z-index: 1; flex: none; display: flex; justify-content: space-between; align-items: center; padding: calc(var(--gwcw) * .06) calc(var(--gwcw) * .1) 0; color: #f6f0e4; font-style: italic; font-size: 16px; }
 .gwp-top a { position: relative; color: inherit; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; }
-.gwp-rows::before, .gwp-rows::after, .bmp-rows::before, .bmp-rows::after, .ibp-rows::before, .ibp-rows::after, .abp-rows::before, .abp-rows::after, .dnp-rows::before, .dnp-rows::after { content: ''; flex: .4 1 0; }   /* the pillboxes keep 90% of their old gaps; the remaining 10% is shared equally above and below them */
-.gwp-rows, .bmp-rows, .ibp-rows, .abp-rows, .dnp-rows { top: -15.4px; }   /* then lifted so that the space from the top links to the first pillbox equals the space from the last pillbox to the Foyer link (the link texts sit inside 44px boxes) */
+.gwp-rows::before, .gwp-rows::after, .bmp-rows::before, .bmp-rows::after, .ibp-rows::before, .ibp-rows::after, .abp-rows::before, .abp-rows::after, .dnp-rows::before, .dnp-rows::after, .bbp-rows::before, .bbp-rows::after { content: ''; flex: .4 1 0; }   /* the pillboxes keep 90% of their old gaps; the remaining 10% is shared equally above and below them */
+.gwp-rows, .bmp-rows, .ibp-rows, .abp-rows, .dnp-rows, .bbp-rows { top: -15.4px; }   /* then lifted so that the space from the top links to the first pillbox equals the space from the last pillbox to the Foyer link (the link texts sit inside 44px boxes) */
 .gwp-rows { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: calc(var(--gwcw) * .08); }
 .gwp-row { position: relative; flex: .9 1 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .gwp-sc { position: absolute; top: 50%; transform: translateY(-50%); right: 22px; font-weight: 400; font-size: 17px; line-height: 1; white-space: nowrap; }
@@ -1037,6 +1037,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 #dn-game { position: fixed; inset: 0; z-index: 6; background: #ffffff; color: #2b1d16; overflow: hidden; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); font-family: Georgia, "Times New Roman", serif; }
 #dn-game[hidden] { display: none; }
 #dn-msg { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 12px; right: 12px; text-align: center; font-size: 14px; pointer-events: none; z-index: 9; }
+#dn-msg:not(:empty) { left: 24px; right: 24px; padding: 6px 12px; border-radius: 12px; background: rgba(255,255,255,.94); color: #141414; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
 #dnp { position: relative; flex: 1; min-height: 0; padding: 8px; box-sizing: border-box; --dncw: 300px; }
 #dnp, #dnp * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .dnp-card { width: 100%; height: 100%; perspective: 1200px; }
@@ -1080,6 +1081,60 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 .dn-ctl a { min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center; text-decoration: underline; }
 /* bearDance: the card face is brown with a beige board */
 .dn-svg .dn-pc { pointer-events: none; }
+:root { --bb-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 140' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='90' height='140' fill='%2333404f'/%3E%3Crect x='1' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='1' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='11' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='21' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='31' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='41' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='51' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='51' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='51' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='61' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='71' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='81' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='91' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='101' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='1' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='111' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='121' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='31' y='121' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='81' y='121' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='11' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='21' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='41' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='51' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='61' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3Crect x='71' y='131' width='8' height='8' rx='1.6' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E"); }
+#setup.bb-bg { background: #33404f var(--bb-art) center / cover no-repeat; }
+#setup.bb-nodlg .dialog { display: none; }
+#bb-notice { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; background: #ffffff; border: 1px solid #b8c2cf; border-radius: 10px; padding: 18px 22px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.3); color: #141a21; max-width: 86vw; }
+#bb-notice p { margin: 0 0 12px; }
+#bb-notice button { margin: 0 4px; min-height: 44px; min-width: 44px; }
+.bbp-ft span a { max-width: none; overflow: visible; }
+#bb-game { position: fixed; inset: 0; z-index: 6; background: #ffffff; color: #141a21; overflow: hidden; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); font-family: Georgia, "Times New Roman", serif; }
+#bb-game[hidden] { display: none; }
+#bb-msg { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 12px; right: 12px; text-align: center; font-size: 14px; pointer-events: none; z-index: 9; }
+#bb-msg:not(:empty) { left: 24px; right: 24px; padding: 6px 12px; border-radius: 12px; background: rgba(255,255,255,.94); color: #141414; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+#bbp { position: relative; flex: 1; min-height: 0; padding: 8px; box-sizing: border-box; --bbcw: 300px; }
+#bbp, #bbp * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.bbp-card { width: 100%; height: 100%; perspective: 1200px; }
+.bb-inner { position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+.bbp-card.down .bb-inner { transform: rotateY(180deg); }
+.bb-face { position: absolute; inset: 0; box-sizing: border-box; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: calc(var(--bbcw) * .05); border: 1px solid #141a21; box-shadow: 0 2px 8px rgba(20,26,33,.35); }
+.bb-front { background: #33404f; color: #ffffff; display: flex; flex-direction: column; align-items: stretch; padding: 4px 8px 6px; font-size: 15px; }
+.bb-front a { color: #ffffff; }
+.bb-back { transform: rotateY(180deg); background: #33404f var(--bb-art) center / cover no-repeat; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; }
+.bb-back::before { content: ""; position: absolute; inset: calc(var(--bbcw) * .05); border: 2px solid #ffffff; border-radius: calc(var(--bbcw) * .03); opacity: .9; pointer-events: none; }
+.bbp-card.down .bbp-face, .bbp-card:not(.down) .bbp-back { pointer-events: none; }
+.bbp-ft { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 10px; font-style: italic; font-size: 15px; flex: none; }
+.bbp-ft span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bbp-ft a { flex: none; max-width: 50%; min-height: 44px; display: flex; align-items: center; text-decoration: underline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bbp-slim { display: flex; justify-content: space-between; align-items: center; min-height: 44px; flex: none; font-style: italic; font-size: 15px; }
+.bbp-slim a { text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
+.bb-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.bb-clk { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 20px; font-style: normal; }
+.bbp-top { position: relative; z-index: 1; flex: none; display: flex; justify-content: space-between; align-items: center; padding: calc(var(--bbcw) * .06) calc(var(--bbcw) * .1) 0; color: #ffffff; font-style: italic; font-size: 16px; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
+.bbp-top a { position: relative; color: inherit; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; }
+.bbp-top a sup.bbp-un { position: absolute; top: calc(50% - 1.15em); right: -.55em; font-style: inherit; font-size: .8em; line-height: 1; color: #ffffff; font-weight: 700; text-decoration: none; }
+.bbp-rows { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: calc(var(--bbcw) * .08); }
+.bbp-row { position: relative; flex: .9 1 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.bbp-sc { position: absolute; top: 50%; transform: translateY(-50%); right: 22px; font-weight: 400; font-size: 17px; line-height: 1; white-space: nowrap; }
+.bbp-sc sup { font-size: .7em; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; }
+.bbp-nb { position: relative; width: 66%; height: 44px; box-sizing: border-box; background: #ffffff; color: #141a21; border-radius: 99px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: pre; padding: 0 10px; }
+.bbp-x { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; margin: 0; background: none; border: 0; border-radius: 22px; color: #141a21; }
+.bbp-cv { flex: 1; min-height: 0; overflow-y: auto; padding-top: 8px; font-size: 17px; line-height: 1.35; }
+.bbp-cv p { margin: 0 0 .4em; overflow-wrap: anywhere; }
+.bbp-cv p.me b { color: #ffffff; }
+.bbp-cv .cv-a { color: #ffffff; }
+.bbp-cvf { flex: none; display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid rgba(255,255,255,.4); }
+#bbp .bbp-cvf input { flex: 1; min-width: 0; font: inherit; font-size: 16px; border: 0; border-bottom: 2px solid #ffffff; background: transparent; color: #ffffff; outline: none; border-radius: 0; padding: 6px 0; -webkit-user-select: text; user-select: text; }
+#bbp .bbp-cvf input::placeholder { color: #d6dde6; }
+.bbp-cvf a { flex: none; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; font-style: italic; font-size: 15px; }
+.bbp-sb { flex: 1; min-height: 0; overflow: auto; padding-top: 8px; }
+.bb-svg { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.bb-nb { font-size: 3.2em; font-weight: 700; text-align: center; }
+#bbp-back .bbp-top a, #bbp-back .bt-bar a { color: #ffffff; font-weight: 400; text-shadow: none; }   /* the links on the back of an bearBattle card are white on maroon */
+.bb-ctl { flex: none; display: flex; justify-content: space-around; align-items: center; min-height: 44px; font-style: italic; font-size: 17px; }
+.bb-ctl a { min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center; text-decoration: underline; }
+.bb-svg .bb-pc { pointer-events: none; }
+#bt-tut.tut-bb .bt-tut-in { background: #33404f; border-color: #141a21; }
 #bt-tut { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; font-family: Georgia, "Times New Roman", serif; }
 .bt-tut-in { position: relative; width: min(100%, 420px); max-height: 100%; overflow: auto; background: #7a1f2b; color: #ffffff; border: 1px solid #4a0f18; border-radius: 14px; padding: 12px 18px 20px; box-sizing: border-box; }
 .ibp-ft span a, .bmp-ft span a { max-width: none; overflow: visible; }
@@ -9099,7 +9154,726 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   });
   // ================= END bearDance MODULE =================
 
-  // ================= tutorials (shared by addaBear, bearDance, bearMaze and ineBear8): a looping picture and a few words =================
+  // ================= bearBattle MODULE (its own module: its own state, storage, server routes (/bb/) and screens; built like ineBear8, addaBear and bearDance) =================
+  // Queens' rules on a board of coloured areas: one paw in every row, column and area, and no two paws touching (corners too).  A tap puts an X (this space holds no paw), a second tap a black paw, a third clears it.
+  const BB_COL = ['#86c2cc', '#2e8aa8', '#e68a82', '#c94a3c', '#e0a33a', '#8c6bb1', '#3f9b6a', '#b5527f', '#1f5f8b'];   // sky, teal, pink, red, gold, purple, green, plum, blue: Wordage's bonus colours, then the other paw colours addaBear uses
+  const BB_STEP = 60, BB_PAD = 6;
+  function bbDim(n) { return n * BB_STEP + 2 * BB_PAD; }
+  // The cells whose paw breaks a rule right now (shared row, column or area, or touching another paw).
+  function bbConflicts(P, cells) {
+    let n = P.n, qs = [], bad = {};
+    for (let i = 0; i < n * n; i++) if (cells[i] === 'q') qs.push(i);
+    for (let a = 0; a < qs.length; a++) for (let b = a + 1; b < qs.length; b++) {
+      let x = qs[a], y = qs[b], rx = Math.floor(x / n), ry = Math.floor(y / n), cx = x % n, cy = y % n;
+      if (rx === ry || cx === cy || P.r[x] === P.r[y] || (Math.abs(rx - ry) <= 1 && Math.abs(cx - cy) <= 1)) { bad[x] = 1; bad[y] = 1; }
+    }
+    return bad;
+  }
+  // The one solution of a board, as a string of "q" and "." (used to tell a wrong paw from a right one; the worker holds the real check).
+  function bbSolve(P) {
+    let n = P.n, cols = [], uc = [], ug = [], sol = null;
+    let go = function (r) {
+      if (sol) return;
+      if (r === n) { let a = []; for (let i = 0; i < n * n; i++) a.push('.'); cols.forEach(function (c, k) { a[k * n + c] = 'q'; }); sol = a.join(''); return; }
+      for (let c = 0; c < n && !sol; c++) {
+        let g = P.r.charCodeAt(r * n + c) - 48; if (uc[c] || ug[g] || (r > 0 && Math.abs(cols[r - 1] - c) <= 1)) continue;
+        uc[c] = ug[g] = true; cols.push(c); go(r + 1); cols.pop(); uc[c] = ug[g] = false;
+      }
+    };
+    go(0); return sol;
+  }
+  const BB_PAWG = '<g class="bb-pc" fill="#111" stroke="rgba(255,255,255,.85)" stroke-width="6" paint-order="stroke">' + AB_PAW + '</g>';
+  function bbPiece(s, c, n, ghost) {   // a paw or an X in cell c
+    let x = BB_PAD + (c % n) * BB_STEP, y = BB_PAD + Math.floor(c / n) * BB_STEP;
+    if (s === 'x') return '<path class="bb-pc" d="M ' + (x + 19) + ' ' + (y + 19) + ' L ' + (x + 41) + ' ' + (y + 41) + ' M ' + (x + 41) + ' ' + (y + 19) + ' L ' + (x + 19) + ' ' + (y + 41) + '" fill="none" stroke="#111" stroke-width="4.4" stroke-linecap="round" opacity="' + (ghost ? .5 : .78) + '"/>';
+    return '<g class="bb-pc" transform="translate(' + (x + 8) + ' ' + (y + 8) + ') scale(.44)"' + (ghost ? ' opacity=".55"' : '') + '>' + BB_PAWG + '</g>';
+  }
+  function bbBoardSvg(P, cells, own, extra) {   // cells: n*n entries, 'q', 'x' or ''
+    let n = P.n, D = bbDim(n), reg = function (i) { return P.r.charCodeAt(i) - 48; }, bad = own ? bbConflicts(P, cells) : {};
+    let h = '<svg class="bb-svg" ' + (own ? 'id="bb-svg" ' : '') + 'viewBox="0 0 ' + D + ' ' + D + '" data-n="' + n + '"><defs><pattern id="bbh" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4.5" height="9" fill="#5e0a0a" opacity=".6"/></pattern></defs><rect width="' + D + '" height="' + D + '" rx="9" fill="#111"/>';
+    for (let i = 0; i < n * n; i++) {
+      let x = BB_PAD + (i % n) * BB_STEP, y = BB_PAD + Math.floor(i / n) * BB_STEP;
+      h += '<rect x="' + x + '" y="' + y + '" width="' + BB_STEP + '" height="' + BB_STEP + '" fill="' + BB_COL[reg(i)] + '"/>';
+    }
+    for (let i = 0; i < n * n; i++) {
+      let r = Math.floor(i / n), c = i % n, x = BB_PAD + c * BB_STEP, y = BB_PAD + r * BB_STEP;
+      if (c < n - 1) { let t = reg(i) !== reg(i + 1); h += '<path d="M ' + (x + BB_STEP) + ' ' + y + ' V ' + (y + BB_STEP) + '" stroke="' + (t ? '#111' : 'rgba(0,0,0,.3)') + '" stroke-width="' + (t ? 3.6 : 1) + '"/>'; }
+      if (r < n - 1) { let t = reg(i) !== reg(i + n); h += '<path d="M ' + x + ' ' + (y + BB_STEP) + ' H ' + (x + BB_STEP) + '" stroke="' + (t ? '#111' : 'rgba(0,0,0,.3)') + '" stroke-width="' + (t ? 3.6 : 1) + '"/>'; }
+    }
+    for (let i = 0; i < n * n; i++) if (bad[i]) h += '<rect x="' + (BB_PAD + (i % n) * BB_STEP) + '" y="' + (BB_PAD + Math.floor(i / n) * BB_STEP) + '" width="' + BB_STEP + '" height="' + BB_STEP + '" fill="url(#bbh)"/>';
+    for (let i = 0; i < n * n; i++) if (cells[i]) h += bbPiece(cells[i], i, n);
+    return h + (extra || '') + '</svg>';
+  }
+
+  const BB_NAMES = ["sky", "teal", "pink", "red", "gold", "purple", "green", "plum", "blue"];
+  function bbRun(P, qs, level) {
+    const n = P.n, N = n * n, reg = (i) => P.r.charCodeAt(i) - 48, row = (i) => Math.floor(i / n), col = (i) => i % n;
+    const ok = new Array(N).fill(true), q = [], steps = [];
+    const rows = [], cols = [], regs = [];
+    for (let k = 0; k < n; k++) {
+      rows.push([]);
+      cols.push([]);
+      regs.push([]);
+    }
+    for (let i = 0; i < N; i++) {
+      rows[row(i)].push(i);
+      cols[col(i)].push(i);
+      regs[reg(i)].push(i);
+    }
+    const nm = (g) => BB_NAMES[g] || "colour " + (g + 1);
+    const hits = (a, b) => row(a) === row(b) || col(a) === col(b) || reg(a) === reg(b) || Math.abs(row(a) - row(b)) <= 1 && Math.abs(col(a) - col(b)) <= 1;
+    const place = (i, why) => {
+      q.push(i);
+      if (why) steps.push({ t: "q", i, why });
+      for (let j = 0; j < N; j++) if (hits(i, j)) ok[j] = false;
+    };
+    const elim = (cells, why) => {
+      let any = false;
+      for (const c of cells) if (ok[c]) {
+        ok[c] = false;
+        steps.push({ t: "x", i: c, why });
+        any = true;
+      }
+      return any;
+    };
+    for (const i of qs) place(i, "");
+    const hasQ = (cells) => cells.some((c) => q.includes(c));
+    const free = (units) => units.map((u, k) => k).filter((k) => !hasQ(units[k]));
+    const okIn = (u) => u.filter((c) => ok[c]);
+    const subsets = (ks, size) => {
+      const out = [];
+      const go = (s, cur) => {
+        if (cur.length === size) {
+          out.push(cur.slice());
+          return;
+        }
+        for (let t = s; t < ks.length; t++) {
+          cur.push(ks[t]);
+          go(t + 1, cur);
+          cur.pop();
+        }
+      };
+      go(0, []);
+      return out;
+    };
+    const list = (a, f) => a.map(f).join(" and ");
+    for (let guard = 0; guard < 400 && q.length < n; guard++) {
+      let moved = false;
+      for (const [units, label, nameOf] of [[rows, "row", (k) => "row " + (k + 1)], [cols, "column", (k) => "column " + (k + 1)], [regs, "area", (k) => "the " + nm(k) + " area"]]) {
+        for (const k of free(units)) {
+          const c = okIn(units[k]);
+          if (c.length === 1) {
+            place(c[0], "Only one space is left in " + nameOf(k) + ", so the paw goes here.");
+            moved = true;
+            break;
+          }
+        }
+        if (moved) break;
+      }
+      if (moved) continue;
+      for (const g of free(regs)) {
+        const c = okIn(regs[g]), rs = new Set(c.map(row)), cs = new Set(c.map(col));
+        if (rs.size === 1) {
+          const r = [...rs][0];
+          if (elim(rows[r].filter((x) => reg(x) !== g), "The " + nm(g) + " paw has to be in row " + (r + 1) + ", so no other area can have its paw there.")) {
+            moved = true;
+            break;
+          }
+        }
+        if (cs.size === 1) {
+          const k = [...cs][0];
+          if (elim(cols[k].filter((x) => reg(x) !== g), "The " + nm(g) + " paw has to be in column " + (k + 1) + ", so no other area can have its paw there.")) {
+            moved = true;
+            break;
+          }
+        }
+      }
+      if (moved) continue;
+      for (const [units, nameOf] of [[rows, (k) => "row " + (k + 1)], [cols, (k) => "column " + (k + 1)]]) {
+        for (const k of free(units)) {
+          const c = okIn(units[k]), gs = new Set(c.map(reg));
+          if (gs.size === 1) {
+            const g = [...gs][0];
+            if (elim(regs[g].filter((x) => !units[k].includes(x)), "The paw in " + nameOf(k) + " has to be " + nm(g) + ", so the rest of the " + nm(g) + " area is out.")) {
+              moved = true;
+              break;
+            }
+          }
+        }
+        if (moved) break;
+      }
+      if (moved) continue;
+      if (level >= 2) {
+        for (let size = 2; size <= n - 2 && !moved; size++) {
+          for (const set of subsets(free(regs), size)) {
+            const cells = set.flatMap((g) => okIn(regs[g]));
+            for (const [units, nameOf, key] of [[rows, (k) => "row " + (k + 1), row], [cols, (k) => "column " + (k + 1), col]]) {
+              const us = [...new Set(cells.map(key))];
+              if (us.length === size && elim(us.flatMap((u) => units[u]).filter((x) => !set.includes(reg(x))), "The " + list(set, nm) + " areas can only use " + list(us, nameOf) + " between them, so no other area can use " + (size === 2 ? "those two" : "those") + ".")) {
+                moved = true;
+                break;
+              }
+            }
+            if (moved) break;
+          }
+          if (moved) break;
+          for (const [units, nameOf] of [[rows, (k) => "row " + (k + 1)], [cols, (k) => "column " + (k + 1)]]) {
+            for (const set of subsets(free(units), size)) {
+              const cells = set.flatMap((u) => okIn(units[u])), gs = [...new Set(cells.map(reg))];
+              if (gs.length === size && elim(gs.flatMap((g) => regs[g]).filter((x) => !set.includes(units === rows ? row(x) : col(x))), list(set, nameOf) + " can only hold the " + list(gs, nm) + " areas, so the rest of those areas are out.")) {
+                moved = true;
+                break;
+              }
+            }
+            if (moved) break;
+          }
+        }
+      }
+      if (moved) continue;
+      if (level >= 3) {
+        for (let c = 0; c < N && !moved; c++) {
+          if (!ok[c]) continue;
+          const left = ok.map((v, j) => v && !hits(c, j));
+          const dead = (units, nameOf, own) => {
+            for (const k of free(units)) {
+              if (k === own) continue;
+              if (!units[k].some((x) => left[x])) return nameOf(k);
+            }
+            return "";
+          };
+          const d = dead(rows, (k) => "row " + (k + 1), row(c)) || dead(cols, (k) => "column " + (k + 1), col(c)) || dead(regs, (k) => "the " + nm(k) + " area", reg(c));
+          if (d) {
+            ok[c] = false;
+            steps.push({ t: "x", i: c, why: "A paw here would leave " + d + " with nowhere to go." });
+            moved = true;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+    return { steps, qs: q, solved: q.length === n };
+  }
+
+  // ================= bearBattle MODULE (its own module: its own state, storage, server routes (/bb/) and screens) =================
+  // One Tango-style puzzle a day per player (noses and claws on a 6x6 board), scored by the time it takes (the server keeps the clock). Groups of up to six; the card is one per day per player across all of that player's bearBattle groups.
+  let bb = { gid: null, token: null, seat: null, st: null, stAt: 0, stRef: null, shown: {}, poll: null, pdown: true, pv: 'face', pt: null, ptom: null, pgl: null, pgh: {}, pday: null, ch: null, tomKey: '', tomScore: null, phB: '', phF: '', phCv: '', chatSeenAt: null, starting: false, pl: null, sel: null, hl: null, drag: null, sending: false, sendAt: 0 };
+  let bbMsgTimer = null, bbHbAt = 0, bbLFlushing = false, bbPushAll = false;
+  const BB_PHONE = (function () { try { let u = navigator.userAgent || ''; return /iPhone|iPod/.test(u) || window.btAndroidPhone(u); } catch (e) { return false; } })();
+  function BB_TZ() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } }
+  function bbEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function bbFmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function bbMsg(t, ms) { let m = $('bb-msg'); if (!m) return; m.textContent = t; clearTimeout(bbMsgTimer); bbMsgTimer = setTimeout(function () { m.textContent = ''; }, ms || 3500); }
+
+  // ---- this device's seats: { gid: { seats: { "0": {token, name} } } } in localStorage "bt_bb" ----
+  function bbKeys() { try { return JSON.parse(localStorage.getItem('bt_bb') || '{}') || {}; } catch (e) { return {}; } }
+  function bbSeatsOf(gid) { let r = bbKeys()[gid]; return r && r.seats ? r.seats : {}; }
+  function bbSaveKey(gid, token, seat, name) { let k = bbKeys(), v = bbSeatsOf(gid); v[seat] = { token: token, name: name || (v[seat] && v[seat].name) || '' }; k[gid] = { seats: v }; localStorage.setItem('bt_bb', JSON.stringify(k)); }
+  function bbMine(gid) {   // the seat on this device that belongs to the signed-in name (else the first one)
+    let seats = bbSeatsOf(gid), sk = Object.keys(seats), owner = (getOwner() || '').toLowerCase(); if (!sk.length) return null;
+    let m = sk.find(function (n) { return (seats[n].name || '').toLowerCase() === owner; }); if (m === undefined) m = sk[0];
+    return { n: +m, token: seats[m].token, name: seats[m].name || '' };
+  }
+  // Another bearBattle group on this device where the same name holds a seat: proof, to the worker, that this seat is the same player (one card a day).
+  function bbVouch(exceptGid, name) {
+    try { let k = bbKeys(), nm = String(name || '').toLowerCase(); if (!nm) return null;
+      for (const gid of Object.keys(k)) { if (gid === exceptGid) continue; let sv = bbSeatsOf(gid); for (const n of Object.keys(sv)) if (String(sv[n].name || '').toLowerCase() === nm && sv[n].token) return { gid: gid, token: sv[n].token }; } } catch (e) { }
+    return null;
+  }
+  function bbTabMap() { try { return JSON.parse(sessionStorage.getItem('bt_bb_tab') || '{}') || {}; } catch (e) { return {}; } }
+  function bbTabRec(gid) { let r = bbTabMap()[gid]; return r && r.token ? r : null; }
+  function bbSetTabSeat(gid, seat, token) { try { let m = bbTabMap(); m[gid] = { seat: seat, token: token }; sessionStorage.setItem('bt_bb_tab', JSON.stringify(m)); } catch (e) { } }
+  // A group that no longer exists (the worker answers 404): forget it on this device.
+  function bbPrune(gid) {
+    try { let k = bbKeys(); delete k[gid]; localStorage.setItem('bt_bb', JSON.stringify(k)); } catch (e) { }
+    try { if (localStorage.getItem('bt_bb_last') === gid) localStorage.removeItem('bt_bb_last'); } catch (e) { }
+    try { let m = bbTabMap(); delete m[gid]; sessionStorage.setItem('bt_bb_tab', JSON.stringify(m)); } catch (e) { }
+    try { setHiddenGame(gid, false); } catch (e) { }
+    bbLeaveDrop(gid);
+  }
+  // Removing a group from your own list (the "x") tells the group you have left, 20 seconds later and only if it is still removed, so Undo costs nothing; offline, it waits for the next chance.
+  function bbLQ() { try { return JSON.parse(localStorage.getItem('bt_bb_leave') || '{}') || {}; } catch (e) { return {}; } }
+  function bbLQSave(q) { try { localStorage.setItem('bt_bb_leave', JSON.stringify(q)); } catch (e) { } }
+  function bbLeaveMark(gid) { let me = bbMine(gid); if (!me) return; let q = bbLQ(); q[gid] = { token: me.token, due: Date.now() + 20000, sent: false }; bbLQSave(q); }
+  async function bbLeaveUnmark(gid) { let q = bbLQ(), e = q[gid]; if (!e) return; delete q[gid]; bbLQSave(q); if (e.sent) { try { await bbApi('POST', 'stay', {}, gid, e.token); } catch (x) { } } }
+  function bbLeaveDrop(gid) { let q = bbLQ(); if (q[gid]) { delete q[gid]; bbLQSave(q); } }
+  async function bbLeaveFlush() {
+    if (bbLFlushing) return; bbLFlushing = true;
+    try {
+      let q = bbLQ();
+      for (const gid of Object.keys(q)) {
+        let e = q[gid]; if (e.sent || e.due > Date.now()) continue;
+        if (!hiddenGames()[gid]) { q = bbLQ(); delete q[gid]; bbLQSave(q); continue; }
+        let r = await bbApi('POST', 'leave', {}, gid, e.token); q = bbLQ();
+        if (r.s === 200 && q[gid]) q[gid].sent = true; else if (r.s === 404 || r.s === 401) delete q[gid];
+        bbLQSave(q);
+      }
+    } catch (e) { }
+    bbLFlushing = false;
+  }
+  setInterval(function () { try { if (!document.hidden) bbLeaveFlush(); } catch (e) { } }, 5000);
+  async function bbApi(method, act, body, gid, token) {
+    gid = gid || bb.gid; token = token === undefined ? bb.token : token;
+    let url = act === 'games' ? API + '/bb/games' : API + '/bb/' + encodeURIComponent(gid) + '/' + act + (method === 'GET' ? '?tz=' + encodeURIComponent(BB_TZ()) : '');
+    let h = {}; if (token) h['X-Seat-Token'] = token; if (body) h['Content-Type'] = 'application/json';
+    try { let r = await fetch(url, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', keepalive: act === 'clock' }); return { s: r.status, j: await r.json().catch(function () { return {}; }) }; }
+    catch (e) { return { s: 0, j: { error: 'offline' } }; }
+  }
+  function bbSetSt(j) { bb.st = j; bb.stAt = Date.now(); if (j && j.me) bb.cl = { el: j.me.el || 0, since: j.me.run && bb.want ? Date.now() : 0 }; }
+
+  // ---- web push (the device's push address is told to each bearBattle group; the notification tap opens ?kind=bearbattle&bb=<gid>) ----
+  function bbPushCan() { return btPushCan(); }
+  function bbPushOn() { return btPushOn(); }
+  function bbB64uBytes(t) { let b = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function bbPushBase() { return location.origin + location.pathname.replace(/[^\/]*$/, ''); }
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) { let d = e.data; if (!d || d.t !== 'open' || d.k !== 'bb' || typeof d.g !== 'string') return; if (!BB_PHONE) return; if (d.g === bb.gid && $('bb-game') && !$('bb-game').hidden) { if (bb.st) { bb.pv = 'face'; bb.pt = null; bbpRender(); bbpFlip(false); } return; } let pk = bbMine(d.g); if (pk) bbUse(d.g, pk.n, pk.token); }); } catch (e) { }
+  async function bbPushSync(all, gid) {
+    if (!bbPushCan() || !bbPushOn()) return false;
+    try {
+      let kr = await fetch(API + '/push/key', { cache: 'no-store' }), key = (await kr.json()).key; if (!key) return false;
+      let reg = await navigator.serviceWorker.register(bbPushBase() + 'sw.js', { scope: bbPushBase() }); await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription(), old = ''; try { old = localStorage.getItem('bt_push_key') || ''; } catch (e) { }
+      if (sub && old !== key) { await sub.unsubscribe(); sub = null; }
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bbB64uBytes(key) });
+      try { localStorage.setItem('bt_push_key', key); } catch (e) { }
+      let ids = all ? Object.keys(bbKeys()) : (gid ? [gid] : []), j = sub.toJSON();
+      await Promise.all(ids.map(function (g) { let s = bbMine(g); return s && s.token ? bbApi('POST', 'push', { sub: j }, g, s.token) : null; }));
+      if (all) bbPushAll = true;
+      return true;
+    } catch (e) { return false; }
+  }
+  function bbPushHook(gid) { if (!bbPushCan() || !bbPushOn()) return; setTimeout(function () { bbPushSync(!bbPushAll, gid); }, 1500); }
+  // ---- registration, when a bearBattle link or new group needs it, continues here ----
+  function bbAfterRegister() { let g = null; try { g = new URLSearchParams(location.search).get('bb'); } catch (e) { } if (g) bbBoot(g); else btSetupShow('bb'); }
+
+  // ---- joining by the shared link ----
+  async function bbBoot(gid) {
+    let owner = getOwner(), seats = bbSeatsOf(gid), tab = bbTabRec(gid);
+    hideEntryPage(); $('bt-headsup').hidden = true;
+    if (!BB_PHONE) {   // bearBattle is a phone game: a larger screen says so and offers the Foyer
+      $('setup').hidden = true;
+      return bbNotice('bearBattle is played on a phone.', [['to Foyer', function () { bbNoticeClose(); foyerUrl(); showEntryPage(); try { initEntryPaws(); populateEntryGames(); } catch (e) { } }]]);
+    }
+    if (tab) return bbUse(gid, tab.seat, tab.token);                          // this tab already has a seat (e.g. a reload)
+    let mine = bbMine(gid), pushed = false; try { pushed = new URLSearchParams(location.search).get('push') === '1'; } catch (e) { }
+    if (mine && (pushed || (owner && mine.name.toLowerCase() === owner.toLowerCase()))) return bbUse(gid, mine.n, mine.token);   // a tapped notification, or my own seat: straight in
+    if (Object.keys(seats).length) return bbChoose(gid, seats);               // this browser holds some other seat(s): ask which one this tab is
+    if (!owner) { postRegisterTarget = 'bearbattle'; $('setup').hidden = false; renderBoxes(); return; }
+    return bbJoin(gid, owner, false);
+  }
+  function bbUse(gid, seat, token) {
+    bbPushHook(gid); bb.chatSeenAt = null; bb.st = null; bb.shown = {}; bb.ch = null; bb.gid = gid; bb.token = token; bb.seat = +seat; bb.pv = 'face'; bb.pt = null; bb.pdown = true; bb.ptom = null;
+    bbSetTabSeat(gid, +seat, token); try { setHiddenGame(gid, false); } catch (e) { } bbLeaveUnmark(gid);
+    try { localStorage.setItem('bt_bb_last', gid); } catch (e) { }
+    return bbEnter();
+  }
+  btHand.register('bearbattle', {
+    current: function () { let gg = $('bb-game'); if (!(gg && !gg.hidden && bb.gid && bb.token)) return null; return { gid: bb.gid, seat: bb.seat, name: (bbSeatsOf(bb.gid)[bb.seat] || {}).name || getOwner() || '', token: bb.token }; },
+    adopt: async function (b) { bbSaveKey(b.gameId, b.token, b.seat, b.name); await bbUse(b.gameId, b.seat, b.token); return ''; }
+  });
+  function bbBackdrop() { bbNoticeClose(); $('setup').hidden = false; $('box-start').hidden = true; $('box-register').hidden = true; $('setup').classList.add('bb-nodlg', 'bb-bg'); }
+  function bbChoose(gid, seats) {
+    bbBackdrop();
+    let b = Object.keys(seats).map(function (n) { return ['Continue as ' + (seats[n].name || ('player ' + (+n + 1))), function () { bbUse(gid, n, seats[n].token); }]; });
+    b.push(['Join as someone else', function () { bbAskName(gid); }]);
+    bbNotice('This browser already holds a seat in this game. Which player is this tab?', b);
+  }
+  function bbAskName(gid) {
+    bbBackdrop();
+    let d = document.createElement('div'); d.id = 'bb-notice';
+    let p = document.createElement('p'); p.textContent = 'Name for the new player (any name, no registration needed):'; d.appendChild(p);
+    let i = document.createElement('input'); i.maxLength = 24; i.autocomplete = 'off'; i.style.cssText = 'display:block;margin:8px auto;font:inherit;font-size:16px;text-align:center'; d.appendChild(i);
+    let go = function () { let n = i.value.trim(); if (n) bbJoin(gid, n, false); else i.focus(); };
+    let ok = document.createElement('button'); ok.textContent = 'Join'; ok.onclick = go; d.appendChild(ok);
+    let bk = document.createElement('button'); bk.textContent = 'Back'; bk.onclick = function () { bbBoot(gid); }; d.appendChild(bk);
+    i.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+    document.body.appendChild(d); setTimeout(function () { i.focus(); }, 50);
+  }
+  async function bbJoin(gid, owner, restore) {
+    bbBackdrop();
+    let r = await bbApi('POST', 'join', { name: owner, tz: BB_TZ(), restore: !!restore, vouch: restore ? undefined : bbVouch(gid, owner) }, gid, null);
+    if (r.s === 200 || r.s === 201) {
+      let tok = r.j.token || ((bbSeatsOf(gid)[r.j.seat] || {}).token);
+      if (r.j.token) bbSaveKey(gid, r.j.token, r.j.seat, owner);
+      return bbUse(gid, r.j.seat, tok);
+    }
+    let back = ['OK', bbLeave];
+    if (r.s === 409 && /taken/.test(r.j.error || '')) {
+      let sv = bbSeatsOf(gid), mine = Object.keys(sv).find(function (n) { return (sv[n].name || '').toLowerCase() === owner.toLowerCase(); });
+      if (mine != null) return bbUse(gid, mine, sv[mine].token);   // this browser already holds that seat: just use it
+      return bbNotice('This game already has a player named ' + owner + '.', [['Restore my seat', function () { bbJoin(gid, owner, true); }], ['Use a different name', function () { bbAskName(gid); }], back]);
+    }
+    if (r.s === 409) return bbNotice('This game is full.', [back]);
+    if (r.s === 404) return bbNotice(restore ? 'No seat with that name was found.' : 'That game was not found.', [back]);
+    bbNotice('Could not join right now. Please try again.', [back]);
+  }
+  function bbNotice(text, buttons) {
+    bbNoticeClose();
+    let d = document.createElement('div'); d.id = 'bb-notice'; let p = document.createElement('p'); p.textContent = text; d.appendChild(p);
+    buttons.forEach(function (b) { let x = document.createElement('button'); x.textContent = b[0]; x.onclick = b[1]; d.appendChild(x); });
+    document.body.appendChild(d);
+  }
+  function bbNoticeClose() { let d = $('bb-notice'); if (d) d.remove(); }
+  function bbClose() {
+    clearInterval(bb.poll); bb.poll = null;
+    try { btLink.close('bb'); } catch (e) { }
+    bb.gid = null; bb.token = null; bb.seat = null; bb.st = null; bb.cl = null; bb.want = undefined; bb.clSent = undefined; bb.clSending = false; bb.shown = {}; bb.ch = null; bb.chatSeenAt = null; bb.pl = null; bb.drag = null;
+    let g = $('bb-game'); if (g) g.hidden = true;
+  }
+  function bbLeave() {
+    bbClose(); bbNoticeClose(); $('setup').hidden = true; try { $('setup').classList.remove('bb-nodlg', 'bb-bg'); } catch (e) { }
+    if (BB_PHONE) { btPhoneLaunch().then(function (ok) { if (!ok) btFoyer(); }); return; }
+    foyerUrl(); showEntryPage(); try { initEntryPaws(); } catch (e) { } try { populateEntryGames(); } catch (e) { }
+  }
+
+  // ---- the game screen: one card (back = the players, face = the letter grid) ----
+  function bbBuild() {
+    if ($('bb-game')) return;
+    let g = document.createElement('div'); g.id = 'bb-game'; g.className = 'bt-gamescreen'; g.hidden = true;
+    g.innerHTML = '<div id="bb-msg"></div><div id="bbp"><div class="bbp-card down" id="bbp-card"><div class="bb-inner"><div class="bb-face bb-front bbp-face" id="bbp-face"></div><div class="bb-face bb-back bbp-back" id="bbp-back"></div></div></div></div>';
+    document.body.appendChild(g);
+    let p = $('bbp');
+    p.addEventListener('click', bbpClick);
+    p.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'bbp-cvin') { e.preventDefault(); bbpSendChat(); } });
+    addEventListener('resize', bbpLayout); addEventListener('orientationchange', function () { setTimeout(bbpLayout, 250); });
+  }
+  async function bbEnter(first) {
+    btEntering('bb');
+    hideEntryPage(); $('setup').hidden = true; $('bt-headsup').hidden = true; bbNoticeClose(); try { $('setup').classList.remove('bb-nodlg', 'bb-bg'); } catch (e) { }
+    bbBuild(); $('bb-game').hidden = false;
+    try { let u = new URL(location.href); u.searchParams.set('kind', 'bearbattle'); u.searchParams.set('bb', bb.gid); u.searchParams.delete('gw'); u.searchParams.delete('p'); u.searchParams.delete('invite'); u.searchParams.delete('push'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { }
+    if (first && first.me) { bbSetSt(first); bbpRender(); }
+    await bbRefresh(); if (!bb.gid) return; bbConnect();
+    clearInterval(bb.poll); bb.poll = setInterval(function () { if (document.hidden) return; if (btLink.isOpen('bb') && Date.now() - bbHbAt < 25000) return; bbRefresh(); }, 30000);   // no look-again while the socket answers
+  }
+  function bbConnect() {
+    try { btLink.open('bb', { url: API.replace(/^http/, 'ws') + '/bb/' + encodeURIComponent(bb.gid) + '/ws', protocols: ['bt.' + bb.token], retryMs: 8000, keep: function () { return !$('bb-game').hidden; }, onopen: function () { bbHbAt = Date.now(); bbRefresh(); }, onmessage: function (ev) { bbHbAt = Date.now(); if (ev && ev.data === '{"t":"hb"}') return; bbRefresh(); } }); } catch (e) { }
+  }
+  setInterval(function () {
+    try {
+      if (document.hidden || !bb.gid || !btLink.isOpen('bb')) return;
+      if (bbHbAt && Date.now() - bbHbAt > 25000) { btLink.drop('bb'); return; }
+      btLink.send('bb', '{"t":"hb"}');
+    } catch (e) { }
+  }, 10000);
+  document.addEventListener('visibilitychange', function () { try { if (!document.hidden && bb.gid && $('bb-game') && !$('bb-game').hidden) { bbHbAt = 0; btLink.send('bb', '{"t":"hb"}'); bbRefresh(); } } catch (e) { } });
+  async function bbRefresh() {
+    if (!bb.gid) return;
+    let r = await bbApi('GET', 'status');
+    if (r.s === 404) { let gone = bb.gid; bbPrune(gone); bbLeave(); return; }
+    if (r.s === 401) { bbMsg('This device does not hold a seat in this game.'); return; }
+    if (r.s !== 200) return;
+    bbSetSt(r.j);
+    Object.keys(bb.shown).forEach(function (n) { let s = r.j.seats.find(function (x) { return String(x.n) === n; }); if (!s || !s.flip || s.day !== bb.shown[n].day) delete bb.shown[n]; });
+    bbpRender(); bbUpgradeShown();
+  }
+  // Once you have finished, cards you flipped for a time only can show the words found.
+  async function bbUpgradeShown() {
+    let st = bb.st; if (!st || st.me.status === 'playing' || bb.upgrading) return;
+    let ns = Object.keys(bb.shown).filter(function (n) { let s = bb.shown[n]; return s && s.sol === undefined; });
+    if (!ns.length) return; bb.upgrading = true;
+    try { for (const n of ns) { let it = st.seats.find(function (x) { return String(x.n) === n; }); if (!it || !it.reveal) continue; let r = await bbApi('POST', 'reveal', { target: +n, tz: BB_TZ() }); if (r.s === 200 && bb.shown[n]) bb.shown[n] = r.j; } } finally { bb.upgrading = false; }
+    bbpRender();
+  }
+  async function bbNewDay() { let r = await bbApi('POST', 'newday', { tz: BB_TZ() }); if (r.s === 200) { bb.ch = null; bbSetSt(r.j); bb.ptom = null; bbpRender(); } else bbRefresh(); }
+
+  // ---- the clock (the server holds t0; this only displays it) ----
+  // The clock runs only while this game's puzzle is in front of the player: its face is showing, no tutorial, and the page is visible and in focus.
+  // The server keeps the time; this tells it when the puzzle is in view and when it is not, and keeps saying so every few seconds (a heartbeat that stops stops the clock).
+  function bbLive() {
+    let me = bb.st && bb.st.me, g = $('bb-game');
+    return !!(me && g && !g.hidden && me.status === 'playing' && !me.canNewDay && me.t0 > 0 && !bb.pdown && bb.pv === 'face' && bb.pt == null && !$('bt-tut') && btInFocus());
+  }
+  function bbElapsedMs() { let c = bb.cl || { el: 0, since: 0 }; return c.el + (c.since ? Date.now() - c.since : 0); }
+  function bbClockTick() {
+    let me = bb.st && bb.st.me; if (!me) return;
+    let want = bbLive(), now = Date.now(); if (!bb.cl) bb.cl = { el: me.el || 0, since: 0 };
+    if (want !== bb.want) {   // the display stops or starts at once; the server is told straight after
+      if (!want && bb.cl.since) { bb.cl.el += now - bb.cl.since; bb.cl.since = 0; }
+      else if (want && !bb.cl.since) bb.cl.since = now;
+      bb.want = want;
+    }
+    if (me.t0 && me.status === 'playing' && !me.canNewDay && !bb.clSending && (bb.want !== bb.clSent || (bb.want && now - (bb.clBeat || 0) > 8000))) bbClockSend(bb.want);
+  }
+  async function bbClockSend(run) {
+    bb.clSending = true; bb.clSent = run; bb.clBeat = Date.now();
+    try {
+      let r = await bbApi('POST', 'clock', { run: run, tz: BB_TZ() });
+      if (r.s === 200 && r.j && r.j.me) { if (bb.want === run) bbSetSt(r.j); } else bb.clSent = null;
+    } finally { bb.clSending = false; }
+    if (bb.want !== run) bbClockTick();
+  }
+  setInterval(bbClockTick, 250); btFocusHooks.push(bbClockTick);
+  function bbElapsed(me) { if (!me || !me.t0 || !bb.st) return 0; return Math.max(0, bbElapsedMs() / 1000); }
+  function bbClkText() {
+    let me = bb.st && bb.st.me; if (!me) return '';
+    if (me.status === 'won') return bbFmt(me.score);
+    if (me.status !== 'playing' || me.canNewDay) return '';
+    return me.t0 ? bbFmt(bbElapsed(me)) : '';
+  }
+  setInterval(function () { let c = $('bb-clk'); if (c && bb.st) { let t = bbClkText(); if (c.textContent !== t) c.textContent = t; } }, 500);
+
+  // ---- the board: an SVG of n x n spaces split into coloured areas.  A tap puts an X, a second tap a black paw, a third clears the space. ----
+  function bbCells(n) { let a = []; for (let i = 0; i < n * n; i++) a.push(''); return a; }
+  // This card's board as played on this device (the marks now and the steps taken), kept so a reload does not lose it; the clock is the server's.
+  function bbPlay() {
+    let me = bb.st && bb.st.me; if (!me || !me.puz) return null;
+    let key = me.day + '|' + String(me.name).toLowerCase(), N = me.puz.n * me.puz.n;
+    if (!bb.pl || bb.pl.key !== key) {
+      let pl = null; try { let o = JSON.parse(localStorage.getItem('bt_bb_play') || 'null'); if (o && o.key === key && Array.isArray(o.cells) && o.cells.length === N && Array.isArray(o.hist)) pl = o; } catch (e) { }
+      bb.pl = pl || { key: key, cells: bbCells(me.puz.n), hist: [] }; bb.sel = null; bb.hl = null;
+    }
+    return bb.pl;
+  }
+  function bbPlaySave() { try { localStorage.setItem('bt_bb_play', JSON.stringify(bb.pl)); } catch (e) { } }
+  function bbCanDraw() { let me = bb.st && bb.st.me; return !!(me && me.puz && me.status === 'playing' && !me.canNewDay && me.t0 > 0 && !bb.pdown && bb.pv === 'face' && bb.pt == null); }
+  function bbCellAt(e) {
+    let s = $('bb-svg'), me = bb.st && bb.st.me; if (!s || !me || !me.puz) return -1; let n = me.puz.n, D = bbDim(n), r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * D, y = (e.clientY - r.top) / r.height * D;
+    if (x < BB_PAD || y < BB_PAD || x >= D - BB_PAD || y >= D - BB_PAD) return -1;
+    return Math.floor((y - BB_PAD) / BB_STEP) * n + Math.floor((x - BB_PAD) / BB_STEP);
+  }
+  // A tap: nothing -> X -> paw -> nothing.
+  async function bbTap(e) {
+    if (!bbCanDraw()) return; let me = bb.st.me, pl = bbPlay(), c = bbCellAt(e); if (c < 0 || !pl) return;
+    pl.hist.push(pl.cells.join(',')); if (pl.hist.length > 400) pl.hist.shift();
+    pl.cells[c] = pl.cells[c] === '' ? 'x' : pl.cells[c] === 'x' ? 'q' : ''; bb.hl = null; bb.ghost = null; bbPlaySave(); bb.phF = ''; bbpRender();
+    if (pl.cells.filter(function (x) { return x === 'q'; }).length === me.puz.n) { if (bbClean(me, pl)) await bbSubmit(); else bbMsg('Hatched paws break a rule.'); }
+  }
+  function bbClean(me, pl) { let k; for (k in bbConflicts(me.puz, pl.cells)) return false; return pl.cells.filter(function (x) { return x === 'q'; }).length === me.puz.n; }
+  // The paws, as the worker wants them: "q" where there is one, "." elsewhere.
+  function bbPaws(pl) { return pl.cells.map(function (x) { return x === 'q' ? 'q' : '.'; }).join(''); }
+  function bbCellsOf(sol, n) { let a = []; for (let i = 0; i < n * n; i++) a.push(sol[i] === 'q' ? 'q' : ''); return a; }
+  // One paw in every row, column and area, none touching, goes to the worker, which compares it with the day's solution and, if it holds, records the time.
+  async function bbSubmit() {
+    let me = bb.st && bb.st.me, pl = bbPlay(); if (!me || !pl || bb.sending) return; bb.sending = true; bb.sendAt = Date.now();
+    try {
+      let r = await bbApi('POST', 'solve', { cells: bbPaws(pl), tz: BB_TZ() });
+      if (r.s === 200 && r.j && r.j.me) { bbSetSt(r.j); bbMsg(r.j.hit ? 'Solved!' : 'That is not today’s solution'); bbpRender(); }
+      else { bbMsg('That could not be sent; trying again'); bbRefresh(); }
+    } finally { bb.sending = false; }
+  }
+  function bbRetry() {
+    let me = bb.st && bb.st.me, pl = bb.pl;
+    if (!me || me.status !== 'playing' || !pl || bb.sending || !me.puz || Date.now() - bb.sendAt < 5000) return;
+    if (bbClean(me, pl)) bbSubmit();
+  }
+  function bbTool(act) {
+    let me = bb.st && bb.st.me, pl = bbPlay(); if (!pl || !bbCanDraw()) return;
+    if (act === 'undo') { if (!pl.hist.length) return; pl.cells = pl.hist.pop().split(','); bb.hl = null; bb.ghost = null; }
+    else if (act === 'reset') { pl.cells = bbCells(me.puz.n); pl.hist = []; bb.hl = null; bb.ghost = null; }
+    else {
+      let n = me.puz.n, sol = bbSolve(me.puz); if (!sol) { bbMsg('No hint for this board.'); return; }
+      let at = -1, sym = '', why = '';
+      for (let i = 0; i < n * n; i++) if (pl.cells[i] === 'q' && sol[i] !== 'q') { at = i; why = 'This paw does not fit: it leaves no way to finish the board.'; break; }
+      if (at < 0) {
+        let qs = []; for (let i = 0; i < n * n; i++) if (pl.cells[i] === 'q') qs.push(i);
+        let steps = bbRun(me.puz, qs, 3).steps;
+        for (let k = 0; k < steps.length; k++) { let s = steps[k]; if (s.t === 'q' && pl.cells[s.i] !== 'q') { at = s.i; sym = 'q'; why = s.why; break; } if (s.t === 'x' && !pl.cells[s.i]) { at = s.i; sym = 'x'; why = s.why; break; } }
+        if (at < 0) for (let i = 0; i < n * n; i++) if (sol[i] === 'q' && pl.cells[i] !== 'q') { at = i; sym = 'q'; break; }
+      }
+      if (at < 0) return;
+      bb.hl = at; bb.ghost = sym; clearTimeout(bb.hlT); bb.hlT = setTimeout(function () { bb.hl = null; bb.ghost = null; bb.phF = ''; bbpRender(); }, 4500); if (why) bbMsg(why, 4500);
+    }
+    bbPlaySave(); bb.phF = ''; bbpRender();
+  }
+  function bbHintMark() {   // a ring on the space the hint is about, with the paw or X that belongs there shown faintly
+    if (bb.hl == null) return ''; let n = bb.st.me.puz.n, c = bb.hl, x = BB_PAD + (c % n) * BB_STEP, y = BB_PAD + Math.floor(c / n) * BB_STEP;
+    let ring = function (col, w, d) { return '<rect x="' + (x + d) + '" y="' + (y + d) + '" width="' + (BB_STEP - 2 * d) + '" height="' + (BB_STEP - 2 * d) + '" rx="4" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-dasharray="7 5"/>'; };
+    return (bb.ghost ? bbPiece(bb.ghost, c, n, true) : '') + ring('#111', 5.6, 3) + ring('#fff', 2.4, 3);
+  }
+
+  // The clock starts when the grid is first shown face-up.
+  async function bbMaybeStart() {
+    let me = bb.st && bb.st.me;
+    if (!me || me.status !== 'playing' || me.canNewDay || me.t0 || bb.starting || bb.pdown || bb.pv !== 'face' || bb.pt != null) return;
+    bb.starting = true;
+    try { let r = await bbApi('POST', 'start', { tz: BB_TZ() }); if (r.s === 200) { bbSetSt(r.j); bbpRender(); } } finally { bb.starting = false; }
+  }
+
+  // ---- Bear Bot Tom: his time for your puzzle today (the worker models an average human time; it is fixed for you and the day) ----
+  function bbTomStore() { try { return JSON.parse(localStorage.getItem('bt_bb_tom') || '{}') || {}; } catch (e) { return {}; } }
+  function bbTomSync() {
+    let st = bb.st; if (!st) return; let key = bb.gid + ':' + st.me.day; if (bb.tomKey === key) return;
+    bb.tomKey = key; let v = bbTomStore()[key]; bb.tomScore = (typeof v === 'number') ? v : null;
+  }
+  function bbTomUsed(j) {
+    let st = bb.st; if (!st || !j || typeof j.score !== 'number') return;
+    let key = bb.gid + ':' + st.me.day; bb.tomKey = key; bb.tomScore = j.score;
+    try { let m = bbTomStore(), o = {}; Object.keys(m).forEach(function (k) { if (k.split(':').pop() === st.me.day) o[k] = m[k]; }); o[key] = j.score; localStorage.setItem('bt_bb_tom', JSON.stringify(o)); } catch (e) { }
+  }
+
+  // ---- My Stats (kept on this device, per name) ----
+  function bbStatsKey(name) { return 'bt_bb_stats_' + String(name || '').toLowerCase(); }
+  function bbStatsLoad(name) { try { let a = JSON.parse(localStorage.getItem(bbStatsKey(name)) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function bbStatsRecord(me) {
+    if (!me || !me.day || me.status === 'playing') return;
+    let sc = me.status === 'won' ? String(me.score) : (me.t0 ? 'incomplete' : 'no-show'), a = bbStatsLoad(me.name), k = a.findIndex(function (x) { return x.d === me.day; });
+    if (k >= 0) { if (a[k].s === sc) return; a[k] = { d: me.day, s: sc }; } else a.push({ d: me.day, s: sc });
+    a.sort(function (x, y) { return x.d < y.d ? 1 : x.d > y.d ? -1 : 0; });
+    try { localStorage.setItem(bbStatsKey(me.name), JSON.stringify(a.slice(0, 400))); } catch (e) { }
+  }
+  function bbStatsHtml(me, st) {
+    let rec = bbStatsLoad(me.name).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }), wins = rec.filter(function (r) { return /^\d+$/.test(r.s); });
+    let secs = wins.map(function (r) { return +r.s; }), best = secs.length ? Math.min.apply(null, secs) : null, avg = secs.length ? secs.reduce(function (a, b) { return a + b; }, 0) / secs.length : null;
+    let bb = function (d) { let p = d.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }, cur = 0, run = 0, prev = null;
+    wins.forEach(function (r) { let x = bb(r.d); run = prev !== null && x === prev + 1 ? run + 1 : 1; prev = x; });
+    if (wins.length) { let lastDay = bb(wins[wins.length - 1].d), today = st.today ? bb(st.today) : lastDay; cur = today - lastDay <= 1 ? run : 0; }
+    let recent = wins.slice(-7), top = Math.max.apply(null, secs.concat([1]));
+    return btStatsHtml({ cells: [[wins.length, 'Solved'], [best == null ? '-' : bbFmt(best), 'Best'], [avg == null ? '-' : bbFmt(avg), 'Average'], [cur, 'Streak']], head: 'RECENT TIMES',
+      bars: recent.map(function (r, i) { let p = r.d.split('-'); return { k: (+p[1]) + '/' + (+p[2]), w: Math.max(14, Math.round(+r.s / top * 100)), text: bbFmt(+r.s), hi: i === recent.length - 1 }; }) });
+  }
+
+  // ---- the card ----
+  function bbpFlip(down) { bb.pdown = !!down; let c = $('bbp-card'); if (c) c.classList.toggle('down', bb.pdown); if (!down) setTimeout(bbMaybeStart, 0); }
+  function bbpLabel(it) { return it.lapsed ? (it.noshow ? '∞' : 'dnf') : (it.score != null ? bbFmt(it.score) : ''); }
+  function bbpOthers(st) {
+    let seats = st.seats, ord = st.order.map(function (nm) { return seats.find(function (s) { return s.name === nm; }); }).filter(Boolean);
+    seats.forEach(function (s) { if (ord.indexOf(s) < 0) ord.push(s); });
+    return ord.filter(function (s) { return s.n !== st.me.n; }).slice(0, 5);
+  }
+  function bbpBackHtml(st) {
+    const bp = new BtPills('bbp', bbEsc, st);
+    let pill = function (name, lb, day, html) { return bp.pill(name, lb, day, html); };
+    let gonePill = function (it) { return bp.gone(it); };
+    let un = bbpUnread(st);
+    let h = '<div class="bbp-top"><a href="#" data-a="newgroup">new group</a><a href="#" data-a="chat">chat' + (un ? '<sup class="bbp-un">' + un + '</sup>' : '') + '</a><a href="#" data-a="groups">my groups</a></div><div class="bbp-rows">';
+    let own = st.seats.find(function (s) { return s.n === st.me.n; });
+    h += '<div class="bbp-row" data-a="card">' + pill('my card', own ? bbpLabel(own) : '', own ? own.day : '') + '</div>';
+    let o = bbpOthers(st);
+    for (let k = 0; k < 5; k++) {
+      let it = o[k];
+      if (!it) { h += '<div class="bbp-row"></div>'; continue; }
+      h += '<div class="bbp-row" data-n="' + it.n + '">' + (it.gone ? gonePill(it) : pill(it.name, bbpLabel(it), it.day)) + '</div>';
+    }
+    h += '<div class="bbp-row" data-a="tom">' + pill('Bear Bot Tom', bb.tomScore != null ? bbFmt(bb.tomScore) : '', st.me.day) + '</div>';
+    h += '<div class="bbp-row" data-a="stats">' + pill('My Stats', '') + '</div>';
+    return h + btBackBarHtml() + '</div>';
+  }
+  function bbpFaceHtml(st) {
+    let me = st.me, title = bbEsc(st.title || ''), top = function (left) { return '<div class="bbp-ft"><span>' + bbEsc(left) + '</span><a href="#" data-a="back">' + title + '</a></div>'; };
+    let wrapOf = function (inner) { return '<div class="bb-wrap">' + inner + '</div>'; }, P = me.puz;
+    if (bb.pv === 'groups') return top('') + btGroupsHtml('bb');
+    let t = bb.pt;
+    if (t === 'chat') return top('Convo-Ursidae') + '<div class="bbp-cv" id="bbp-cvlog"></div><div class="bbp-cvf"><input id="bbp-cvin" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="say something" aria-label="Message"><a href="#" data-a="cvsend">send</a></div>';
+    if (t === 'stats') return top('My Stats') + '<div class="bbp-sb">' + bbStatsHtml(me, st) + '</div>';
+    if (t === 'tom' && bb.ptom) return top('Bear Bot Tom') + wrapOf('<div class="bb-nb">' + bbFmt(bb.ptom.score) + '</div>') + '<div class="bbp-slim"><span>' + bbEsc(me.day || '') + '</span><span>solved in ' + bbFmt(bb.ptom.score) + '</span></div>';
+    let it = typeof t === 'number' ? st.seats.find(function (x) { return x.n === t; }) : null, shown = it ? bb.shown[it.n] : null;
+    if (it && shown) {
+      let same = shown.day === me.day, time = it.score != null && same ? it.score : shown.time, sol = P && typeof shown.sol === 'string' && shown.sol.length === P.n * P.n ? shown.sol : '';
+      let body = same && P && sol ? bbBoardSvg(P, bbCellsOf(sol, P.n), false) : '<div class="bb-nb">' + (time != null ? bbFmt(time) : '') + '</div>';
+      return top(it.name) + wrapOf(body) + '<div class="bbp-slim"><span>' + bbEsc(shown.day || '') + '</span><span>' + (time != null ? 'solved in ' + bbFmt(time) : 'not solved') + '</span></div>';
+    }
+    let pl = P ? bbPlay() : null, won = me.status === 'won', playing = me.status === 'playing' && !me.canNewDay;
+    let cells = won && P && typeof me.sol === 'string' && me.sol.length === P.n * P.n ? bbCellsOf(me.sol, P.n) : (pl ? pl.cells : []);
+    let board = P ? bbBoardSvg(P, cells, playing, playing ? bbHintMark() : '') : '<div class="bb-nb">&hellip;</div>';
+    return top('').replace('<span></span>', '<span><a href="#" data-a="tut">tutorial</a></span>') + wrapOf(board) +
+      (playing && P ? '<div class="bb-ctl"><a href="#" data-a="undo">undo</a><a href="#" data-a="hint">hint</a><a href="#" data-a="reset">reset</a></div>' : '') +
+      '<div class="bbp-slim"><span>' + bbEsc(me.day || '') + (me.canNewDay ? ' &nbsp;<a href="#" data-a="newpuz">new puzzle</a>' : '') + '</span><span class="bb-clk" id="bb-clk">' + bbEsc(bbClkText()) + '</span></div>';
+  }
+
+  function bbpRender() {
+    let st = bb.st; if (!st || !$('bbp')) return;
+    let me = st.me;
+    bbStatsRecord(me); bbTomSync();
+    if (bb.pday !== me.day) { bb.pday = me.day; bb.ptom = null; bb.ch = null; if (bb.pt === 'tom') bb.pt = null; }
+    if (typeof bb.pt === 'number' && !bb.shown[bb.pt]) bb.pt = null;
+    let b = bbpBackHtml(st), f = bbpFaceHtml(st);
+    if (b !== bb.phB) { bb.phB = b; $('bbp-back').innerHTML = b; }
+    if (bb.pv !== 'groups' && bb.pt === 'chat') {   // the shell is built once; messages are filled in without touching the box being typed in
+      if (!$('bbp-cvin')) { bb.phF = f; $('bbp-face').innerHTML = f; bb.phCv = ''; }
+      let ch = st.chat || [], lastAt = ch.length ? ch[ch.length - 1].at : 0, sig = bb.gid + ':' + ch.length + ':' + lastAt;
+      bb.chatSeenAt = lastAt; if (!bb.pdown) { bbpSeenSet(bb.gid, lastAt); let b2 = bbpBackHtml(st); if (b2 !== bb.phB) { bb.phB = b2; $('bbp-back').innerHTML = b2; } }
+      if (sig !== bb.phCv) {
+        bb.phCv = sig; let log = $('bbp-cvlog'); log.innerHTML = '';
+        if (!ch.length) { let p = document.createElement('p'); p.className = 'dim'; p.textContent = 'No messages yet.'; log.appendChild(p); }
+        ch.forEach(function (m) { let p = document.createElement('p'), b = document.createElement('b'); if (m.n === me.n) p.className = 'me'; b.textContent = m.name + ': '; p.appendChild(b); btLinkify(p, btEmoji(m.text)); log.appendChild(p); });
+        log.scrollTop = log.scrollHeight;
+      }
+    } else if (f !== bb.phF) { bb.phF = f; $('bbp-face').innerHTML = f; }
+    $('bbp-card').classList.toggle('down', bb.pdown);
+    bbpLayout(); bbRetry();
+    let c = $('bb-clk'); if (c) c.textContent = bbClkText();
+    if (!bb.pdown) bbMaybeStart();
+  }
+  function bbpLayout() {
+    let c = $('bbp-card'); if (!c || !bb.st) return;
+    $('bbp').style.setProperty('--bbcw', c.clientWidth + 'px'); $('bbp').style.setProperty('--btcw', c.clientWidth + 'px');
+    BtPills.fit($('bbp-back'), 'bbp');
+  }
+  // Chat: how many messages from others have come since this group's chat was last on screen (remembered per group on this device).
+  function bbpSeenGet(gid) { try { let v = JSON.parse(localStorage.getItem('bt_bb_seen') || '{}')[gid]; return typeof v === 'number' ? v : null; } catch (e) { return null; } }
+  function bbpSeenSet(gid, at) { try { let m = JSON.parse(localStorage.getItem('bt_bb_seen') || '{}') || {}; if (m[gid] === at) return; m[gid] = at; localStorage.setItem('bt_bb_seen', JSON.stringify(m)); } catch (e) { } }
+  function bbpUnread(st) {
+    let ch = st.chat || [], last = ch.length ? ch[ch.length - 1].at : 0, seen = bbpSeenGet(bb.gid);
+    if (seen === null) { bbpSeenSet(bb.gid, last); return 0; }   // a group opened for the first time starts with nothing unread
+    return ch.filter(function (m) { return m.at > seen && m.name !== st.me.name; }).length;
+  }
+  // A player who has left shows "player seceded"; any player may be removed from the card by the "x" (the worker decides who may).
+  async function bbDropAsk(it) {
+    if (!confirm('Remove ' + it.name + ' from this group?')) return;
+    let r = await bbApi('POST', 'drop', { target: it.n }); if (r.s === 200 && r.j && r.j.me) { bbSetSt(r.j); bbpRender(); } else bbRefresh();
+  }
+  async function bbpClick(e) {
+    if (e.target.closest && e.target.closest('#bb-svg')) { bbTap(e); return; }
+    let dx = e.target.closest('[data-x]'); if (dx) { e.preventDefault(); e.stopPropagation(); let n = +dx.getAttribute('data-x'), it = bb.st && bb.st.seats.find(function (x) { return x.n === n; }); if (it) bbDropAsk(it); return; }
+    if (btGroupsClick(e, 'bb')) return;
+    let a = e.target.closest('[data-a]'), r = e.target.closest('[data-n]');
+    if (a) {
+      e.preventDefault(); let act = a.getAttribute('data-a');
+      if (act === 'card') { bb.pv = 'face'; bb.pt = null; bbpRender(); bbpFlip(false); }
+      else if (act === 'back') bbpFlip(true);
+      else if (act === 'groups') { bb.pv = 'groups'; bb.pt = null; bb.pgh = {}; bbpRender(); bbpFlip(false); btGroupsLoad('bb'); }
+      else if (act === 'newgroup') btNewGroup('bb');
+      else if (act === 'foyer') btFoyer();
+      else if (act === 'tut') btTutorial('bb');
+      else if (act === 'undo' || act === 'reset' || act === 'hint') bbTool(act);
+      else if (act === 'chat') { bb.pv = 'face'; bb.pt = 'chat'; bbpFlip(false); bbpRender(); }
+      else if (act === 'cvsend') bbpSendChat();
+      else if (act === 'newpuz') bbNewDay();
+      else if (act === 'stats') { bb.pv = 'face'; bb.pt = 'stats'; bbpRender(); bbpFlip(false); }
+      else if (act === 'tom') {
+        let r2 = await bbApi('POST', 'tom', {});
+        if (r2.s !== 200 || !r2.j || typeof r2.j.score !== 'number') { bbMsg('Bear Bot Tom could not play'); return; }
+        bb.ptom = r2.j; bbTomUsed(r2.j); bb.pv = 'face'; bb.pt = 'tom'; bbpRender(); bbpFlip(false);
+      }
+      return;
+    }
+    if (r) {
+      let st = bb.st; if (!st) return; let n = +r.getAttribute('data-n'), it = st.seats.find(function (x) { return x.n === n; }); if (!it) return;
+      if (!bb.shown[n]) {
+        if (!it.flip) { bbMsg(it.done ? "You can't flip a player who has moved on to a newer day" : 'That player has not finished yet'); return; }
+        let r3 = await bbApi('POST', it.reveal ? 'reveal' : 'flip', { target: n, tz: BB_TZ() });
+        if (r3.s !== 200) { bbRefresh(); return; }
+        bb.shown[n] = r3.j;
+      }
+      bb.pv = 'face'; bb.pt = n; bbpRender(); bbpFlip(false);
+    }
+  }
+  async function bbpSendChat() {
+    let i = $('bbp-cvin'); if (!i) return; let tx = i.value.trim(); if (!tx) return; i.value = '';
+    let r = await bbApi('POST', 'chat', { text: tx });
+    if (r.s === 200 && r.j && r.j.me) { bbSetSt(r.j); bbpRender(); return; }
+    i.value = tx; bbMsg('That message could not be sent');
+  }
+  // Opening the app on a phone goes to the bearBattle group used last.
+  async function bbLaunch() {
+    let ids = Object.keys(bbKeys()), last = null; try { last = localStorage.getItem('bt_bb_last'); } catch (e) { }
+    let hid = hiddenGames(); ids = ids.filter(function (g) { return !hid[g]; });
+    let gid = ids.indexOf(last) >= 0 ? last : ids[ids.length - 1]; if (!gid) return false;
+    let mine = bbMine(gid); if (!mine) return false;
+    hideEntryPage(); await bbUse(gid, mine.n, mine.token); return true;
+  }
+  btRegister({
+    id: 'bb', label: 'bearBattle', kind: 'bearbattle', q: 'bb', nodlg: 'bb-nodlg', bg: 'bb-bg', st: bb,
+    boot: bbBoot, close: bbClose, pushSync: bbPushSync, afterRegister: bbAfterRegister,
+    api: bbApi, tz: BB_TZ, vouch: bbVouch, keys: bbKeys, prune: bbPrune, use: bbUse, enter: bbEnter, render: function () { bbpRender(); }, flip: bbpFlip, leaveMark: bbLeaveMark, leaveUnmark: bbLeaveUnmark, launch: bbLaunch,
+    allowed: function () { if (BB_PHONE) return true; try { message('bearBattle is played on a phone.'); } catch (e) { } return false; },
+    created: function (j, owner) { bb.gid = j.gid; bb.token = j.token; bb.seat = 0; bbSaveKey(bb.gid, bb.token, 0, owner); bbSetTabSeat(bb.gid, 0, bb.token); },
+    mine: function (gid) { return bbMine(gid); },
+    shown: function () { let g = $('bb-game'); return !!(g && !g.hidden && bb.gid); }
+  });
+  // ================= END bearBattle MODULE =================
+
+  // ================= tutorials (shared by addaBear, bearBattle, bearDance, bearMaze and ineBear8): a looping picture and a few words =================
   function btTutorial(kind) {
     let old = $('bt-tut'); if (old) { old.remove(); }
     let d = document.createElement('div'); d.id = 'bt-tut'; d.className = 'tut-' + kind;
@@ -9113,6 +9887,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       while (alive()) {
         if (kind === 'ab') await abDemo(pic, alive, wait, tween);
         else if (kind === 'dn') await dnDemo(pic, sl, alive, wait);
+        else if (kind === 'bb') await bbDemo(pic, sl, alive, wait);
         else if (kind === 'bm') await bmDemo(pic, alive, wait);
         else await ibDemo(pic, sl, alive, wait);
         await wait(1800);
@@ -9158,6 +9933,29 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       cells[d.i] = d.s; await wait(1000);
     }
     say('Solved - every cell was forced by the rules.'); draw(); await wait(4800);
+  }
+  // bearBattle: a fixed example board (made up for the tutorial; it is never a day's puzzle), played as the rules force it: a tap for an X, two for a paw.
+  async function bbDemo(pic, sl, alive, wait) {
+    let P = { n: 6, r: '000342000342003332053332001222001222' }, n = P.n, cells = bbCells(n), qs = [];
+    let draw = function (at) {
+      let x = at == null ? '' : '<circle cx="' + (BB_PAD + (at % n) * BB_STEP + BB_STEP / 2) + '" cy="' + (BB_PAD + Math.floor(at / n) * BB_STEP + BB_STEP / 2) + '" r="17" fill="rgba(255,255,255,.6)" stroke="#111" stroke-width="3"/>';
+      pic.innerHTML = bbBoardSvg(P, cells, false, x);
+    };
+    let say = function (t) { sl.innerHTML = '<div style="min-height:3.6em;text-align:center;font-size:16px;line-height:1.35;margin-top:6px">' + t + '</div>'; };
+    say('One paw in every row, column and colour, and no two paws touching, not even at the corners. Tap once for an X, twice for a paw.'); draw(); await wait(6400);
+    while (alive()) {
+      let steps = bbRun(P, qs, 3).steps, st = null;
+      for (let k = 0; k < steps.length; k++) { if ((steps[k].t === 'q' && cells[steps[k].i] !== 'q') || (steps[k].t === 'x' && !cells[steps[k].i])) { st = steps[k]; break; } }
+      if (!st) break;
+      say(st.why); draw(st.i); await wait(3000); if (!alive()) return;
+      cells[st.i] = 'x'; draw(st.i); await wait(760);
+      if (st.t === 'q') {
+        cells[st.i] = 'q'; qs.push(st.i); draw(st.i); await wait(1000); if (!alive()) return;
+        let hit = []; for (let j = 0; j < n * n; j++) if (!cells[j] && (Math.floor(j / n) === Math.floor(st.i / n) || j % n === st.i % n || P.r[j] === P.r[st.i] || (Math.abs(Math.floor(j / n) - Math.floor(st.i / n)) <= 1 && Math.abs(j % n - st.i % n) <= 1))) hit.push(j);
+        if (hit.length) { say('A paw rules out its row, column, colour and the spaces around it, so those get an X.'); hit.forEach(function (j) { cells[j] = 'x'; }); draw(); await wait(3600); }
+      }
+    }
+    say('Solved: one paw in every row, column and colour.'); draw(); await wait(4800);
   }
   // bearMaze: a small maze with its walls and numbered stops, drawn through from 1 to the last number.
   async function bmDemo(pic, alive, wait) {
