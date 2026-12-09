@@ -1108,7 +1108,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 .bbp-ft a { flex: none; max-width: 50%; min-height: 44px; display: flex; align-items: center; text-decoration: underline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bbp-slim { display: flex; justify-content: space-between; align-items: center; min-height: 44px; flex: none; font-style: italic; font-size: 15px; }
 .bbp-slim a { text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
-.bb-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.bb-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; margin: 0 -6px; }
 .bb-clk { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 20px; font-style: normal; }
 .bbp-top { position: relative; z-index: 1; flex: none; display: flex; justify-content: space-between; align-items: center; padding: calc(var(--bbcw) * .06) calc(var(--bbcw) * .1) 0; color: #ffffff; font-style: italic; font-size: 16px; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
 .bbp-top a { position: relative; color: inherit; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 4px; }
@@ -1192,9 +1192,14 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 .ib-t text { fill: #ffffff; font: 400 5.6px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-anchor: middle; pointer-events: none; }   /* the letters of Wordage's tiles: the same font, weight and lower case, at the same share of the tile */
 .ib-nb { font-size: 3.2em; font-weight: 700; text-align: center; }
 .ib-cur { flex: none; min-height: 28px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 700; font-size: 19px; letter-spacing: .18em; }
-.ib-slots { flex: none; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 6px; min-height: 66px; padding: 2px 0 6px; }
-.ib-sl { background: rgba(255,255,255,.16); color: #ffffff; border-radius: 99px; padding: 3px 11px; font-weight: 700; letter-spacing: .14em; font-size: 15px; min-width: 52px; text-align: center; box-sizing: border-box; }
-.ib-sl.on { background: #ffffff; color: #7a1f2b; }
+.ib-wrap.ibt { flex-direction: column; justify-content: flex-start; }
+.ib-wrap.ibt .ib-svg { width: min(100cqw, calc(100cqh - var(--ibl, 0px))); height: min(100cqw, calc(100cqh - var(--ibl, 0px))); flex: none; }
+.ib-wrap.ibt .ib-cur { width: 100%; }
+.ib-wrap.ibt .ib-slots { width: min(100cqw, calc(100cqh - var(--ibl, 0px))); }
+.ib-slots { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 4px 0 6px; box-sizing: border-box; }
+.ib-sr { display: flex; gap: 4px; }
+.ib-lt { font-style: normal; width: 26px; height: 26px; box-sizing: border-box; border-radius: 6px; background: rgba(255,255,255,.18); color: #7a1f2b; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.ib-lt.on { background: #ffffff; }
 
 /* ===== shared phone parts (every phone game uses these) ===== */
 #bt-pick { display: none; margin: 6px 0; }
@@ -7642,15 +7647,22 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   }
   function ibSpell(P, cells) { return cells.map(function (c) { return P.grid[c] || ''; }).join(''); }
   // The slots for the hidden words, longest first; the words found fill the slots of their length.
+  // One row per word, shortest first, a box for each letter: the length of every word can be read at a glance. A found word fills its row.
   function ibSlotsHtml(P, words) {
-    let lens = P.lens.slice(), used = {}, h = '';
+    let lens = P.lens.slice().sort(function (a, b) { return a - b; }), used = {}, h = '';
     let pool = (words || []).map(function (w) { return { len: (w.cells || w).length, t: ibSpell(P, w.cells || w) }; });
     lens.forEach(function (L) {
-      let k = pool.findIndex(function (x, i) { return x.len === L && !used[i]; });
-      if (k >= 0) { used[k] = 1; h += '<span class="ib-sl on">' + ibEsc(pool[k].t.toUpperCase()) + '</span>'; }
-      else h += '<span class="ib-sl">' + new Array(L + 1).join('_') + '</span>';
+      let k = pool.findIndex(function (x, i) { return x.len === L && !used[i]; }), t = '', row = '';
+      if (k >= 0) { used[k] = 1; t = pool[k].t.toUpperCase(); }
+      for (let i = 0; i < L; i++) row += '<i class="ib-lt' + (t ? ' on' : '') + '">' + (t ? ibEsc(t.charAt(i)) : '') + '</i>';
+      h += '<div class="ib-sr">' + row + '</div>';
     });
     return '<div class="ib-slots">' + h + '</div>';
+  }
+  // The board with the word rows right under it, the whole block at the top of the card: the board takes the height the rows leave.
+  function ibBlock(P, words, own) {
+    let rows = P.lens.length, ibl = rows * 31 + 10 + (own ? 30 : 0);
+    return '<div class="ib-wrap ibt" style="--ibl:' + ibl + 'px">' + ibSvg(P, words, own) + (own ? '<div class="ib-cur" id="ib-cur"></div>' : '') + ibSlotsHtml(P, words) + '</div>';
   }
   function ibCh() { if (!ib.ch) ib.ch = { cells: [], drag: false, last: null }; return ib.ch; }
   function ibPaint() {
@@ -7785,9 +7797,9 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (it && shown) {
       let same = shown.day === me.day, time = it.score != null && same ? it.score : shown.time, ws = Array.isArray(shown.words) ? shown.words : [];
       let body = same && P && ws.length ? ibSvg(P, ws, false) : '<div class="ib-nb">' + (time != null ? ibFmt(time) : '') + '</div>';
-      return top(it.name) + wrapOf(body) + (same && P && ws.length ? ibSlotsHtml(P, ws) : '') + '<div class="ibp-slim"><span>' + ibEsc(shown.day || '') + '</span><span>' + (time != null ? 'solved in ' + ibFmt(time) : 'not solved') + '</span></div>';
+      return top(it.name) + (same && P && ws.length ? ibBlock(P, ws, false) : wrapOf(body)) + '<div class="ibp-slim"><span>' + ibEsc(shown.day || '') + '</span><span>' + (time != null ? 'solved in ' + ibFmt(time) : 'not solved') + '</span></div>';
     }
-    return top('').replace('<span></span>', '<span><a href="#" data-a="tut">tutorial</a></span>') + wrapOf(P ? ibSvg(P, me.found || [], true) : '<div class="ib-nb">&hellip;</div>') + '<div class="ib-cur" id="ib-cur"></div>' + (P ? ibSlotsHtml(P, me.found || []) : '') + '<div class="ibp-slim"><span>' + ibEsc(me.day || '') + (me.canNewDay ? ' &nbsp;<a href="#" data-a="newpuz">new puzzle</a>' : '') + '</span><span class="ib-clk" id="ib-clk"></span></div>';
+    return top('').replace('<span></span>', '<span><a href="#" data-a="tut">tutorial</a></span>') + (P ? ibBlock(P, me.found || [], true) : wrapOf('<div class="ib-nb">&hellip;</div>')) + '<div class="ibp-slim"><span>' + ibEsc(me.day || '') + (me.canNewDay ? ' &nbsp;<a href="#" data-a="newpuz">new puzzle</a>' : '') + '</span><span class="ib-clk" id="ib-clk"></span></div>';
   }
   function ibpRender() {
     let st = ib.st; if (!st || !$('ibp')) return;
@@ -8904,7 +8916,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   // This card's board as played on this device (the symbols now and the steps taken), kept so a reload does not lose it; the clock is the server's.
   function dnPlay() {
     let me = dn.st && dn.st.me; if (!me || !me.puz) return null;
-    let key = me.day + '|' + String(me.name).toLowerCase();
+    let key = me.day + '|' + String(me.name).toLowerCase() + '|' + me.puz.g + me.puz.h + me.puz.v;   // a saved board belongs to the board it was played on
     if (!dn.pl || dn.pl.key !== key) {
       let pl = null; try { let o = JSON.parse(localStorage.getItem('bt_dn_play') || 'null'); if (o && o.key === key && Array.isArray(o.cells) && o.cells.length === 36 && Array.isArray(o.hist)) pl = o; } catch (e) { }
       dn.pl = pl || { key: key, cells: dnCells(), hist: [] }; dn.sel = null; dn.hl = null;
