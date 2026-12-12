@@ -1242,6 +1242,29 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 #bt-play { display: none; }
 #bt-headsup.bt-canplay #bt-play { display: inline; margin-left: 6px; }
 .bt-phone #bt-headsup.bt-canplay #bt-play { display: flex; align-items: center; min-height: 44px; margin: 0; }
+/* the new-group screen: welcome, the invitation prompt (with play now), name and number, the message, then three buttons above cancel; it takes only the height it needs */
+#bt-welcome, #bt-prompt { display: none; }
+#bt-headsup.bt-new { width: min(560px, calc(100vw - 20px)); }
+#bt-headsup.bt-new #bt-headsup-box { grid-template-columns: 1fr; gap: 10px; padding: 14px 16px 44px; }
+#bt-headsup.bt-new #bt-headsup-left { gap: 10px; }
+#bt-headsup.bt-new #bt-headsup-help { display: none; }
+#bt-headsup.bt-new #bt-welcome { display: block; text-align: center; font-size: 22px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+#bt-headsup.bt-new #bt-prompt { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0; row-gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+#bt-headsup.bt-new #bt-or { display: none; }
+#bt-headsup.bt-new.bt-canplay #bt-or { display: inline; white-space: pre; }
+#bt-headsup.bt-new #bt-play { display: none; margin-left: 8px; height: 32px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--green); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
+#bt-headsup.bt-new.bt-canplay #bt-play { display: inline-flex; align-items: center; justify-content: center; }
+#bt-headsup.bt-new #bt-pick { display: block; margin: 0; }
+#bt-headsup.bt-new #bt-n { width: 9.5em; }
+#bt-headsup.bt-new #bt-headsup-input { display: block; margin-top: 0; height: auto; min-height: 0; overflow: hidden; }
+.bt-phone #bt-headsup.bt-new #bt-headsup-input { min-height: 0; }
+#bt-headsup.bt-new #bt-headsup-right { flex-direction: row; gap: 8px; }
+#bt-headsup.bt-new #bt-headsup-right button { flex: 1 1 0; min-width: 0; padding: 0 4px; white-space: normal; line-height: 1.1; font-size: 14px; }
+#bt-headsup.bt-new #bt-headsup-continue { margin-top: 0; }
+.bt-phone #bt-headsup.bt-new #bt-pick { display: flex; flex-direction: column; gap: 10px; }
+.bt-phone #bt-headsup.bt-new #bt-n { width: 100%; }
+.bt-phone #bt-headsup.bt-new #bt-headsup-right button { font-size: 14px; }
+.bt-phone #bt-headsup.bt-new.bt-canplay #bt-play { min-height: 36px; height: 36px; font-size: 14px; padding: 0 12px; margin-left: 8px; }
 .bt-bar a { color: inherit; text-decoration: underline; min-height: 44px; display: flex; align-items: center; padding: 0 10px; }
 #gwp { --bt-bar: #8d867a; --bt-hi: #5a8f5a; --bt-hit: #fff; }
 #bmp { --bt-bar: #17572b; --bt-hi: #e8a317; --bt-hit: #2b2620; }
@@ -4537,8 +4560,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     $('bt-headsup-input').value = msg; $('bt-headsup-help').textContent = 'Join me for a game of Cribbage on BearTracks:';
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg); } catch (e) { }
     $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied';
-    $('bt-headsup-copy-msg').onclick = function () { $('bt-headsup-input').value = msg; try { navigator.clipboard.writeText(msg); } catch (e) { } $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied'; $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link instead'; };
-    $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link instead';
+    $('bt-headsup-copy-msg').onclick = function () { $('bt-headsup-input').value = msg; try { navigator.clipboard.writeText(msg); } catch (e) { } $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied'; $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link'; };
+    $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link';
     $('bt-headsup-copy-link').onclick = function () { $('bt-headsup-input').value = url; try { navigator.clipboard.writeText(url); } catch (e) { } $('bt-headsup-copy-link').disabled = true; $('bt-headsup-copy-link').textContent = 'Link copied'; $('bt-headsup-copy-msg').disabled = false; $('bt-headsup-copy-msg').textContent = 'Copy message instead'; };
     // Leave #setup showing (with its bear-cribbage-board background already applied by
     // renderBoxes()) so the heads-up box overlays the Cribbage splash, not a blank/Wordage one.
@@ -4866,8 +4889,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     $('bt-headsup-input').value = msg; $('bt-headsup-help').textContent = help;
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { }
     $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied';
-    $('bt-headsup-copy-msg').onclick = function () { $('bt-headsup-input').value = msg; try { navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { } $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied'; $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link instead'; };
-    $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link instead';
+    $('bt-headsup-copy-msg').onclick = function () { $('bt-headsup-input').value = msg; try { navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { } $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied'; $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link'; };
+    $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link';
     $('bt-headsup-copy-link').onclick = function () { $('bt-headsup-input').value = url; try { navigator.clipboard.writeText(url).catch(function () { }); } catch (e) { } $('bt-headsup-copy-link').disabled = true; $('bt-headsup-copy-link').textContent = 'Link copied'; $('bt-headsup-copy-msg').disabled = false; $('bt-headsup-copy-msg').textContent = 'Copy message instead'; };
     $('bt-headsup').hidden = false;
     $('bt-headsup-continue').onclick = function () { $('bt-headsup').hidden = true; $('bt-headsup-continue').onclick = handleHeadsUpContinue; othEnterGame(g, 0); };
@@ -5720,7 +5743,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     try { localStorage.setItem('bt_phone_last', id); } catch (e) { }
   }
   function btClearSetup() {
-    try { $('bt-headsup').classList.remove('bt-pick'); btGames.forEach(function (G) { $('setup').classList.remove(G.nodlg); }); } catch (e) { }
+    try { $('bt-headsup-input').style.height = ''; $('bt-headsup').classList.remove('bt-pick', 'bt-new'); btGames.forEach(function (G) { $('setup').classList.remove(G.nodlg); }); } catch (e) { }
   }
 
   // -- the pop-up for a game that has no tracks yet --
@@ -5739,27 +5762,32 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     btNewFrom = from || '';
     postRegisterTarget = G.kind; hideEntryPage(); btFoyerHide(); $('setup').hidden = false; renderBoxes(); if (getOwner()) btSetupShow(id);
   }
+  function btFitMsg() { let t = $('bt-headsup-input'); t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }   // the message box is as tall as its text
   function btSetupShow(id) {
     let G = btGame[id]; btPickId = id;
     if (!$('bt-pick')) {
       let d = document.createElement('div'); d.id = 'bt-pick';
-      d.innerHTML = '<input id="bt-t" maxlength="30" autocomplete="off" placeholder="Group name" aria-label="Group name"> <input id="bt-n" inputmode="numeric" maxlength="1" autocomplete="off" placeholder="#" aria-label="Number of players"> <a href="#" id="bt-save">(click to save)</a> <a href="#" id="bt-play">play now</a>';
+      d.innerHTML = '<input id="bt-t" maxlength="30" autocomplete="off" placeholder="Group name" aria-label="Group name"> <input id="bt-n" inputmode="numeric" maxlength="1" autocomplete="off" placeholder="# up to six" aria-label="Number of players, up to six"> <a href="#" id="bt-save">(click to save)</a>';
       $('bt-headsup-left').insertBefore(d, $('bt-headsup-input'));
+      let w = document.createElement('div'), p = document.createElement('div'); w.id = 'bt-welcome'; p.id = 'bt-prompt';
+      p.innerHTML = '<span>invite others to play in a group</span><span id="bt-or">, or</span><button type="button" id="bt-play">play now</button>';
+      $('bt-headsup-left').insertBefore(p, $('bt-headsup-left').firstChild); $('bt-headsup-left').insertBefore(w, p);
       $('bt-save').onclick = function (e) { e.preventDefault(); btSetupSave(); };
       $('bt-play').onclick = function (e) { e.preventDefault(); btPlayNow(); };
       $('bt-n').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); btSetupSave(); } };
       $('bt-t').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); $('bt-n').focus(); } };
     }
     $('box-start').hidden = true; $('box-register').hidden = true; $('setup').classList.add(G.nodlg);
-    let hu = $('bt-headsup'); hu.classList.add('bt-pick'); hu.hidden = false;
-    $('bt-headsup-help').textContent = 'Name your group and set how many players (up to six):';
-    $('bt-t').value = ''; $('bt-n').value = ''; $('bt-save').textContent = '(click to save)';
+    let hu = $('bt-headsup'); hu.classList.add('bt-pick', 'bt-new'); hu.hidden = false;
+    $('bt-welcome').textContent = 'Welcome to ' + G.label;
+    $('bt-t').value = ''; $('bt-n').value = ''; $('bt-t').disabled = false; $('bt-n').disabled = false; $('bt-save').hidden = false; $('bt-save').textContent = '(click to save)';
+    $('bt-headsup-input').value = 'Join me for a game of ' + G.label + ' on BearTracks:';   // the link joins it when the group is saved
     // "play now" is offered only to a registered player who is in no group of this game yet; once in a group, playing happens from within it.
     let owner = getOwner(), inGroup = false; try { inGroup = Object.keys(G.keys()).some(function (gid) { return !!G.mine(gid); }); } catch (e) { }
     $('bt-play').textContent = 'play now'; hu.classList.toggle('bt-canplay', !!owner && !inGroup);
     $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-link').disabled = true; $('bt-headsup-continue').disabled = true;
-    $('bt-headsup-copy-msg').textContent = 'Message copied'; $('bt-headsup-copy-link').textContent = 'Copy link instead';
-    setTimeout(function () { $('bt-t').focus(); }, 50);
+    $('bt-headsup-copy-msg').textContent = 'Copy message'; $('bt-headsup-copy-link').textContent = 'Copy link'; $('bt-headsup-continue').textContent = 'Go to game';
+    btFitMsg(); setTimeout(function () { $('bt-t').focus(); }, 50);
   }
   // Play now: no invitations either way.  The player is put in a group of their own (room for five more later) and goes straight into the game.
   async function btPlayNow() {
@@ -5772,7 +5800,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       if (r.s !== 409) break;
     }
     if (!r || r.s !== 201 || !r.j.token) { $('bt-play').textContent = "(couldn't start - click to retry)"; return; }
-    G.created(r.j, owner); $('bt-headsup').classList.remove('bt-pick', 'bt-canplay'); $('bt-headsup').hidden = true; G.enter(r.j);
+    G.created(r.j, owner); $('bt-headsup').classList.remove('bt-pick', 'bt-new', 'bt-canplay'); $('bt-headsup').hidden = true; G.enter(r.j);
   }
   async function btSetupSave() {
     let G = btGame[btPickId]; if (!G) return;
@@ -5785,13 +5813,13 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (r.s !== 201 || !r.j.token) { $('bt-save').textContent = "(couldn't save - click to retry)"; return; }
     G.created(r.j, owner);
     let url = LIVE_SITE + '?kind=' + G.kind + '&' + G.q + '=' + encodeURIComponent(r.j.gid), msg = 'Join me for a game of ' + G.label + ' on BearTracks: ' + url, first = r.j;
-    $('bt-headsup').classList.remove('bt-pick');
+    $('bt-headsup').classList.remove('bt-pick', 'bt-canplay'); $('bt-t').disabled = true; $('bt-n').disabled = true; $('bt-save').hidden = true;   // saved: the name and number stay on show, no longer editable
     $('bt-headsup-help').textContent = 'Join me for a game of ' + G.label + ' on BearTracks:';
-    $('bt-headsup-input').value = msg; try { navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { }
+    $('bt-headsup-input').value = msg; btFitMsg(); try { navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { }
     $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied';
-    $('bt-headsup-copy-msg').onclick = function () { $('bt-headsup-input').value = msg; try { navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { } $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied'; $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link instead'; };
-    $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link instead';
-    $('bt-headsup-copy-link').onclick = function () { $('bt-headsup-input').value = url; try { navigator.clipboard.writeText(url).catch(function () { }); } catch (e) { } $('bt-headsup-copy-link').disabled = true; $('bt-headsup-copy-link').textContent = 'Link copied'; $('bt-headsup-copy-msg').disabled = false; $('bt-headsup-copy-msg').textContent = 'Copy message instead'; };
+    $('bt-headsup-copy-msg').onclick = function () { $('bt-headsup-input').value = msg; btFitMsg(); try { navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { } $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied'; $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link'; };
+    $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link';
+    $('bt-headsup-copy-link').onclick = function () { $('bt-headsup-input').value = url; btFitMsg(); try { navigator.clipboard.writeText(url).catch(function () { }); } catch (e) { } $('bt-headsup-copy-link').disabled = true; $('bt-headsup-copy-link').textContent = 'Link copied'; $('bt-headsup-copy-msg').disabled = false; $('bt-headsup-copy-msg').textContent = 'Copy message'; };
     $('bt-headsup-continue').disabled = false;
     $('bt-headsup-continue').onclick = function () { $('bt-headsup').hidden = true; G.enter(first); };
   }
