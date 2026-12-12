@@ -1254,7 +1254,9 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 #bt-headsup.bt-new.bt-canplay #bt-or { display: inline; white-space: pre; }
 #bt-headsup.bt-new #bt-play { display: none; margin-left: 8px; height: 32px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--green); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
 #bt-headsup.bt-new.bt-canplay #bt-play { display: inline-flex; align-items: center; justify-content: center; }
-#bt-headsup.bt-new #bt-pick { display: block; margin: 0; }
+#bt-headsup.bt-new #bt-pick { display: block; margin: 12.5px 0 0; }   /* the fields sit lower, the small gap is between them and (click to save) */
+#bt-headsup.bt-new #bt-pick input { position: relative; z-index: 1; }
+.bt-phone #bt-headsup.bt-new #bt-save { margin-top: -12.5px; }
 #bt-headsup.bt-new #bt-n { width: 9.5em; }
 #bt-headsup.bt-new #bt-headsup-input { display: block; margin-top: 0; height: auto; min-height: 0; overflow: hidden; }
 .bt-phone #bt-headsup.bt-new #bt-headsup-input { min-height: 0; }
