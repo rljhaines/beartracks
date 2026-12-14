@@ -604,6 +604,56 @@ body {
 #othChatLog { flex: 1; min-height: 60px; overflow: auto; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #fff }
 .bt-phone #entry-othello { display: none; }
 
+#fourbear-game { position: fixed; inset: 0; z-index: 6; background: var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; --paw: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="23" cy="28" r="14"/><circle cx="50" cy="15" r="16"/><circle cx="77" cy="28" r="14"/><path d="M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z"/></svg>'); --fb-size: min(calc(var(--board-size) * 16 / 15 + 50px), calc(100vw - 430px)) }
+#fourbear-game .left-col, #fourbear-game .right-col { height: var(--fb-size) }
+.fb-link { font-size: .8em; color: inherit; text-decoration: underline; cursor: pointer }
+#fbInstrHead { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none }
+#fbInstrHead::after { content: "\25BE"; transition: transform .15s }
+.instr-panel.collapsed #fbInstrHead::after { transform: rotate(-90deg) }
+#fbChatLog { flex: 1; min-height: 60px; overflow: auto; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #fff }
+
+.fb-board { position: relative; width: var(--fb-size); height: var(--fb-size); justify-self: center; touch-action: none; user-select: none; -webkit-user-select: none }
+#fbSvgHost, #fbSvgHost svg { display: block; width: 100%; height: 100% }
+#fbSvgHost svg { touch-action: none; overflow: hidden }
+#fourbear-game #fbHistory { list-style: none; padding-left: 0; font-size: 12px; margin-top: 8px; max-height: 180px; overflow: auto; }
+#fourbear-game #fbHistory li { font-size: 12px !important; margin: 4px 0; }
+
+.fb-release { position: absolute; left: 93.75%; top: 93.75%; transform: translate(-50%, -50%); width: 12%; min-width: 64px; height: 6.4%; min-height: 28px; padding: 0 4px; border: 0; border-radius: 8px; background: var(--green); color: #fff; font: inherit; font-weight: 800; font-size: clamp(11px, 1.15vw, 15px); cursor: pointer; touch-action: manipulation }
+.fb-release:disabled { background: #e0ddcf; color: #8d8a7c; cursor: default }
+.fb-sw { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 6px; vertical-align: -3px; -webkit-mask: var(--paw) center / contain no-repeat; mask: var(--paw) center / contain no-repeat }
+.fb-sw.p1 { background: #c94a3c } .fb-sw.p2 { background: #e0a33a }
+#fbHoldG { cursor: grab } #fbHoldG.drag { cursor: grabbing }
+.bt-phone #entry-fourbear { display: none; }
+html.bt-tab .fb-release { min-height: 44px; font-size: 15px }
+/* ===== tablet: fourBear (every rule is under html.bt-tab; landscape keeps the desktop layout, which suits it) ===== */
+html.bt-tab .fb-link, html.bt-tab #fbInstrHead { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+html.bt-tab #fbChatIn { font-size: 16px; }   /* 16px keeps iPadOS from zooming the page when the field is focused */
+html.bt-tab .fb-link { font-size: 15px; display: inline-block; padding: 10px 8px; }
+@media (orientation: landscape) {   /* the desktop arrangement, with wider side columns so touch-sized text fits */
+  html.bt-tab #fourbear-game { --fb-size: min(calc(100dvh - 40px), calc(100vw - 500px)); }
+  html.bt-tab #fourbear-game .left-col, html.bt-tab #fourbear-game .right-col { width: 100%; }
+  html.bt-tab #fourbear-game .status-panel, html.bt-tab #fourbear-game .instr-panel { flex: 0 0 auto; }
+  html.bt-tab #fourbear-game .instr-panel:not(.collapsed) { flex: 1 1 0; }
+  html.bt-tab #fourbear-game .panel h3 { font-size: 14px; padding: 9px 10px; }
+  html.bt-tab #fourbear-game .panel-body, html.bt-tab #fourbear-game .placement, html.bt-tab #fourbear-game .status { font-size: 14px; line-height: 1.4; }
+}
+@media (orientation: portrait) {
+  html.bt-tab #fourbear-game { display: block; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; --fb-size: min(calc(100vw - 16px), calc(100dvh - 392px)); }
+  html.bt-tab #fourbear-game .stage { display: grid; width: 100%; aspect-ratio: auto; height: auto; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; padding: 8px 8px 24px; box-sizing: border-box; }
+  html.bt-tab #fourbear-game .fb-board { grid-column: 1 / 3; grid-row: 1; }
+  html.bt-tab #fourbear-game .left-col, html.bt-tab #fourbear-game .right-col { display: flex; width: auto; height: auto; justify-self: stretch; align-self: start; grid-row: 2; }
+  html.bt-tab #fourbear-game .left-col { grid-column: 1; }
+  html.bt-tab #fourbear-game .right-col { grid-column: 2; }
+  html.bt-tab #fourbear-game .status-panel, html.bt-tab #fourbear-game .score-panel, html.bt-tab #fourbear-game .instr-panel { flex: 0 0 auto; }
+  html.bt-tab #fourbear-game .talk-panel { flex: 0 0 auto; min-height: 220px; }
+  html.bt-tab #fourbear-game .panel h3 { font-size: 15px; padding: 10px 12px; }
+  html.bt-tab #fourbear-game .panel-body { font-size: 15px; }
+  html.bt-tab #fourbear-game .placement, html.bt-tab #fourbear-game .status { font-size: 15px; line-height: 1.4; }
+  html.bt-tab #fourbear-game #fbChatLog { min-height: 110px; max-height: 240px; }
+  html.bt-tab #fourbear-game #fbHistory { max-height: 180px; overflow: auto; }
+}
+
+
 /* ===== tablet: Othello (every rule is under html.bt-tab; landscape keeps the desktop layout, which suits it) ===== */
 html.bt-tab .oth-cell, html.bt-tab .oth-link, html.bt-tab #othInstrHead { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 html.bt-tab #othChatIn { font-size: 16px; }   /* 16px keeps iPadOS from zooming the page when the field is focused */
@@ -1306,7 +1356,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
         <div id="entry-boxes">
           <section class="entry-box"><h2>Underway-Games</h2><div id="underway-games" class="entry-games"><div class="entry-empty">Loading games...</div></div></section>
           <section class="entry-box" id="pending-box"><h2>Pending-Games</h2><div id="pending-games" class="entry-games"><div class="entry-empty">Loading games...</div></div><a href="#" id="join-link" class="join-link">Join with link</a></section>
-          <section class="entry-box"><h2>Start-a-Game</h2><div class="entry-list"><button class="entry-choice" id="entry-wordage">Wordage</button><button class="entry-choice" id="entry-cribbage">Cribbage</button><button class="entry-choice" id="entry-othello">Othello</button><button class="entry-choice" id="entry-groupwords">groupWords</button></div></section>
+          <section class="entry-box"><h2>Start-a-Game</h2><div class="entry-list"><button class="entry-choice" id="entry-wordage">Wordage</button><button class="entry-choice" id="entry-cribbage">Cribbage</button><button class="entry-choice" id="entry-othello">Othello</button><button class="entry-choice" id="entry-fourbear">fourBear</button><button class="entry-choice" id="entry-groupwords">groupWords</button></div></section>
           <section class="entry-box"><h2>Played-Games</h2><div id="played-games" class="entry-games"><div class="entry-empty">Loading games...</div></div></section>
         </div>
         <div id="entry-backup"><a href="#" id="backup-export">Back up my games</a> &middot; <a href="#" id="backup-import">Restore from backup</a><input type="file" id="backup-file" accept="application/json,.json" hidden><div id="backup-note"></div></div>
@@ -1347,6 +1397,44 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
         <div class="panel-body talk-body">
           <div style="display:flex;gap:6px;margin-bottom:6px"><input id="othChatIn" placeholder="Message..." maxlength="200" autocomplete="off" style="flex:1;min-width:0;border:1px solid #b7bcad;border-radius:8px;padding:8px"><button id="othChatSend" class="action alt" style="padding:8px 10px">Send</button></div>
           <div id="othChatLog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div id="fourbear-game" hidden>
+  <button class="foyer-link" id="fbFoyerBtn" type="button">&lsaquo; Foyer</button>
+  <div class="stage">
+    <div class="left-col">
+      <div class="panel status-panel">
+        <h3>Play Status</h3>
+        <div class="panel-body gameplay-box">
+          <div class="placement" id="fbPlacement"></div>
+          <div class="status" id="fbStatus"></div>
+          <div><a href="#" class="fb-link" id="fbSeatLink">Copy my seat link</a></div>
+        </div>
+      </div>
+      <div class="panel instr-panel" id="fbInstrPanel">
+        <h3 id="fbInstrHead" role="button" tabindex="0" aria-expanded="true">Gameplay Instructions</h3>
+        <div class="panel-body">
+          <p>Drag your paw along the top row to the column you want and let go, then press Release to drop it.<br><br>&bull; Red moves first, then you alternate.<br>&bull; A dropped paw falls to the lowest empty square in its column.<br>&bull; Four paws in a row &mdash; across, down or on a diagonal &mdash; win the game.<br>&bull; If the board fills with no four in a row, the game is a draw.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fb-board" id="fbBoard"><div id="fbSvgHost"></div><button type="button" class="fb-release" id="fbRelease" disabled>Release</button></div>
+    <div class="right-col">
+      <div class="panel score-panel">
+        <h3>Players</h3>
+        <div class="panel-body">
+          <div class="scores" id="fbScores"></div>
+          <ul class="history" id="fbHistory"></ul>
+        </div>
+      </div>
+      <div class="panel talk-panel">
+        <h3>Convo-Ursidae</h3>
+        <div class="panel-body talk-body">
+          <div style="display:flex;gap:6px;margin-bottom:6px"><input id="fbChatIn" placeholder="Message..." maxlength="200" autocomplete="off" style="flex:1;min-width:0;border:1px solid #b7bcad;border-radius:8px;padding:8px"><button id="fbChatSend" class="action alt" style="padding:8px 10px">Send</button></div>
+          <div id="fbChatLog"></div>
         </div>
       </div>
     </div>
@@ -1789,6 +1877,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       if (cg && !cg.hidden && cribState && cribState.id) return { id: cribState.id, name: cribState.players[cribGetLocalIdx()].name };
       let og = document.getElementById('othello-game');
       if (og && !og.hidden && othState && othState.id) return { id: othState.id, name: othState.players[othSeat()].name };
+      let fg = document.getElementById('fourbear-game');
+      if (fg && !fg.hidden && fbState && fbState.id) return { id: fbState.id, name: fbState.players[fbSeat()].name };
       if (state && state.id) return { id: state.id, name: state.players[getLocalIdx()].name };
     } catch (e) { }
     return null;
@@ -1798,13 +1888,13 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function lockGate() {
     if (gateLocked || !gateArmed()) return;
     gateLocked = true;
-    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = 'hidden'; } catch (e) { }  // the Cribbage board sits above the splash, so hide it while locked
+    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('fourbear-game'); if (cgl) cgl.style.visibility = 'hidden'; } catch (e) { }  // the Cribbage board sits above the splash, so hide it while locked
     $('unlock-name').textContent = gateName(); $('unlock-pass').value = ''; $('unlock-error').textContent = '';
     $('box-register').hidden = true; $('box-start').hidden = true; $('bt-headsup').hidden = true; $('box-unlock').hidden = false; $('setup').hidden = false;
     setTimeout(function () { try { $('unlock-pass').focus(); } catch (e) { } }, 30);
   }
   function unlockGate() {
-    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = ''; } catch (e) { }
+    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('fourbear-game'); if (cgl) cgl.style.visibility = ''; } catch (e) { }
     gateLocked = false; gateLeft = false; $('box-unlock').hidden = true; $('setup').hidden = true; $('unlock-pass').value = '';
     setTimeout(function () { try { $('wordInput').focus(); } catch (e) { } }, 0);
   }
@@ -3403,7 +3493,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       await enterGameDirect(cloneRacks(g), b.seat); return '';
     }
   });
-  async function openPendingInvite(inv) { if (!inv || !inv.id) return; rememberPendingInvite(inv); if (inv.kind === 'othello') postRegisterTarget = 'othello'; try { let owner = getOwner(); if (!owner) { let url = new URL(location.href); url.searchParams.set('invite', inv.id); history.replaceState(null, '', url.pathname + url.search + url.hash); hideEntryPage(); $('setup').hidden = false; renderBoxes(); return; } currentInvite = inv; hideEntryPage(); if (!(await (inv.kind === 'othello' ? othJoinViaInvite(inv, owner) : joinViaInvite(inv, owner)))) showEntryPage(); } catch (e) { } }
+  async function openPendingInvite(inv) { if (!inv || !inv.id) return; rememberPendingInvite(inv); if (inv.kind === 'othello') postRegisterTarget = 'othello'; if (inv.kind === 'fourbear') postRegisterTarget = 'fourbear'; try { let owner = getOwner(); if (!owner) { let url = new URL(location.href); url.searchParams.set('invite', inv.id); history.replaceState(null, '', url.pathname + url.search + url.hash); hideEntryPage(); $('setup').hidden = false; renderBoxes(); return; } currentInvite = inv; hideEntryPage(); if (!(await (inv.kind === 'fourbear' ? fbJoinViaInvite(inv, owner) : inv.kind === 'othello' ? othJoinViaInvite(inv, owner) : joinViaInvite(inv, owner)))) showEntryPage(); } catch (e) { } }
   // Underway list: one line with the other player's name, then each game with that player on its own indented line, pointed to by an arrow.
   // Several of the same game with the same player are numbered.
   // The Foyer lists: games grouped under an opponent (or group) row with an arrow; each game has an x that hides it from the list (Undo brings it back).
@@ -3443,11 +3533,11 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function undoRemoved() { if (lastRemoved) { setHiddenGame(lastRemoved.it.id, false); if (lastRemoved.it.game === 'groupWords') gwLeaveUnmark(lastRemoved.it.id); paintEntryGames(lastRemoved.L); lastRemoved = null; } closeRemoved(); }
   function cribOpenFromFoyer(g, seat) { cribEnterGame(g, seat); try { lockGate(); } catch (e) { } }
   async function populateEntryGames() { updateBackupVisibility(); let owner = getOwner(), underwayEl = $('underway-games'), pendingEl = $('pending-games'), playedEl = $('played-games'); if (!underwayEl || !pendingEl) return; underwayEl.innerHTML = ''; pendingEl.innerHTML = ''; if (!owner) { underwayEl.innerHTML = '<div class="entry-empty">No underway games.</div>'; if (playedEl) playedEl.innerHTML = '<div class="entry-empty">No played games.</div>'; } else { let ids = getAllGameIds(), items = [], played = [];
-      for (let i = 0; i < ids.length; i++) { try { let g = await loadGame(ids[i]); if (!g || !g.players) continue; let my = g.players.findIndex(p => (p.name || '').toLowerCase() === owner.toLowerCase()); if (my < 0) continue; let oth = g.kind === 'othello', crib = !oth && g.phase !== undefined, done = crib ? g.phase === 'done' : !!g.over; (done ? played : items).push({ id: g.id, who: g.players[1 - my]?.name || 'Opponent', game: oth ? 'Othello' : (crib ? 'Cribbage' : 'Wordage'), open: oth ? (() => othOpenFromFoyer(g, my)) : (crib ? (() => cribOpenFromFoyer(g, my)) : (() => enterGameDirect(g, my))) }); } catch (e) { } }
+      for (let i = 0; i < ids.length; i++) { try { let g = await loadGame(ids[i]); if (!g || !g.players) continue; let my = g.players.findIndex(p => (p.name || '').toLowerCase() === owner.toLowerCase()); if (my < 0) continue; let fb4 = g.kind === 'fourbear', oth = g.kind === 'othello', crib = !oth && !fb4 && g.phase !== undefined, done = crib ? g.phase === 'done' : !!g.over; (done ? played : items).push({ id: g.id, who: g.players[1 - my]?.name || 'Opponent', game: fb4 ? 'fourBear' : oth ? 'Othello' : (crib ? 'Cribbage' : 'Wordage'), open: fb4 ? (() => fbOpenFromFoyer(g, my)) : oth ? (() => othOpenFromFoyer(g, my)) : (crib ? (() => cribOpenFromFoyer(g, my)) : (() => enterGameDirect(g, my))) }); } catch (e) { } }
       try { let gk = gwKeys(); for (const gid of Object.keys(gk)) { let seats = gwSeatsOf(gid), sk = Object.keys(seats); if (!sk.length) continue; let mine = sk.find(n => (seats[n].name || '').toLowerCase() === owner.toLowerCase()); if (mine == null) continue; let r = await gwApi('GET', 'status', null, gid, seats[mine].token); if (r.s === 404) { gwPrune(gid); continue; } if (r.s !== 200 || !r.j || !r.j.seats) continue; let others = r.j.seats.filter(x => String(x.n) !== String(mine) && x.name).map(x => x.name); items.push({ id: gid, who: r.j.title || 'Group', game: 'groupWords', open: (() => gwUse(gid, mine, seats[mine].token)) }); } } catch (e) { }
       try { items.concat(played).forEach(function (x) { if (x.game !== 'groupWords') addOpponent(x.who); }); } catch (e) { }
       renderEntryGames(underwayEl, items); if (playedEl) renderEntryGames(playedEl, played, { empty: 'No played games.' }); }
-    let pids = getPendingInviteIds(); if (!pids.length) renderEntryGames(pendingEl, [], { empty: 'No pending games.', expanded: true }); else { let pitems = []; for (let i = 0; i < pids.length; i++) { try { let inv = await loadInvite(pids[i]); if (!inv) { forgetPendingInvite(pids[i]); continue; } try { addOpponent(inv.invitedBy); } catch (e) { } pitems.push({ id: inv.id, who: inv.invitedBy || 'Opponent', game: inv.kind === 'othello' ? 'Othello' : (inv.kind === 'cribbage' ? 'Cribbage' : 'Wordage'), open: (function (v) { return function () { openPendingInvite(v); }; })(inv) }); } catch (e) { } } renderEntryGames(pendingEl, pitems, { empty: 'No pending games.', expanded: true }); }
+    let pids = getPendingInviteIds(); if (!pids.length) renderEntryGames(pendingEl, [], { empty: 'No pending games.', expanded: true }); else { let pitems = []; for (let i = 0; i < pids.length; i++) { try { let inv = await loadInvite(pids[i]); if (!inv) { forgetPendingInvite(pids[i]); continue; } try { addOpponent(inv.invitedBy); } catch (e) { } pitems.push({ id: inv.id, who: inv.invitedBy || 'Opponent', game: inv.kind === 'fourbear' ? 'fourBear' : inv.kind === 'othello' ? 'Othello' : (inv.kind === 'cribbage' ? 'Cribbage' : 'Wordage'), open: (function (v) { return function () { openPendingInvite(v); }; })(inv) }); } catch (e) { } } renderEntryGames(pendingEl, pitems, { empty: 'No pending games.', expanded: true }); }
   }
   function initEntryPaws() { let canvas = $('entry-paws'); if (!canvas) return; if (canvas.dataset.ready) { if (canvas._start) canvas._start(); return; } canvas.dataset.ready = '1'; let ctx = canvas.getContext('2d'); const colors = ['#c94a3c','#e68a82','#2e8aa8','#86c2cc']; const pad = new Path2D('M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z'); const toes = [[23,28,14],[50,15,16],[77,28,14]]; let W=0,H=0; const walkers = Array.from({length:61}, () => ({nx:Math.random(),ny:Math.random(),ang:Math.random()*Math.PI*2,speed:.4+Math.random()*.9,color:colors[Math.floor(Math.random()*colors.length)]})); function resize(){let dpr=window.devicePixelRatio||1;if(!canvas.clientWidth||!canvas.clientHeight)return;W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)} function drawPaw(w){let k=Math.min(W,H)/15*.6/100;ctx.save();ctx.translate(w.nx*W,w.ny*H);ctx.rotate(w.ang+Math.PI/2);ctx.scale(k,k);ctx.translate(-50,-50);ctx.fillStyle=w.color;toes.forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()});ctx.fill(pad);ctx.restore()} let last=performance.now(); function tick(now){ctx.globalAlpha=.85;let dt=Math.min((now-last)/1000,.05);last=now;ctx.clearRect(0,0,W,H);walkers.forEach(w=>{w.ang+=(Math.random()-.5)*.15*(dt*60);let x=w.nx*W+Math.cos(w.ang)*w.speed*Math.min(W,H)/15*dt;let y=w.ny*H+Math.sin(w.ang)*w.speed*Math.min(W,H)/15*dt;let m=Math.min(W,H)*.01;if(x<m||x>W-m){w.ang=Math.PI-w.ang;x=Math.min(W-m,Math.max(m,x))}if(y<m||y>H-m){w.ang=-w.ang;y=Math.min(H-m,Math.max(m,y))}w.nx=x/W;w.ny=y/H;drawPaw(w)});ctx.globalAlpha=1;if($('entry-home').hidden){running=false;return}requestAnimationFrame(tick)} let running=true; canvas._start=function(){if(running)return;running=true;last=performance.now();requestAnimationFrame(tick)}; new ResizeObserver(resize).observe(canvas);resize();requestAnimationFrame(tick); }
   function $(id) { return document.getElementById(id) }  
@@ -3905,7 +3995,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       $('box-install').hidden = true; $('box-register').hidden = false;
     } catch (e) { try { $('box-install').hidden = true; } catch (e2) { } }
   }
-  async function handleRegister() { let uEl = $('reg-user'), pEl = $('reg-pass'), p2El = $('reg-pass2'), errEl = $('reg-error'); let u = uEl ? uEl.value.trim() : '', p = pEl ? pEl.value : '', p2 = p2El ? p2El.value : ''; if (errEl) errEl.textContent = ''; if (!u || !p) { if (errEl) errEl.textContent = 'Fill username and password'; return; } if (p !== p2) { if (errEl) errEl.textContent = 'Passwords do not match'; return; } let users = []; try { users = JSON.parse(localStorage.getItem("bt_users") || "[]") } catch (e) { users = [] } if (users.some(x => x.toLowerCase() === u.toLowerCase())) { if (errEl) errEl.textContent = 'Username taken'; return; } localStorage.setItem("bt_owner", u); try { localStorage.removeItem("bt_pass_" + u.toLowerCase()); } catch (e) { } try { await storePassword(u, p); mirrorPassword(u); await mkStore(u, p); } catch (e) { } users.push(u); localStorage.setItem("bt_users", JSON.stringify(users)); let inviteParam = null; try { inviteParam = new URLSearchParams(location.search).get("invite"); } catch (e) { } await installGate(inviteParam); if (inviteParam) { if (postRegisterTarget === 'othello') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await othJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'cribbage') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await cribJoinViaInvite(inv, u)) return; } } catch (e) { } } else { try { let res = await linkGameViaInvite(inviteParam, u); if (res && res.game) { forgetPendingInvite(inviteParam); currentInvite = res.invite || currentInvite; await enterGameDirect(res.game, 1); return; } } catch (e) { } } } if (pendingGameOnRegister) { let pg = pendingGameOnRegister; pendingGameOnRegister = null; try { let fg = await loadGame(pg.id); if (fg) pg = fg; let mi = (pg.players || []).findIndex(pl => String(pl.name || '').toLowerCase() === u.toLowerCase()); if (mi >= 0) { await enterGameDirect(pg, mi); return; } } catch (e) { } $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); return; } { let G = btByKind(postRegisterTarget); if (G) { G.afterRegister(u); return; } } if (postRegisterTarget === 'cribbage') { showCribbageLanding(); } else if (postRegisterTarget === 'foyer') { $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); } else { renderBoxes(); } }
+  async function handleRegister() { let uEl = $('reg-user'), pEl = $('reg-pass'), p2El = $('reg-pass2'), errEl = $('reg-error'); let u = uEl ? uEl.value.trim() : '', p = pEl ? pEl.value : '', p2 = p2El ? p2El.value : ''; if (errEl) errEl.textContent = ''; if (!u || !p) { if (errEl) errEl.textContent = 'Fill username and password'; return; } if (p !== p2) { if (errEl) errEl.textContent = 'Passwords do not match'; return; } let users = []; try { users = JSON.parse(localStorage.getItem("bt_users") || "[]") } catch (e) { users = [] } if (users.some(x => x.toLowerCase() === u.toLowerCase())) { if (errEl) errEl.textContent = 'Username taken'; return; } localStorage.setItem("bt_owner", u); try { localStorage.removeItem("bt_pass_" + u.toLowerCase()); } catch (e) { } try { await storePassword(u, p); mirrorPassword(u); await mkStore(u, p); } catch (e) { } users.push(u); localStorage.setItem("bt_users", JSON.stringify(users)); let inviteParam = null; try { inviteParam = new URLSearchParams(location.search).get("invite"); } catch (e) { } await installGate(inviteParam); if (inviteParam) { if (postRegisterTarget === 'fourbear') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await fbJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'othello') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await othJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'cribbage') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await cribJoinViaInvite(inv, u)) return; } } catch (e) { } } else { try { let res = await linkGameViaInvite(inviteParam, u); if (res && res.game) { forgetPendingInvite(inviteParam); currentInvite = res.invite || currentInvite; await enterGameDirect(res.game, 1); return; } } catch (e) { } } } if (pendingGameOnRegister) { let pg = pendingGameOnRegister; pendingGameOnRegister = null; try { let fg = await loadGame(pg.id); if (fg) pg = fg; let mi = (pg.players || []).findIndex(pl => String(pl.name || '').toLowerCase() === u.toLowerCase()); if (mi >= 0) { await enterGameDirect(pg, mi); return; } } catch (e) { } $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); return; } { let G = btByKind(postRegisterTarget); if (G) { G.afterRegister(u); return; } } if (postRegisterTarget === 'cribbage') { showCribbageLanding(); } else if (postRegisterTarget === 'foyer') { $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); } else { renderBoxes(); } }
   async function handleBegin() { let owner = getOwner(); if (!owner) { renderBoxes(); return; } let opp = ($('nameB') ? $('nameB').value.trim() : ''); let g = fresh(owner, opp || "Opponent"); await saveGameToCF(g, { withSeat1: !!opp }); initBroadcastChannel(g.id); if (!opp) { let iid = randomId(); currentInvite = { id: iid, invitedBy: owner, invitedByOpponents: getOpponents(), gameId: g.id, mode: "game-invite", created: Date.now() }; try { await saveInviteToCF(currentInvite); } catch (e) { } addOpponent(opp); await showHeadsUp(iid, g, true); } else { currentInvite = null; if (opp) addOpponent(opp); await showHeadsUp(null, g, false); } }  
   async function handleCreateInvitation() { let owner = getOwner(); if (!owner) { renderBoxes(); return; } let id = randomId(); let placeholder = fresh(owner, "Opponent"); await saveGameToCF(placeholder); initBroadcastChannel(placeholder.id); let inv = { id: id, invitedBy: owner, invitedByOpponents: getOpponents(), gameId: placeholder.id, mode: "unregistered-invite", created: Date.now() }; await saveInviteToCF(inv); currentInvite = inv; await showHeadsUp(id, placeholder, true); }  
   // ===== WORDAGE MODULE: the screen exists only while a Wordage game is open =====
@@ -4082,7 +4172,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     });
   })();
   requestPersistence();
-  $('btn-register').onclick = handleRegister; $('btn-begin').onclick = function () { if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); }; $('btn-invite').onclick = function () { if (postRegisterTarget === 'othello') othHandleCreateInvitation(); else if (postRegisterTarget === 'cribbage') cribHandleCreateInvitation(); else handleCreateInvitation(); }; $('entry-wordage').onclick = entryWordage; $('entry-cribbage').onclick = entryCribbage; $('entry-othello').onclick = entryOthello; $('entry-groupwords').onclick = entryGroupWords;
+  $('btn-register').onclick = handleRegister; $('btn-begin').onclick = function () { if (postRegisterTarget === 'fourbear') fbHandleBegin(); else if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); }; $('btn-invite').onclick = function () { if (postRegisterTarget === 'fourbear') fbHandleCreateInvitation(); else if (postRegisterTarget === 'othello') othHandleCreateInvitation(); else if (postRegisterTarget === 'cribbage') cribHandleCreateInvitation(); else handleCreateInvitation(); }; $('entry-wordage').onclick = entryWordage; $('entry-cribbage').onclick = entryCribbage; $('entry-othello').onclick = entryOthello; $('entry-fourbear').onclick = entryFourBear; $('entry-groupwords').onclick = entryGroupWords;
   $('crib-discard-btn').onclick = cribConfirmDiscard; $('crib-go-btn').onclick = cribSayGo; $('crib-game-back-btn').onclick = cribBackToFoyer; $('cFoyer').onclick = cribBackToFoyer;
   function showLogin() { wordageRemove(); hideEntryPage(); $('bt-headsup').hidden = true; $('box-register').hidden = true; $('box-start').hidden = true; $('box-unlock').hidden = true; $('box-install').hidden = true; $('box-login').hidden = false; $('setup').hidden = false; $('login-user').value = ''; $('login-pass').value = ''; $('login-error').textContent = ''; setTimeout(function () { try { $('login-user').focus(); } catch (e) { } }, 30); }
   function showRegistration() { postRegisterTarget = 'foyer'; wordageRemove(); hideEntryPage(); $('box-login').hidden = true; $('setup').hidden = false; renderBoxes(); }
@@ -4095,7 +4185,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   $('reg-user').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); handleRegister(); } };  
   $('reg-pass').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); handleRegister(); } };  
   $('reg-pass2').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); handleRegister(); } };  
-  $('nameB').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); } };  
+  $('nameB').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (postRegisterTarget === 'fourbear') fbHandleBegin(); else if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); } };  
   $('bt-headsup-copy-msg').onclick = handleHeadsUpCopyMsg; $('bt-headsup-copy-link').onclick = handleHeadsUpCopyLink; $('bt-headsup-continue').onclick = handleHeadsUpContinue;  
   // BEGIN FIX opponent-name  
   setInterval(async () => {  
@@ -4640,7 +4730,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   // A build id is looked into once a minute at most (a header rides on every reply), but a different id is always looked into.
   const btUpdHinted = {};
   function btUpdHint(id, force) { if (!BT_BUILD || !id || id === BT_BUILD) return; let now = Date.now(); if (!force && btUpdHinted[id] && now - btUpdHinted[id] < 60000) return; btUpdHinted[id] = now; btUpdCheck(true); }
-  function btUpdSafe() { try { let e = $('entry-home'), g = $('gw-game'), o = $('othello-game'); return !!(e && !e.hidden && (!g || g.hidden) && (!o || o.hidden)); } catch (x) { return false; } }
+  function btUpdSafe() { try { let e = $('entry-home'), g = $('gw-game'), o = $('othello-game'), f4 = $('fourbear-game'); return !!(e && !e.hidden && (!g || g.hidden) && (!o || o.hidden) && (!f4 || f4.hidden)); } catch (x) { return false; } }
   function btUpdTryReload(force) {
     let now = Date.now(), k = 'bt_upd_try';
     try { let m = (sessionStorage.getItem(k) || '').split('|'); if (!force && m[0] === btUpd.target && now - Number(m[1] || 0) < 90000) return false; sessionStorage.setItem(k, btUpd.target + '|' + now); } catch (e) { }
@@ -4972,6 +5062,305 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   $('othChatSend').onclick = othChatSend;
   $('othChatIn').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); othChatSend(); } };
   // ================= END OTHELLO MODULE =================
+
+  // ================= FOURBEAR MODULE =================
+  let fbState = null, fbBusy = false, fbNote = '', fbChan = null, fbSeenChat = new Set(), fbPolling = false;
+  let fbHoldX = null, fbPick = null, fbDrag = null, fbDropping = false, fbQShift = false;
+  // Game object: { kind:'fourbear', version:1, id, players:[{name},{name}], board:[42] (6 rows from the top, 7 columns; 0 empty, 1 red = seat 0, 2 yellow = seat 1),
+  //   turn, moveCount, history:[], last, win:[], over, winner }.  The worker stores it like any other two-seat game.
+  function fbSeatOf(g) {
+    if (!g) return 0;
+    let ts = getTabSeat(g.id); if (ts !== null) return ts;
+    if (getSeatToken(g.id, 1) && !getSeatToken(g.id, 0)) return 1;
+    let me = (getOwner() || '').toLowerCase(), i = (g.players || []).findIndex(function (p) { return (p.name || '').toLowerCase() === me; });
+    return i < 0 ? 0 : i;
+  }
+  function fbSeat() { return fbSeatOf(fbState); }
+  async function fbSave(g, opts) {
+    addGameId(g.id);
+    try {
+      let r = await fetch(API + '/games/' + g.id, { method: 'PUT', headers: seatHeaders(g.id, fbSeatOf(g), { 'Content-Type': 'application/json' }), body: JSON.stringify({ game: g }) });
+      if (r.status === 404) {
+        r = await fetch(API + '/games', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ game: g, withSeat1: !!(opts && opts.withSeat1), k0: (await seatKeyFor(getOwner(), g.id, 0)) || undefined }) });
+        if (r.ok) { let j = await r.json(); setSeatToken(g.id, 0, j.seat0Token); if (j.seat1Token) setSeatToken(g.id, 1, j.seat1Token); }
+      }
+      return r.status;
+    } catch (e) { return 0; }
+  }
+  const FB_R = 6, FB_C = 7, FB_COL = ['#c94a3c', '#e0a33a'];   // seat 0 plays the bear-paw red, seat 1 the bear-paw gold
+  const FB_PAW = '<circle cx="23" cy="28" r="14"/><circle cx="50" cy="15" r="16"/><circle cx="77" cy="28" r="14"/><path d="M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z"/>';
+  function fbDropRow(b, c) { for (let r = FB_R - 1; r >= 0; r--) if (!b[r * FB_C + c]) return r; return -1; }
+  // the paws of one colour in a line through square i, when there are four or more of them
+  function fbLine(b, i) {
+    let r = (i / FB_C) | 0, c = i % FB_C, v = b[i]; if (!v) return null;
+    for (const d of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+      let cells = [i];
+      for (const sg of [1, -1]) { let rr = r + d[0] * sg, cc = c + d[1] * sg; while (rr >= 0 && rr < FB_R && cc >= 0 && cc < FB_C && b[rr * FB_C + cc] === v) { cells.push(rr * FB_C + cc); rr += d[0] * sg; cc += d[1] * sg; } }
+      if (cells.length >= 4) return cells;
+    }
+    return null;
+  }
+  function fbFresh(a, b) { return { kind: 'fourbear', version: 1, id: randomId(), players: [{ name: a }, { name: b }], board: new Array(FB_R * FB_C).fill(0), turn: 0, moveCount: 0, history: [], last: null, win: [], over: false, winner: null }; }
+  // A move that arrives from the other seat falls into place before the board shows it.
+  function fbApply(g) {
+    if (!g || !fbState || g.id !== fbState.id || fbBusy) return;
+    let c = fbState;
+    if (g.moveCount > c.moveCount) {
+      if (g.moveCount === c.moveCount + 1 && g.last !== null && g.last !== undefined && !document.hidden && g.board[g.last]) {
+        let col = g.last % FB_C, row = (g.last / FB_C) | 0, seat = g.board[g.last] - 1;
+        fbBusy = true; fbDropping = true; fbHoldX = null; fbPick = null; fbRender();
+        fbFall(col, row, seat, 0).then(function () { fbState = g; fbNote = ''; fbDropping = false; fbBusy = false; fbQShift = !g.over; fbRender(); });
+        return;
+      }
+      fbState = g; fbNote = ''; fbHoldX = null; fbPick = null; fbRender(); return;
+    }
+    if (g.moveCount === c.moveCount && JSON.stringify(g.players) !== JSON.stringify(c.players)) { fbState = g; fbNote = ''; fbRender(); }
+  }
+  async function fbPoll() {
+    if (fbPolling || !fbState || $('fourbear-game').hidden) return; fbPolling = true;
+    try { let g = await loadGame(fbState.id); if (g) fbApply(g); } catch (e) { } finally { fbPolling = false; }
+  }
+  // Backup poll: the socket nudge delivers a move at once; this catches one that never arrived, and the opponent's arrival.
+  setInterval(function () { if (fbState && !fbState.over && !document.hidden && !$('fourbear-game').hidden && !fbBusy && (fbState.turn !== fbSeat() || /^opponent$/i.test(fbState.players[1].name || ''))) fbPoll(); }, 2000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) fbPoll(); });
+
+
+  function fbPawG(x, y, seat) { return '<g transform="translate(' + (x + 3) + ' ' + (y + 3) + ') scale(.94)" fill="' + FB_COL[seat] + '">' + FB_PAW + '</g>'; }
+  // A paw falls from the top row to the floor of its square, with a little bounce.
+  function fbFall(c, r, seat, fromX) {
+    return new Promise(function (done) {
+      let fin = false, host = $('fbFall'), x1 = 100 + c * 100, floor = 100 + r * 100;
+      function end() { if (fin) return; fin = true; try { if (host) host.innerHTML = ''; } catch (e) { } done(); }
+      if (!host || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { end(); return; }
+      host.innerHTML = '<g transform="translate(' + fromX + ' 0)">' + fbPawG(0, 0, seat) + '</g>';
+      let el = host.firstChild, x = fromX, y = 0, vy = 0, bounces = 0, last = null, t0 = null, phase = fromX === x1 ? 1 : 0;
+      function frame(t) {
+        if (fin) return;
+        if (last === null) last = t;
+        let dt = Math.min(0.05, (t - last) / 1000); last = t;
+        if (phase === 0) { if (t0 === null) t0 = t; let k = Math.min(1, (t - t0) / 240); x = fromX + (x1 - fromX) * (1 - (1 - k) * (1 - k)); if (k >= 1) { x = x1; phase = 1; } }
+        else {
+          vy += 5600 * dt; y += vy * dt;
+          if (y >= floor) { y = floor; if (bounces >= 2 || vy < 320) { el.setAttribute('transform', 'translate(' + x1 + ' ' + floor + ')'); end(); return; } vy = -vy * 0.28; bounces++; }
+        }
+        el.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame); setTimeout(end, 2600);   // never left waiting on a page that is not painting
+    });
+  }
+  async function fbPlay(c) {
+    let g = fbState; if (!g || g.over || fbBusy) return;
+    let s = fbSeat(); if (g.turn !== s) return;
+    let r = fbDropRow(g.board, c);
+    if (r < 0) { fbNote = 'That column is full.'; fbPick = null; fbHoldX = null; fbRender(); return; }
+    fbBusy = true; fbDropping = true; fbRender();
+    await fbFall(c, r, s, 100 + c * 100);
+    let n = JSON.parse(JSON.stringify(g)), i = r * FB_C + c;
+    n.board[i] = s + 1; n.last = i; n.moveCount = (n.moveCount || 0) + 1;
+    n.history.push(n.players[s].name + ': column ' + (c + 1));
+    let w = fbLine(n.board, i);
+    if (w) { n.over = true; n.win = w; n.winner = s; n.turn = s; n.history.push('Game over: ' + n.players[s].name + ' wins'); }
+    else if (n.board.every(Boolean)) { n.over = true; n.win = []; n.winner = null; n.turn = s; n.history.push('Game over: a draw'); }
+    else n.turn = 1 - s;
+    fbState = n; fbNote = ''; fbDropping = false; fbHoldX = null; fbPick = null; fbQShift = !n.over; fbRender();
+    let st = await fbSave(n);
+    if (st === 409) { let sv = await loadGame(n.id); if (sv) { fbState = sv; } fbNote = 'The game changed elsewhere – showing the latest.'; }
+    else if (st === 401) { fbNote = 'This browser has no key for your seat. Open your seat link to resume.'; }
+    else if (st !== 200) { fbNote = 'Could not save that move. Check your connection.'; }
+    else { fbPing(); try { if (fbChan) fbChan.postMessage({ type: 'fb-sync' }); } catch (e) { } }
+    fbBusy = false; fbRender();
+  }
+  function fbRender() {
+    let g = fbState; if (!g) return;
+    let s = fbSeat(), b = g.board, mine = !g.over && g.turn === s, held = mine && !fbDropping && fbHoldX !== null, cnt = [0, 0], h = '';
+    b.forEach(function (v) { if (v) cnt[v - 1]++; });
+    h = '<svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="fourBear board"><rect x="100" y="100" width="700" height="600" style="fill:var(--cell-bg)"/><g>';
+    for (let i = 0; i < FB_R * FB_C; i++) if (b[i]) h += fbPawG(100 + (i % FB_C) * 100, 100 + ((i / FB_C) | 0) * 100, b[i] - 1);
+    h += '</g><g id="fbFall"></g>';
+    // the frame: the left side of the board, the right side (down through the bottom row), the row lines, and the top and bottom lines of the bottom row; no line along the top, none for the first column
+    let L = ''; for (let x = 1; x <= 8; x++) L += 'M' + x * 100 + ' 100V' + (x === 8 ? 800 : 700); for (let y = 2; y <= 8; y++) L += 'M100 ' + y * 100 + 'H800';
+    h += '<path d="' + L + '" fill="none" stroke="#1f5f8b" stroke-width="3" stroke-linecap="square"/>';
+    if (g.over) { (g.win || []).forEach(function (i) { h += '<rect x="' + (100 + (i % FB_C) * 100 + 5) + '" y="' + (100 + ((i / FB_C) | 0) * 100 + 5) + '" width="90" height="90" rx="6" fill="none" stroke="#d66f42" stroke-width="5"/>'; }); }
+    else if (g.last !== null && g.last !== undefined && b[g.last] && !fbDropping) { let i = g.last; h += '<rect x="' + (100 + (i % FB_C) * 100 + 4) + '" y="' + (100 + ((i / FB_C) | 0) * 100 + 4) + '" width="92" height="92" rx="6" fill="none" stroke="#d66f42" stroke-width="3"/>'; }
+    if (!g.over) {   // the paws waiting, in turn, down the first column; the one at the top is the next to be played
+      h += '<g id="fbQ"' + (fbQShift ? ' style="transform:translateY(100px)"' : '') + '>';
+      for (let r = (held || fbDropping) ? 1 : 0; r <= 8; r++) h += fbPawG(0, r * 100, (g.turn + r) % 2);
+      h += '</g>';
+      if (held) h += '<g id="fbHoldG" class="' + (fbDrag ? 'drag' : '') + '" transform="translate(' + (fbHoldX - 50) + ' 0)">' + fbPawG(0, 0, g.turn) + '</g>';
+    }
+    $('fbSvgHost').innerHTML = h + '</svg>';
+    if (fbQShift) { fbQShift = false; let q = $('fbQ'); if (q) { q.getBoundingClientRect(); q.style.transition = 'transform .38s ease-out'; q.style.transform = 'translateY(0)'; } }
+    $('fbRelease').disabled = !(mine && !fbBusy && fbPick !== null);
+    $('fbScores').innerHTML = g.players.map(function (p, i) { return '<div class="score ' + (!g.over && i === g.turn ? 'active' : '') + '"><span><i class="fb-sw p' + (i + 1) + '"></i>' + esc(p.name) + (!g.over && i === g.turn ? ' <em>– to move</em>' : '') + '</span><strong>' + cnt[i] + '</strong></div>'; }).join('');
+    $('fbHistory').innerHTML = g.history.slice().reverse().map(function (x, i) { return '<li>' + (g.history.length - i) + '. ' + esc(x) + '</li>'; }).join('');
+    $('fbPlacement').textContent = 'You are ' + (s === 0 ? 'Red' : 'Yellow') + (s === 0 ? ' and move first.' : '.');
+    let st = $('fbStatus'), oppName = g.players[1 - s].name || 'Opponent', waitingJoin = /^opponent$/i.test(g.players[1].name || '');
+    if (g.over) { st.className = 'status'; st.textContent = g.history[g.history.length - 1]; }
+    else if (mine) { st.className = 'status prompt'; st.textContent = fbPick !== null ? 'Press Release to drop your paw in column ' + (fbPick + 1) + '.' : 'Your move: drag your paw along the top row to a column.'; }
+    else { st.className = 'status'; st.textContent = (s === 0 && waitingJoin) ? 'Waiting for your opponent to join…' : 'Waiting for ' + oppName + '…'; }
+    if (fbNote) st.textContent += ' ' + fbNote;
+  }
+  // ---- dragging the next paw along the top row ----
+  function fbUx(e) { let sv = $('fbSvgHost').firstChild; if (!sv) return null; let r = sv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 800, (e.clientY - r.top) / r.height * 800]; }
+  function fbDown(e) {
+    let g = fbState; if (!g || g.over || fbBusy || g.turn !== fbSeat()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest && e.target.closest('#fbRelease')) return;
+    let u = fbUx(e); if (!u || u[1] > 100 || u[1] < 0) return;
+    let cur = fbHoldX === null ? 50 : fbHoldX, off = Math.abs(u[0] - cur) <= 75 ? cur - u[0] : 0;
+    fbDrag = { id: e.pointerId, off: off }; fbHoldX = Math.max(50, Math.min(750, u[0] + off)); fbPick = null; fbRender();
+    try { $('fbBoard').setPointerCapture(e.pointerId); } catch (x) { }
+    e.preventDefault();
+  }
+  function fbMove(e) {
+    let d = fbDrag; if (!d || e.pointerId !== d.id) return; let u = fbUx(e); if (!u) return;
+    fbHoldX = Math.max(50, Math.min(750, u[0] + d.off)); let gg = $('fbHoldG'); if (gg) gg.setAttribute('transform', 'translate(' + (fbHoldX - 50) + ' 0)');
+    e.preventDefault();
+  }
+  // let go over a column and the paw settles above it, ready for Release; let go over the first column and it goes back to the front of the line
+  function fbUp(e) {
+    let d = fbDrag; if (!d || e.pointerId !== d.id) return; fbDrag = null;
+    if (fbHoldX < 100) { fbHoldX = null; fbPick = null; }
+    else { let c = Math.max(0, Math.min(FB_C - 1, Math.round((fbHoldX - 150) / 100))); fbPick = c; fbHoldX = 150 + c * 100; }
+    fbRender();
+  }
+
+  // ---- socket (btLink, like Cribbage) and chat (Convo-Ursidae): the room relays whatever one page sends to the others ----
+  function fbChatShow(m) {
+    if (m.id) { if (fbSeenChat.has(m.id)) return; fbSeenChat.add(m.id); }
+    let l = $('fbChatLog'), d = document.createElement('div'); btLinkify(d, (m.from || 'opp') + ': ' + m.text); l.appendChild(d); l.scrollTop = l.scrollHeight;
+  }
+  function fbPing() { try { btLink.send('fb', JSON.stringify({ t: 'fb-sync', c: fbClientId })); } catch (e) { } }
+  function fbConnect(gid) {
+    if (location.protocol === 'file:' || !gid) return;
+    let tok = null; try { tok = getSeatToken(gid, fbSeatOf(fbState)); } catch (e) { }
+    if (!tok) return;
+    try { if (btLink.live('fb')) btLink.close('fb'); } catch (e) { }
+    btLink.open('fb', { url: WS_URL + '?game=' + encodeURIComponent(gid) + '&user=' + encodeURIComponent(getOwner() || 'anon'), protocols: ['bt.' + tok], retryMs: 3000, keep: function () { return !!(fbState && fbState.id === gid); },
+      onopen: function () { fbPing(); fbPoll(); },
+      onmessage: function (ev) { try { let m = JSON.parse(ev.data); if (m && m.type === 'chat') fbChatShow(m); if (m && m.t === 'fb-sync' && m.c !== fbClientId) fbPoll(); } catch (e) { } } });
+  }
+  function fbChatInit(gid) {
+    try { if (fbChan) fbChan.close(); fbChan = new BroadcastChannel('bt_fbchat_' + gid); fbChan.onmessage = function (e) { let m = e.data; if (!m) return; if (m.type === 'chat') fbChatShow(m); if (m.type === 'fb-sync') fbPoll(); }; } catch (e) { }
+    fbConnect(gid);
+  }
+  function fbChatSend() {
+    let inp = $('fbChatIn'), t = inp.value.trim(); if (!t || !fbState) return;
+    let m = { type: 'chat', from: fbState.players[fbSeat()].name || getOwner() || 'You', text: t, id: randomId() };
+    fbChatShow(m);
+    try { if (fbChan) fbChan.postMessage(m); } catch (e) { }
+    try { btLink.send('fb', JSON.stringify(m)); } catch (e) { }
+    inp.value = '';
+  }
+
+  // ---- entering, leaving, creating, inviting ----
+  async function fbEnterGame(g, seat) {
+    try { addGameId(g.id); } catch (e) { }
+    fbState = g; fbNote = ''; fbSeenChat = new Set(); fbHoldX = null; fbPick = null; fbDropping = false; fbBusy = false; fbDrag = null; setTabSeat(g.id, seat);
+    wordageRemove(); hideEntryPage(); $('setup').hidden = true; $('bt-headsup').hidden = true;
+    $('fbChatLog').innerHTML = ''; $('fourbear-game').hidden = false; if (BT_TAB) { try { $('fbInstrPanel').classList.add('collapsed'); $('fbInstrHead').setAttribute('aria-expanded', 'false'); } catch (e) { } } fbRender(); fbChatInit(g.id);
+    try { mirrorPassword(gateName()); } catch (e) { }
+    try { let url = new URL(location.href); url.searchParams.set('game', g.id); url.searchParams.set('kind', 'fourbear'); url.searchParams.delete('p'); url.searchParams.delete('invite'); history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (e) { }
+  }
+  function fbOpenFromFoyer(g, seat) { fbEnterGame(g, seat); try { lockGate(); } catch (e) { } }
+  function fbLeave() {
+    $('fourbear-game').hidden = true;
+    try { btLink.close('fb'); if (fbChan) { fbChan.close(); fbChan = null; } } catch (e) { }
+    fbState = null;
+  }
+  function fbBackToFoyer(e) {
+    if (e) e.preventDefault();
+    fbLeave();
+    try { let url = new URL(location.href); url.searchParams.delete('game'); url.searchParams.delete('kind'); url.searchParams.delete('p'); history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (_) { }
+    showEntryPage(); try { initEntryPaws(); } catch (_) { } try { populateEntryGames(); } catch (_) { }
+  }
+  function entryFourBear() { postRegisterTarget = 'fourbear'; hideEntryPage(); try { btFillOpponents(); $('nameB').value = ''; } catch (e) { } $('setup').hidden = false; renderBoxes(); }
+  function fbShowHeadsUp(url, g) {
+    let help = 'Join me for a game of fourBear on BearTracks:', msg = help + ' ' + url;
+    $('bt-headsup-input').value = msg; $('bt-headsup-help').textContent = help;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { }
+    $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied';
+    $('bt-headsup-copy-msg').onclick = function () { $('bt-headsup-input').value = msg; try { navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { } $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied'; $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link'; };
+    $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link';
+    $('bt-headsup-copy-link').onclick = function () { $('bt-headsup-input').value = url; try { navigator.clipboard.writeText(url).catch(function () { }); } catch (e) { } $('bt-headsup-copy-link').disabled = true; $('bt-headsup-copy-link').textContent = 'Link copied'; $('bt-headsup-copy-msg').disabled = false; $('bt-headsup-copy-msg').textContent = 'Copy message instead'; };
+    $('bt-headsup').hidden = false;
+    $('bt-headsup-continue').onclick = function () { $('bt-headsup').hidden = true; $('bt-headsup-continue').onclick = handleHeadsUpContinue; fbEnterGame(g, 0); };
+  }
+  async function fbSaveInvite(inv) { try { let r = await fetch(API + '/invites', { method: 'POST', headers: seatHeaders(inv.gameId, 0, { 'Content-Type': 'application/json' }), body: JSON.stringify({ invite: inv }) }); if (!r.ok) throw new Error('save invite failed ' + r.status); } catch (e) { try { localStorage.setItem('bt_pending_invite_' + inv.id, JSON.stringify(inv)); } catch (_e) { } } return inv; }
+  async function fbHandleBegin() {
+    let owner = getOwner(); if (!owner) return;
+    let opp = $('nameB') ? $('nameB').value.trim() : '';
+    if (!opp) return fbHandleCreateInvitation();
+    let g = fbFresh(owner, opp); await fbSave(g, { withSeat1: true });
+    let t1 = getSeatToken(g.id, 1);
+    fbShowHeadsUp(LIVE_SITE + '?game=' + encodeURIComponent(g.id) + '&kind=fourbear&p=1' + (t1 ? '#k=' + encodeURIComponent(t1) : ''), g);
+  }
+  async function fbHandleCreateInvitation() {
+    let owner = getOwner(); if (!owner) return;
+    let g = fbFresh(owner, 'Opponent'); await fbSave(g);
+    let iid = randomId();
+    await fbSaveInvite({ id: iid, invitedBy: owner, gameId: g.id, mode: 'game-invite', kind: 'fourbear', created: Date.now() });
+    fbShowHeadsUp(LIVE_SITE + '?invite=' + encodeURIComponent(iid) + '&kind=fourbear', g);
+  }
+  async function fbJoinViaInvite(inv, owner) {
+    if (!inv || !inv.id || !inv.gameId || !owner) return false;
+    let me = String(owner).toLowerCase();
+    if (String(inv.invitedBy || '').toLowerCase() === me && !getSeatToken(inv.gameId, 1)) {   // the host re-opening their own invite
+      let g0 = await loadGame(inv.gameId); if (!g0) return false;
+      let i0 = g0.players.findIndex(function (p) { return String(p.name || '').toLowerCase() === me; });
+      await fbEnterGame(g0, i0 < 0 ? 0 : i0); return true;
+    }
+    let g = await cribClaimInvite(inv, owner); if (!g) return false;   // the worker gives seat 1 to the first claimant and burns the invite
+    forgetPendingInvite(inv.id);
+    try { addOpponent(g.players[0].name); addOpponent(g.players[1].name); } catch (e) { }
+    if (getSeatToken(g.id, 0)) { markShared(g.id); gateFresh = true; }
+    await fbEnterGame(g, 1); return true;
+  }
+  async function fbBoot(gid, iid, pParam, owner) {
+    if (gid) {
+      absorbSeatKey(gid, pParam);
+      let g = await loadGame(gid); if (!g || g.kind !== 'fourbear') return false;
+      let seat = 0, ts = getTabSeat(gid), held = [0, 1].filter(function (k) { return !!getSeatToken(gid, k); });
+      if (pParam === '0' || pParam === '1') seat = Number(pParam);
+      else if (ts !== null) seat = ts;
+      else if (held.length === 1) seat = held[0];
+      else if (owner) { let mi = g.players.findIndex(function (p) { return (p.name || '').toLowerCase() === owner.toLowerCase(); }); if (mi >= 0) seat = mi; }
+      await fbEnterGame(g, seat); try { lockGate(); } catch (e) { } return true;
+    }
+    if (iid) {
+      let inv = await cribLoadInvite(iid);
+      if (!inv || inv.kind !== 'fourbear') { showEntryPage(); try { initEntryPaws(); await populateEntryGames(); } catch (e) { } try { message('That fourBear invitation could not be found - it may have expired. Ask your opponent for a new one.'); } catch (e) { } return true; }
+      currentInvite = inv; rememberPendingInvite(inv);
+      if (owner) { hideEntryPage(); $('setup').hidden = true; if (!(await fbJoinViaInvite(inv, owner))) { showEntryPage(); initEntryPaws(); await populateEntryGames(); } }
+      else { postRegisterTarget = 'fourbear'; hideEntryPage(); $('setup').hidden = false; renderBoxes(); }
+      return true;
+    }
+    return false;
+  }
+  btHand.register('fourbear', {
+    current: function () { let og = $('fourbear-game'); if (!(og && !og.hidden && fbState && fbState.id && fbState.players)) return null; let s = fbSeat(); return { gid: fbState.id, seat: s, name: (fbState.players[s] || {}).name || '', token: getSeatToken(fbState.id, s) || '' }; },
+    adopt: async function (b) {
+      setSeatToken(b.gameId, b.seat, b.token); try { setTabSeat(b.gameId, b.seat); } catch (e) { } try { addGameId(b.gameId); } catch (e) { }
+      let g = (await loadGame(b.gameId)) || b.game; if (!g || !g.players) return 'The game could not be loaded.';
+      try { let o = g.players[1 - b.seat]; if (o) addOpponent(o.name); } catch (e) { }
+      await fbEnterGame(g, b.seat); return '';
+    }
+  });
+  // ---- wiring ----
+  $('fbFoyerBtn').onclick = fbBackToFoyer;
+  (function () { let bd = $('fbBoard'); bd.addEventListener('pointerdown', fbDown); bd.addEventListener('pointermove', fbMove); bd.addEventListener('pointerup', fbUp); bd.addEventListener('pointercancel', fbUp); $('fbRelease').onclick = function () { if (fbPick !== null) fbPlay(fbPick); }; }());
+  $('fbSeatLink').onclick = function (e) {
+    e.preventDefault(); if (!fbState) return;
+    let s = fbSeat(), t = getSeatToken(fbState.id, s);
+    fbNote = t ? 'Seat link copied.' : 'No seat key in this browser.';
+    if (t) { let u = LIVE_SITE + '?game=' + encodeURIComponent(fbState.id) + '&kind=fourbear&p=' + s + '#k=' + encodeURIComponent(t); try { navigator.clipboard.writeText(u).catch(function () { }); } catch (_) { prompt('Copy:', u); } }
+    fbRender(); fbNote = '';
+  };
+  (function () { let h = $('fbInstrHead'), p = $('fbInstrPanel'); let tog = function () { p.classList.toggle('collapsed'); h.setAttribute('aria-expanded', String(!p.classList.contains('collapsed'))); }; h.onclick = tog; h.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } }; }());
+  $('fbChatSend').onclick = fbChatSend;
+  $('fbChatIn').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); fbChatSend(); } };
+  // ================= END FOURBEAR MODULE =================
 
   // ---- gameplay actions ----
   let cribSelectedDiscard = new Set();
@@ -10083,6 +10472,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (hoParam && hoStandalone()) { let hoErr = ''; try { hoErr = await hoEnter(hoParam); } catch (e) { hoErr = 'The hand-off failed.'; } if (!hoErr) return; try { message(hoErr); } catch (e) { } }
     if (GW_PHONE && (iid || gid) && !btByKind(kindParam)) { gwpBigScreen(); return; }
     if (kindParam === 'othello') { if (await othBoot(gid, iid, pParam, owner)) return; }
+    if (kindParam === 'fourbear') { if (await fbBoot(gid, iid, pParam, owner)) return; }
     if (kindParam === 'cribbage') {
       if (gid) {
         absorbSeatKey(gid, pParam);
