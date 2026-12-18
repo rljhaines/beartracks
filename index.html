@@ -3514,10 +3514,11 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   }
   // The invite link of a game that has no player in seat 2 yet (or whose seat 2 is a named player who has yet to claim it); a new invitation is made when none is at hand.
   async function btInviteLinkFor(it) {
-    if (it.inv) return makeInviteUrl(it.inv.id);
+    function withKind(id, k) { return makeInviteUrl(id) + (k ? '&kind=' + encodeURIComponent(k) : ''); }   // the page chooses the game from `kind`; the bare link opens Wordage
+    if (it.inv) return withKind(it.inv.id, it.inv.kind);
     let g = it.lk.g, kind = btGameKind(g), inv = { id: randomId(), invitedBy: getOwner(), gameId: g.id, mode: 'game-invite', created: Date.now() }; if (kind) inv.kind = kind;
     let r = await fetch(API + '/invites', { method: 'POST', headers: seatHeaders(g.id, it.lk.my, { 'Content-Type': 'application/json' }), body: JSON.stringify({ invite: inv }) });
-    return r.ok ? makeInviteUrl(inv.id) : null;
+    return r.ok ? withKind(inv.id, kind) : null;
   }
   // The link that opens the game as the other player, with that seat's key; only where this browser holds the key.
   function btGameLinkFor(it) {
@@ -5145,7 +5146,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 
   // ================= FOURBEAR MODULE =================
   let fbState = null, fbBusy = false, fbNote = '', fbChan = null, fbSeenChat = new Set(), fbPolling = false;
-  let fbHoldX = null, fbPick = null, fbDrag = null, fbDropping = false, fbQShift = false, fbRel = false, fbRelHide = false;
+  let fbHoldX = null, fbPick = null, fbDrag = null, fbDropping = false, fbQShift = false, fbRel = false, fbRelHide = false, fbBusyAt = 0;
   // Game object: { kind:'fourbear', version:1, id, players:[{name},{name}], board:[42] (6 rows from the top, 7 columns; 0 empty, 1 red = seat 0, 2 yellow = seat 1),
   //   turn, moveCount, history:[], last, win:[], over, winner }.  The worker stores it like any other two-seat game.
   function fbSeatOf(g) {
@@ -5187,13 +5188,13 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     let c = fbState;
     if (g.moveCount > c.moveCount) {
       if (c.over && !g.over && g.moveCount === c.moveCount + 1 && g.board.every(function (v) { return !v; }) && !document.hidden) {
-        fbBusy = true; fbRel = true; fbRelHide = c.board.some(function (v, i) { return v && i % FB_C === FB_C - 1; }); fbHoldX = null; fbPick = null; fbRender();
+        fbBusy = true; fbBusyAt = Date.now(); fbRel = true; fbRelHide = c.board.some(function (v, i) { return v && i % FB_C === FB_C - 1; }); fbHoldX = null; fbPick = null; fbRender();
         fbParade(c.board, g.turn).then(function () { fbState = g; fbNote = ''; fbRel = false; fbRelHide = false; fbBusy = false; fbRender(); });
         return;
       }
       if (g.moveCount === c.moveCount + 1 && g.last !== null && g.last !== undefined && !document.hidden && g.board[g.last]) {
         let col = g.last % FB_C, row = (g.last / FB_C) | 0, seat = g.board[g.last] - 1;
-        fbBusy = true; fbDropping = true; fbHoldX = null; fbPick = null; fbRender();
+        fbBusy = true; fbBusyAt = Date.now(); fbDropping = true; fbHoldX = null; fbPick = null; fbRender();
         fbFall(col, row, seat, 0).then(function () { fbState = g; fbNote = ''; fbDropping = false; fbBusy = false; fbQShift = !g.over; fbRender(); });
         return;
       }
@@ -5203,11 +5204,12 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   }
   async function fbPoll() {
     if (fbPolling || !fbState || $('fourbear-game').hidden) return; fbPolling = true;
-    try { let g = await loadGame(fbState.id); if (g) fbApply(g); } catch (e) { } finally { fbPolling = false; }
+    try { let g = await Promise.race([loadGame(fbState.id), new Promise(function (r) { setTimeout(function () { r(null); }, 10000); })]); if (g) fbApply(g); } catch (e) { } finally { fbPolling = false; }
   }
   // Backup poll: the socket nudge delivers a move at once; this catches one that never arrived, and the opponent's arrival.
-  setInterval(function () { if (fbState && !document.hidden && !$('fourbear-game').hidden && !fbBusy && (fbState.over ? fbState.turn !== fbSeat() : (fbState.turn !== fbSeat() || /^opponent$/i.test(fbState.players[1].name || '')))) fbPoll(); }, 2000);
+  setInterval(function () { if (fbBusy && fbBusyAt && Date.now() - fbBusyAt > 10000) { fbBusy = false; fbDropping = false; fbRel = false; fbRelHide = false; try { fbRender(); } catch (e) { } } if (fbState && !$('fourbear-game').hidden && !fbBusy && (fbState.over ? fbState.turn !== fbSeat() : (fbState.turn !== fbSeat() || /^opponent$/i.test(fbState.players[1].name || '')))) fbPoll(); }, 2000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) fbPoll(); });
+  window.addEventListener('focus', function () { fbPoll(); }); window.addEventListener('online', function () { fbPoll(); }); window.addEventListener('pageshow', function () { fbPoll(); });
 
 
   function fbPawG(x, y, seat) { return '<g transform="translate(' + (x + 3) + ' ' + (y + 3) + ') scale(.94)" fill="' + FB_COL[seat] + '">' + FB_PAW + '</g>'; }
@@ -5234,26 +5236,37 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       requestAnimationFrame(frame); setTimeout(end, 2600);   // never left waiting on a page that is not painting
     });
   }
-  async function fbPlay(c) {
-    let g = fbState; if (!g || g.over || fbBusy) return;
-    let s = fbSeat(); if (g.turn !== s) return;
-    let r = fbDropRow(g.board, c);
-    if (r < 0) { fbNote = 'That column is full.'; fbPick = null; fbHoldX = null; fbRender(); return; }
-    fbBusy = true; fbDropping = true; fbRender();
-    await fbFall(c, r, s, 100 + c * 100);
-    let n = JSON.parse(JSON.stringify(g)), i = r * FB_C + c;
+  // The successor of `base` when seat s drops a paw in column c; null when that is no longer possible.
+  function fbBuild(base, s, c) {
+    if (!base || base.over || base.turn !== s) return null;
+    let r = fbDropRow(base.board, c); if (r < 0) return null;
+    let n = JSON.parse(JSON.stringify(base)), i = r * FB_C + c;
     n.board[i] = s + 1; n.last = i; n.moveCount = (n.moveCount || 0) + 1;
     n.history.push(n.players[s].name + ': column ' + (c + 1));
     let w = fbLine(n.board, i);
     if (w) { n.over = true; n.win = w; n.winner = s; n.turn = 1 - s; n.history.push('Game over: ' + n.players[s].name + ' wins'); }
     else if (n.board.every(Boolean)) { n.over = true; n.win = []; n.winner = null; n.turn = 1 - s; n.history.push('Game over: a draw'); }
     else n.turn = 1 - s;
+    return n;
+  }
+  async function fbPlay(c) {
+    let g = fbState; if (!g || g.over || fbBusy) return;
+    let s = fbSeat(); if (g.turn !== s) return;
+    let r = fbDropRow(g.board, c);
+    if (r < 0) { fbNote = 'That column is full.'; fbPick = null; fbHoldX = null; fbRender(); return; }
+    fbBusy = true; fbBusyAt = Date.now(); fbDropping = true; fbRender();
+    await fbFall(c, r, s, 100 + c * 100);
+    let n = fbBuild(g, s, c);
     fbState = n; fbNote = ''; fbDropping = false; fbHoldX = null; fbPick = null; fbQShift = !n.over; fbRender();
     let st = await fbSave(n);
-    if (st === 409) { let sv = await loadGame(n.id); if (sv) { fbState = sv; } fbNote = 'The game changed elsewhere – showing the latest.'; }
-    else if (st === 401) { fbNote = 'This browser has no key for your seat. Open your seat link to resume.'; }
-    else if (st !== 200) { fbNote = 'Could not save that move. Check your connection.'; }
-    else { fbPing(); try { if (fbChan) fbChan.postMessage({ type: 'fb-sync' }); } catch (e) { } }
+    if (st === 409) {   // the game moved on underneath (an opponent joining changes the names, say): put the same move on the latest game and save that
+      let sv = await loadGame(n.id), n2 = sv && sv.moveCount === g.moveCount ? fbBuild(sv, s, c) : null;
+      if (n2) { fbState = n2; st = await fbSave(n2); fbRender(); }
+      else { if (sv) fbState = sv; fbNote = 'The game changed elsewhere – showing the latest.'; }
+    }
+    if (st === 401) { fbNote = 'This browser has no key for your seat. Open your seat link to resume.'; }
+    else if (st !== 200 && st !== 409 && !fbNote) { fbNote = 'Could not save that move. Check your connection.'; }
+    if (st === 200) { fbPing(); try { if (fbChan) fbChan.postMessage({ type: 'fb-sync' }); } catch (e) { } }
     fbBusy = false; fbRender();
   }
   function fbRender() {
@@ -5369,7 +5382,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   }
   async function fbRelease() {
     let g = fbState, s = fbSeat(); if (!g || !g.over || g.turn !== s || fbBusy) return;
-    fbBusy = true; fbRel = true; fbRelHide = g.board.some(function (v, i) { return v && i % FB_C === FB_C - 1; });
+    fbBusy = true; fbBusyAt = Date.now(); fbRel = true; fbRelHide = g.board.some(function (v, i) { return v && i % FB_C === FB_C - 1; });
     fbRender();
     let n = fbNextGame(g);
     await fbParade(g.board, n.turn);
@@ -5387,6 +5400,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (m.id) { if (fbSeenChat.has(m.id)) return; fbSeenChat.add(m.id); }
     let l = $('fbChatLog'), d = document.createElement('div'); btLinkify(d, (m.from || 'opp') + ': ' + m.text); l.appendChild(d); l.scrollTop = l.scrollHeight;
   }
+  const fbClientId = randomId();
   function fbPing() { try { btLink.send('fb', JSON.stringify({ t: 'fb-sync', c: fbClientId })); } catch (e) { } }
   function fbConnect(gid) {
     if (location.protocol === 'file:' || !gid) return;
