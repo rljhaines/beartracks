@@ -5218,7 +5218,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     return new Promise(function (done) {
       let fin = false, host = $('fbFall'), x1 = 100 + c * 100, floor = 100 + r * 100;
       function end() { if (fin) return; fin = true; try { if (host) host.innerHTML = ''; } catch (e) { } done(); }
-      if (!host || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { end(); return; }
+      if (!host) { end(); return; }
       host.innerHTML = '<g transform="translate(' + fromX + ' 0)">' + fbPawG(0, 0, seat) + '</g>';
       let el = host.firstChild, x = fromX, y = 0, vy = 0, bounces = 0, last = null, t0 = null, phase = fromX === x1 ? 1 : 0;
       function frame(t) {
@@ -5332,7 +5332,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     return new Promise(function (done) {
       let fin = false, host = $('fbParade');
       function end() { if (fin) return; fin = true; try { if ($('fbParade')) $('fbParade').innerHTML = ''; } catch (e) { } done(); }
-      if (!host || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { end(); return; }
+      if (!host) { end(); return; }
       let ps = [];
       for (let i = 0; i < FB_R * FB_C; i++) if (board[i]) ps.push({ c: i % FB_C, r: (i / FB_C) | 0, seat: board[i] - 1 });
       if (!ps.length) { end(); return; }
