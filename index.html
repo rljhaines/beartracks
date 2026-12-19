@@ -708,7 +708,7 @@ html.bt-tab .chk-link { font-size: 15px; display: inline-block; padding: 10px 8p
   html.bt-tab #chk-game #chkHistory { max-height: none; overflow: visible; }
 }
 
-#chq-game { position: fixed; inset: 0; z-index: 6; background: var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; --paw: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="23" cy="28" r="14"/><circle cx="50" cy="15" r="16"/><circle cx="77" cy="28" r="14"/><path d="M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z"/></svg>'); --chq-size: min(calc(var(--board-size) * 16 / 15 + 50px), calc(100vw - 430px)) }
+#chq-game { position: fixed; inset: 0; z-index: 6; background: var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; --paw: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="23" cy="28" r="14"/><circle cx="50" cy="15" r="16"/><circle cx="77" cy="28" r="14"/><path d="M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z"/></svg>'); --chq-s0: min(calc(var(--board-size) * 16 / 15 + 50px), calc(100vw - 430px)) }
 #chq-game .left-col, #chq-game .right-col { height: var(--chq-size) }
 .chq-link { font-size: .8em; color: inherit; text-decoration: underline; cursor: pointer }
 #chqInstrHead { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none }
@@ -731,7 +731,7 @@ html.bt-tab .chq-link, html.bt-tab #chqInstrHead { touch-action: manipulation; -
 html.bt-tab #chqChatIn { font-size: 16px; }   /* 16px keeps iPadOS from zooming the page when the field is focused */
 html.bt-tab .chq-link { font-size: 15px; display: inline-block; padding: 10px 8px; }
 @media (orientation: landscape) {   /* the desktop arrangement, with wider side columns so touch-sized text fits */
-  html.bt-tab #chq-game { --chq-size: min(calc(100dvh - 40px), calc(100vw - 500px)); }
+  html.bt-tab #chq-game { --chq-s0: min(calc(100dvh - 40px), calc(100vw - 500px)); }
   html.bt-tab #chq-game .left-col, html.bt-tab #chq-game .right-col { width: 100%; }
   html.bt-tab #chq-game .status-panel, html.bt-tab #chq-game .instr-panel { flex: 0 0 auto; }
   html.bt-tab #chq-game .instr-panel:not(.collapsed) { flex: 1 1 0; }
@@ -759,6 +759,14 @@ html.bt-tab .chq-link { font-size: 15px; display: inline-block; padding: 10px 8p
 #chqSvgHost svg { height: auto }
 .chq-sw.p1 { background: #2a2b2e } .chq-sw.p2 { background: #c0392b }
 @media (orientation: portrait) { html.bt-tab #chq-game { --chq-size: calc(100vw - 16px); } }
+/* the gap between each side box and the nearest part of the board (its widest, near edge) equals the boxes' distance from the screen edge; the board gives up the room, the boxes keep their width.
+   The board sits 75% closer to the top of the screen than when centred, leaving the room below for the pieces taken. */
+@media (orientation: landscape) { #chq-game { --chq-s0: min(calc(100dvh - 40px), calc(100vw - 500px)); } #chq-game .left-col, #chq-game .right-col { width: 100%; } }   /* the tablet's use of the room, on the desktop too */
+#chq-game { --chq-edge: calc((100vw - min(96vw, max(1600px, calc(1600 * var(--u))))) / 2 + 8px);
+  --chq-size: calc((var(--chq-s0) - 2 * (var(--chq-edge) - clamp(10px, 1.2vw, 20px))) / 0.98); }
+#chq-game .stage { column-gap: calc(var(--chq-edge) - var(--chq-size) / 100); }
+#chq-game .chq-board { transform: translateY(calc(-0.75 * ((100dvh - var(--chq-size)) / 2 + var(--chq-size) * (1 - var(--chq-ar, .59)) / 2 + var(--chq-size) * var(--chq-m, .0175)))); }
+@media (orientation: portrait) { html.bt-tab #chq-game .chq-board { transform: none; } }
 
 /* ===== tablet: Othello (every rule is under html.bt-tab; landscape keeps the desktop layout, which suits it) ===== */
 html.bt-tab .oth-cell, html.bt-tab .oth-link, html.bt-tab #othInstrHead { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -6150,6 +6158,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     pts.forEach(function (p) { const q = chqRaw(p[0], p[1], p[2]); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
     CHQ_F = 784 / (x1 - x0); CHQ_CY = 14 + CHQ_F * y1; CHQ_VH = Math.ceil(CHQ_CY - CHQ_F * y0 + 14);
+  
+    try { const el = document.getElementById('chq-game'); el.style.setProperty('--chq-ar', String(CHQ_VH / 800)); el.style.setProperty('--chq-m', String(14 / 800)); } catch (e) { }
   }());
   // the point of the board under a point of the picture, taking the surface to be at height zp
   function chqGround(sx, sy, zp) {
