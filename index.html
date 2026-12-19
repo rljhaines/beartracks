@@ -11219,6 +11219,22 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (!me || me.status !== 'playing' || !pl || bb.sending || !me.puz || Date.now() - bb.sendAt < 5000) return;
     if (bbClean(me, pl)) bbSubmit();
   }
+  // The marks on the board count: a row, column or area that has no paw yet and just one space left (not crossed out, not shut out by a paw) takes its paw there, when that is where the solution has it.
+  function bbOnlyOpen(P, cells, sol) {
+    const n = P.n, N = n * n, reg = function (i) { return P.r.charCodeAt(i) - 48; }, ok = new Array(N).fill(true);
+    for (let i = 0; i < N; i++) {
+      if (cells[i] === 'x') ok[i] = false;
+      if (cells[i] !== 'q') continue;
+      for (let j = 0; j < N; j++) if (Math.floor(i / n) === Math.floor(j / n) || i % n === j % n || reg(i) === reg(j) || (Math.abs(Math.floor(i / n) - Math.floor(j / n)) <= 1 && Math.abs(i % n - j % n) <= 1)) ok[j] = false;
+    }
+    const units = [[function (i) { return Math.floor(i / n); }, function (k) { return 'row ' + (k + 1); }], [function (i) { return i % n; }, function (k) { return 'column ' + (k + 1); }], [reg, function (k) { return 'the ' + (BB_NAMES[k] || 'colour ' + (k + 1)) + ' area'; }]];
+    for (const u of units) for (let k = 0; k < n; k++) {
+      let open = [], has = false;
+      for (let i = 0; i < N; i++) if (u[0](i) === k) { if (cells[i] === 'q') has = true; else if (ok[i]) open.push(i); }
+      if (!has && open.length === 1 && sol[open[0]] === 'q') return { i: open[0], why: 'Only one space is left in ' + u[1](k) + ', so the paw goes here.' };
+    }
+    return null;
+  }
   function bbTool(act) {
     let me = bb.st && bb.st.me, pl = bbPlay(); if (!pl || !bbCanDraw()) return;
     if (act === 'undo') { if (!pl.hist.length) return; pl.cells = pl.hist.pop().split(','); bb.hl = null; bb.ghost = null; }
@@ -11226,11 +11242,14 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     else {
       let n = me.puz.n, sol = bbSolve(me.puz); if (!sol) { bbMsg('No hint for this board.'); return; }
       let at = -1, sym = '', why = '';
-      for (let i = 0; i < n * n; i++) if (pl.cells[i] === 'q' && sol[i] !== 'q') { at = i; why = 'This paw does not fit: it leaves no way to finish the board.'; break; }
+      for (let i = 0; i < n * n; i++) if ((pl.cells[i] === 'q' && sol[i] !== 'q') || (pl.cells[i] === 'x' && sol[i] === 'q')) { at = i; why = 'This cell is incorrect.'; break; }
       if (at < 0) {
         let qs = []; for (let i = 0; i < n * n; i++) if (pl.cells[i] === 'q') qs.push(i);
-        let steps = bbRun(me.puz, qs, 3).steps;
-        for (let k = 0; k < steps.length; k++) { let s = steps[k]; if (s.t === 'q' && pl.cells[s.i] !== 'q') { at = s.i; sym = 'q'; why = s.why; break; } if (s.t === 'x' && !pl.cells[s.i]) { at = s.i; sym = 'x'; why = s.why; break; } }
+        let one = bbOnlyOpen(me.puz, pl.cells, sol); if (one) { at = one.i; sym = 'q'; why = one.why; }
+        if (at < 0) {
+          let steps = bbRun(me.puz, qs, 3).steps;
+          for (let k = 0; k < steps.length; k++) { let s = steps[k]; if (s.t === 'q' && pl.cells[s.i] !== 'q') { at = s.i; sym = 'q'; why = s.why; break; } if (s.t === 'x' && !pl.cells[s.i]) { at = s.i; sym = 'x'; why = s.why; break; } }
+        }
         if (at < 0) for (let i = 0; i < n * n; i++) if (sol[i] === 'q' && pl.cells[i] !== 'q') { at = i; sym = 'q'; break; }
       }
       if (at < 0) return;
