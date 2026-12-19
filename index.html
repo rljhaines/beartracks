@@ -708,6 +708,58 @@ html.bt-tab .chk-link { font-size: 15px; display: inline-block; padding: 10px 8p
   html.bt-tab #chk-game #chkHistory { max-height: none; overflow: visible; }
 }
 
+#chq-game { position: fixed; inset: 0; z-index: 6; background: var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; --paw: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="23" cy="28" r="14"/><circle cx="50" cy="15" r="16"/><circle cx="77" cy="28" r="14"/><path d="M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z"/></svg>'); --chq-size: min(calc(var(--board-size) * 16 / 15 + 50px), calc(100vw - 430px)) }
+#chq-game .left-col, #chq-game .right-col { height: var(--chq-size) }
+.chq-link { font-size: .8em; color: inherit; text-decoration: underline; cursor: pointer }
+#chqInstrHead { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none }
+#chqInstrHead::after { content: "\25BE"; transition: transform .15s }
+.instr-panel.collapsed #chqInstrHead::after { transform: rotate(-90deg) }
+#chqChatLog { flex: 1; min-height: 60px; overflow: auto; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #fff }
+
+.chq-board { position: relative; width: var(--chq-size); height: var(--chq-size); justify-self: center; touch-action: none; user-select: none; -webkit-user-select: none }
+#chqSvgHost, #chqSvgHost svg { display: block; width: 100%; height: 100% }
+#chqSvgHost svg { touch-action: none; overflow: hidden }
+#chq-game #chqHistory { list-style: none; padding-left: 0; font-size: 12px; margin-top: 8px; max-height: 180px; overflow: auto; }
+#chq-game #chqHistory li { font-size: 12px !important; margin: 4px 0; }
+
+.chq-sw { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 6px; vertical-align: -3px; -webkit-mask: var(--paw) center / contain no-repeat; mask: var(--paw) center / contain no-repeat }
+.chq-sw.p1 { background: #c94a3c } .chq-sw.p2 { background: #e0a33a }
+.bt-phone #entry-chq { display: none; }
+
+/* ===== tablet: Checkers (every rule is under html.bt-tab; landscape keeps the desktop layout, which suits it) ===== */
+html.bt-tab .chq-link, html.bt-tab #chqInstrHead { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+html.bt-tab #chqChatIn { font-size: 16px; }   /* 16px keeps iPadOS from zooming the page when the field is focused */
+html.bt-tab .chq-link { font-size: 15px; display: inline-block; padding: 10px 8px; }
+@media (orientation: landscape) {   /* the desktop arrangement, with wider side columns so touch-sized text fits */
+  html.bt-tab #chq-game { --chq-size: min(calc(100dvh - 40px), calc(100vw - 500px)); }
+  html.bt-tab #chq-game .left-col, html.bt-tab #chq-game .right-col { width: 100%; }
+  html.bt-tab #chq-game .status-panel, html.bt-tab #chq-game .instr-panel { flex: 0 0 auto; }
+  html.bt-tab #chq-game .instr-panel:not(.collapsed) { flex: 1 1 0; }
+  html.bt-tab #chq-game .panel h3 { font-size: 14px; padding: 9px 10px; }
+  html.bt-tab #chq-game .panel-body, html.bt-tab #chq-game .placement, html.bt-tab #chq-game .status { font-size: 14px; line-height: 1.4; }
+}
+@media (orientation: portrait) {
+  html.bt-tab #chq-game { display: block; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; --chq-size: min(calc(100vw - 16px), calc(100dvh - 392px)); }
+  html.bt-tab #chq-game .stage { display: grid; width: 100%; aspect-ratio: auto; height: auto; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; padding: 8px 8px 24px; box-sizing: border-box; }
+  html.bt-tab #chq-game .chq-board { grid-column: 1 / 3; grid-row: 1; }
+  html.bt-tab #chq-game .left-col, html.bt-tab #chq-game .right-col { display: flex; width: auto; height: auto; justify-self: stretch; align-self: start; grid-row: 2; }
+  html.bt-tab #chq-game .left-col { grid-column: 1; }
+  html.bt-tab #chq-game .right-col { grid-column: 2; }
+  html.bt-tab #chq-game .status-panel, html.bt-tab #chq-game .score-panel, html.bt-tab #chq-game .instr-panel { flex: 0 0 auto; }
+  html.bt-tab #chq-game .talk-panel { flex: 0 0 auto; min-height: 220px; }
+  html.bt-tab #chq-game .panel h3 { font-size: 15px; padding: 10px 12px; }
+  html.bt-tab #chq-game .panel-body { font-size: 15px; }
+  html.bt-tab #chq-game .placement, html.bt-tab #chq-game .status { font-size: 15px; line-height: 1.4; }
+  html.bt-tab #chq-game #chqChatLog { min-height: 110px; max-height: 240px; }
+  html.bt-tab #chq-game #chqHistory { max-height: 180px; overflow: auto; }
+}
+
+/* the board is a picture in perspective and keeps its own proportions */
+.chq-board { height: auto }
+#chqSvgHost svg { height: auto }
+.chq-sw.p1 { background: #2a2b2e } .chq-sw.p2 { background: #c0392b }
+@media (orientation: portrait) { html.bt-tab #chq-game { --chq-size: calc(100vw - 16px); } }
+
 /* ===== tablet: Othello (every rule is under html.bt-tab; landscape keeps the desktop layout, which suits it) ===== */
 html.bt-tab .oth-cell, html.bt-tab .oth-link, html.bt-tab #othInstrHead { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 html.bt-tab #othChatIn { font-size: 16px; }   /* 16px keeps iPadOS from zooming the page when the field is focused */
@@ -1410,7 +1462,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
         <div id="entry-boxes">
           <section class="entry-box"><h2>Underway-Games</h2><div id="underway-games" class="entry-games"><div class="entry-empty">Loading games...</div></div></section>
           <section class="entry-box" id="pending-box"><h2>Pending-Games</h2><div id="pending-games" class="entry-games"><div class="entry-empty">Loading games...</div></div><a href="#" id="join-link" class="join-link">Join with link</a></section>
-          <section class="entry-box"><h2>Start-a-Game</h2><div class="entry-list"><button class="entry-choice" id="entry-wordage">Wordage</button><button class="entry-choice" id="entry-cribbage">Cribbage</button><button class="entry-choice" id="entry-othello">Othello</button><button class="entry-choice" id="entry-fourbear">fourBear</button><button class="entry-choice" id="entry-chk">中国人 Checkers</button><button class="entry-choice" id="entry-groupwords">groupWords</button></div></section>
+          <section class="entry-box"><h2>Start-a-Game</h2><div class="entry-list"><button class="entry-choice" id="entry-wordage">Wordage</button><button class="entry-choice" id="entry-cribbage">Cribbage</button><button class="entry-choice" id="entry-othello">Othello</button><button class="entry-choice" id="entry-fourbear">fourBear</button><button class="entry-choice" id="entry-chk">中国人 Checkers</button><button class="entry-choice" id="entry-chq">Checkers</button><button class="entry-choice" id="entry-groupwords">groupWords</button></div></section>
           <section class="entry-box"><h2>Played-Games</h2><div id="played-games" class="entry-games"><div class="entry-empty">Loading games...</div></div></section>
         </div>
         <div id="entry-backup"><a href="#" id="backup-export">Back up my games</a> &middot; <a href="#" id="backup-import">Restore from backup</a><input type="file" id="backup-file" accept="application/json,.json" hidden><div id="backup-note"></div></div>
@@ -1527,6 +1579,44 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
         <div class="panel-body talk-body">
           <div style="display:flex;gap:6px;margin-bottom:6px"><input id="chkChatIn" placeholder="Message..." maxlength="200" autocomplete="off" style="flex:1;min-width:0;border:1px solid #b7bcad;border-radius:8px;padding:8px"><button id="chkChatSend" class="action alt" style="padding:8px 10px">Send</button></div>
           <div id="chkChatLog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="chq-game" hidden>
+  <button class="foyer-link" id="chqFoyerBtn" type="button">&lsaquo; Foyer</button>
+  <div class="stage">
+    <div class="left-col">
+      <div class="panel status-panel">
+        <h3>Play Status</h3>
+        <div class="panel-body gameplay-box">
+          <div class="placement" id="chqPlacement"></div>
+          <div class="status" id="chqStatus"></div>
+          <div><a href="#" class="chq-link" id="chqSeatLink">Copy my seat link</a></div>
+        </div>
+      </div>
+      <div class="panel instr-panel" id="chqInstrPanel">
+        <h3 id="chqInstrHead" role="button" tabindex="0" aria-expanded="true">Gameplay Instructions</h3>
+        <div class="panel-body">
+          <p>Choose one of your pieces, then a highlighted square &mdash; or drag the piece onto it.<br><br>&bull; Black moves first, then you alternate. Each player sees their own pieces nearest them.<br>&bull; A piece moves one square diagonally forward onto an empty dark square.<br>&bull; A piece jumps an opposing piece diagonally, forward, into the empty square just beyond it, and takes it. Jumping is compulsory, and a jump that can be continued must be continued, choosing each landing square in turn.<br>&bull; A piece reaching the far row is crowned: a second piece is stacked on it. A king moves and jumps both forward and back, one square at a time. A piece crowned in the middle of a jump stops there.<br>&bull; You win when your opponent has no piece left to move. After forty moves each without a capture or a crowning, the game is a draw.</p>
+        </div>
+      </div>
+    </div>
+    <div class="chq-board" id="chqBoard"><div id="chqSvgHost"></div></div>
+    <div class="right-col">
+      <div class="panel score-panel">
+        <h3>Players</h3>
+        <div class="panel-body">
+          <div class="scores" id="chqScores"></div>
+          <ul class="history" id="chqHistory"></ul>
+        </div>
+      </div>
+      <div class="panel talk-panel">
+        <h3>Convo-Ursidae</h3>
+        <div class="panel-body talk-body">
+          <div style="display:flex;gap:6px;margin-bottom:6px"><input id="chqChatIn" placeholder="Message..." maxlength="200" autocomplete="off" style="flex:1;min-width:0;border:1px solid #b7bcad;border-radius:8px;padding:8px"><button id="chqChatSend" class="action alt" style="padding:8px 10px">Send</button></div>
+          <div id="chqChatLog"></div>
         </div>
       </div>
     </div>
@@ -1973,6 +2063,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       if (fg && !fg.hidden && fbState && fbState.id) return { id: fbState.id, name: fbState.players[fbSeat()].name };
       let ck = document.getElementById('chk-game');
       if (ck && !ck.hidden && chkState && chkState.id) return { id: chkState.id, name: chkState.players[chkSeat()].name };
+      let cq = document.getElementById('chq-game');
+      if (cq && !cq.hidden && chqState && chqState.id) return { id: chqState.id, name: chqState.players[chqSeat()].name };
       if (state && state.id) return { id: state.id, name: state.players[getLocalIdx()].name };
     } catch (e) { }
     return null;
@@ -1982,13 +2074,13 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function lockGate() {
     if (gateLocked || !gateArmed()) return;
     gateLocked = true;
-    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('fourbear-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('chk-game'); if (cgl) cgl.style.visibility = 'hidden'; } catch (e) { }  // the Cribbage board sits above the splash, so hide it while locked
+    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('fourbear-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('chk-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('chq-game'); if (cgl) cgl.style.visibility = 'hidden'; } catch (e) { }  // the Cribbage board sits above the splash, so hide it while locked
     $('unlock-name').textContent = gateName(); $('unlock-pass').value = ''; $('unlock-error').textContent = '';
     $('box-register').hidden = true; $('box-start').hidden = true; $('bt-headsup').hidden = true; $('box-unlock').hidden = false; $('setup').hidden = false;
     setTimeout(function () { try { $('unlock-pass').focus(); } catch (e) { } }, 30);
   }
   function unlockGate() {
-    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('fourbear-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('chk-game'); if (cgl) cgl.style.visibility = ''; } catch (e) { }
+    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('fourbear-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('chk-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('chq-game'); if (cgl) cgl.style.visibility = ''; } catch (e) { }
     gateLocked = false; gateLeft = false; $('box-unlock').hidden = true; $('setup').hidden = true; $('unlock-pass').value = '';
     setTimeout(function () { try { $('wordInput').focus(); } catch (e) { } }, 0);
   }
@@ -3599,7 +3691,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     } catch (e) { return false; }
   }
   // ---- right-click (long-press on touch) on a game in Underway- or Pending-Games: copy its invite link or its game link ----
-  function btGameKind(g) { return g.kind === 'chinesecheckers' ? 'chinesecheckers' : g.kind === 'fourbear' ? 'fourbear' : g.kind === 'othello' ? 'othello' : (g.phase !== undefined ? 'cribbage' : ''); }
+  function btGameKind(g) { return g.kind === 'checkers' ? 'checkers' : g.kind === 'chinesecheckers' ? 'chinesecheckers' : g.kind === 'fourbear' ? 'fourbear' : g.kind === 'othello' ? 'othello' : (g.phase !== undefined ? 'cribbage' : ''); }
   function btCopyText(t) {
     return new Promise(function (ok) {
       function fb() { try { let a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;left:-999px;top:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); ok(true); } catch (e) { try { prompt('Copy:', t); } catch (x) { } ok(false); } }
@@ -3667,7 +3759,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       await enterGameDirect(cloneRacks(g), b.seat); return '';
     }
   });
-  async function openPendingInvite(inv) { if (!inv || !inv.id) return; rememberPendingInvite(inv); if (inv.kind === 'othello') postRegisterTarget = 'othello'; if (inv.kind === 'fourbear') postRegisterTarget = 'fourbear'; if (inv.kind === 'chinesecheckers') postRegisterTarget = 'chinesecheckers'; try { let owner = getOwner(); if (!owner) { let url = new URL(location.href); url.searchParams.set('invite', inv.id); history.replaceState(null, '', url.pathname + url.search + url.hash); hideEntryPage(); $('setup').hidden = false; renderBoxes(); return; } currentInvite = inv; hideEntryPage(); if (!(await (inv.kind === 'chinesecheckers' ? chkJoinViaInvite(inv, owner) : inv.kind === 'fourbear' ? fbJoinViaInvite(inv, owner) : inv.kind === 'othello' ? othJoinViaInvite(inv, owner) : joinViaInvite(inv, owner)))) showEntryPage(); } catch (e) { } }
+  async function openPendingInvite(inv) { if (!inv || !inv.id) return; rememberPendingInvite(inv); if (inv.kind === 'othello') postRegisterTarget = 'othello'; if (inv.kind === 'fourbear') postRegisterTarget = 'fourbear'; if (inv.kind === 'chinesecheckers') postRegisterTarget = 'chinesecheckers'; if (inv.kind === 'checkers') postRegisterTarget = 'checkers'; try { let owner = getOwner(); if (!owner) { let url = new URL(location.href); url.searchParams.set('invite', inv.id); history.replaceState(null, '', url.pathname + url.search + url.hash); hideEntryPage(); $('setup').hidden = false; renderBoxes(); return; } currentInvite = inv; hideEntryPage(); if (!(await (inv.kind === 'checkers' ? chqJoinViaInvite(inv, owner) : inv.kind === 'chinesecheckers' ? chkJoinViaInvite(inv, owner) : inv.kind === 'fourbear' ? fbJoinViaInvite(inv, owner) : inv.kind === 'othello' ? othJoinViaInvite(inv, owner) : joinViaInvite(inv, owner)))) showEntryPage(); } catch (e) { } }
   // Underway list: one line with the other player's name, then each game with that player on its own indented line, pointed to by an arrow.
   // Several of the same game with the same player are numbered.
   // The Foyer lists: games grouped under an opponent (or group) row with an arrow; each game has an x that hides it from the list (Undo brings it back).
@@ -3708,11 +3800,11 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function undoRemoved() { if (lastRemoved) { setHiddenGame(lastRemoved.it.id, false); if (lastRemoved.it.game === 'groupWords') gwLeaveUnmark(lastRemoved.it.id); paintEntryGames(lastRemoved.L); lastRemoved = null; } closeRemoved(); }
   function cribOpenFromFoyer(g, seat) { cribEnterGame(g, seat); try { lockGate(); } catch (e) { } }
   async function populateEntryGames() { updateBackupVisibility(); let unjoined = []; try { if (getOwner()) { await btPullInbox(); if (window.btInboxPushReg) window.btInboxPushReg(); } } catch (e) { } let owner = getOwner(), underwayEl = $('underway-games'), pendingEl = $('pending-games'), playedEl = $('played-games'); if (!underwayEl || !pendingEl) return; underwayEl.innerHTML = ''; pendingEl.innerHTML = ''; if (!owner) { underwayEl.innerHTML = '<div class="entry-empty">No underway games.</div>'; if (playedEl) playedEl.innerHTML = '<div class="entry-empty">No played games.</div>'; } else { let ids = getAllGameIds(), items = [], played = [];
-      for (let i = 0; i < ids.length; i++) { try { let g = await loadGame(ids[i]); if (!g || !g.players) continue; let my = g.players.findIndex(p => (p.name || '').toLowerCase() === owner.toLowerCase()); if (my < 0) continue; let fb4 = g.kind === 'fourbear', ck4 = g.kind === 'chinesecheckers', oth = g.kind === 'othello', crib = !oth && !fb4 && !ck4 && g.phase !== undefined, done = crib ? g.phase === 'done' : !!g.over; let oname = g.players[1 - my]?.name || 'Opponent'; (done ? played : (my === 0 && /^opponent$/i.test(oname) ? unjoined : items)).push({ lk: { g: g, my: my }, done: done, id: g.id, who: oname, game: ck4 ? '中国人 Checkers' : fb4 ? 'fourBear' : oth ? 'Othello' : (crib ? 'Cribbage' : 'Wordage'), open: ck4 ? (() => chkOpenFromFoyer(g, my)) : fb4 ? (() => fbOpenFromFoyer(g, my)) : oth ? (() => othOpenFromFoyer(g, my)) : (crib ? (() => cribOpenFromFoyer(g, my)) : (() => enterGameDirect(g, my))) }); } catch (e) { } }
+      for (let i = 0; i < ids.length; i++) { try { let g = await loadGame(ids[i]); if (!g || !g.players) continue; let my = g.players.findIndex(p => (p.name || '').toLowerCase() === owner.toLowerCase()); if (my < 0) continue; let fb4 = g.kind === 'fourbear', ck4 = g.kind === 'chinesecheckers', cq = g.kind === 'checkers', oth = g.kind === 'othello', crib = !oth && !fb4 && !ck4 && !cq && g.phase !== undefined, done = crib ? g.phase === 'done' : !!g.over; let oname = g.players[1 - my]?.name || 'Opponent'; (done ? played : (my === 0 && /^opponent$/i.test(oname) ? unjoined : items)).push({ lk: { g: g, my: my }, done: done, id: g.id, who: oname, game: cq ? 'Checkers' : ck4 ? '中国人 Checkers' : fb4 ? 'fourBear' : oth ? 'Othello' : (crib ? 'Cribbage' : 'Wordage'), open: cq ? (() => chqOpenFromFoyer(g, my)) : ck4 ? (() => chkOpenFromFoyer(g, my)) : fb4 ? (() => fbOpenFromFoyer(g, my)) : oth ? (() => othOpenFromFoyer(g, my)) : (crib ? (() => cribOpenFromFoyer(g, my)) : (() => enterGameDirect(g, my))) }); } catch (e) { } }
       try { let gk = gwKeys(); for (const gid of Object.keys(gk)) { let seats = gwSeatsOf(gid), sk = Object.keys(seats); if (!sk.length) continue; let mine = sk.find(n => (seats[n].name || '').toLowerCase() === owner.toLowerCase()); if (mine == null) continue; let r = await gwApi('GET', 'status', null, gid, seats[mine].token); if (r.s === 404) { gwPrune(gid); continue; } if (r.s !== 200 || !r.j || !r.j.seats) continue; let others = r.j.seats.filter(x => String(x.n) !== String(mine) && x.name).map(x => x.name); items.push({ id: gid, who: r.j.title || 'Group', game: 'groupWords', open: (() => gwUse(gid, mine, seats[mine].token)) }); } } catch (e) { }
       try { items.concat(played).forEach(function (x) { if (x.game !== 'groupWords') addOpponent(x.who); }); } catch (e) { }
       renderEntryGames(underwayEl, items); if (playedEl) renderEntryGames(playedEl, played, { empty: 'No played games.' }); }
-    let pids = getPendingInviteIds(); { let pitems = []; for (let i = 0; i < pids.length; i++) { try { let inv = await loadInvite(pids[i]); if (!inv) { forgetPendingInvite(pids[i]); continue; } try { addOpponent(inv.invitedBy); } catch (e) { } pitems.push({ id: inv.id, who: inv.invitedBy || 'Opponent', game: inv.kind === 'chinesecheckers' ? '中国人 Checkers' : inv.kind === 'fourbear' ? 'fourBear' : inv.kind === 'othello' ? 'Othello' : (inv.kind === 'cribbage' ? 'Cribbage' : 'Wordage'), open: (function (v) { return function () { openPendingInvite(v); }; })(inv), inv: inv }); } catch (e) { } } pitems = pitems.concat(unjoined); renderEntryGames(pendingEl, pitems, { empty: 'No pending games.', expanded: true }); }
+    let pids = getPendingInviteIds(); { let pitems = []; for (let i = 0; i < pids.length; i++) { try { let inv = await loadInvite(pids[i]); if (!inv) { forgetPendingInvite(pids[i]); continue; } try { addOpponent(inv.invitedBy); } catch (e) { } pitems.push({ id: inv.id, who: inv.invitedBy || 'Opponent', game: inv.kind === 'checkers' ? 'Checkers' : inv.kind === 'chinesecheckers' ? '中国人 Checkers' : inv.kind === 'fourbear' ? 'fourBear' : inv.kind === 'othello' ? 'Othello' : (inv.kind === 'cribbage' ? 'Cribbage' : 'Wordage'), open: (function (v) { return function () { openPendingInvite(v); }; })(inv), inv: inv }); } catch (e) { } } pitems = pitems.concat(unjoined); renderEntryGames(pendingEl, pitems, { empty: 'No pending games.', expanded: true }); }
   }
   function initEntryPaws() { let canvas = $('entry-paws'); if (!canvas) return; if (canvas.dataset.ready) { if (canvas._start) canvas._start(); return; } canvas.dataset.ready = '1'; let ctx = canvas.getContext('2d'); const colors = ['#c94a3c','#e68a82','#2e8aa8','#86c2cc']; const pad = new Path2D('M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z'); const toes = [[23,28,14],[50,15,16],[77,28,14]]; let W=0,H=0; const walkers = Array.from({length:61}, () => ({nx:Math.random(),ny:Math.random(),ang:Math.random()*Math.PI*2,speed:.4+Math.random()*.9,color:colors[Math.floor(Math.random()*colors.length)]})); function resize(){let dpr=window.devicePixelRatio||1;if(!canvas.clientWidth||!canvas.clientHeight)return;W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)} function drawPaw(w){let k=Math.min(W,H)/15*.6/100;ctx.save();ctx.translate(w.nx*W,w.ny*H);ctx.rotate(w.ang+Math.PI/2);ctx.scale(k,k);ctx.translate(-50,-50);ctx.fillStyle=w.color;toes.forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()});ctx.fill(pad);ctx.restore()} let last=performance.now(); function tick(now){ctx.globalAlpha=.85;let dt=Math.min((now-last)/1000,.05);last=now;ctx.clearRect(0,0,W,H);walkers.forEach(w=>{w.ang+=(Math.random()-.5)*.15*(dt*60);let x=w.nx*W+Math.cos(w.ang)*w.speed*Math.min(W,H)/15*dt;let y=w.ny*H+Math.sin(w.ang)*w.speed*Math.min(W,H)/15*dt;let m=Math.min(W,H)*.01;if(x<m||x>W-m){w.ang=Math.PI-w.ang;x=Math.min(W-m,Math.max(m,x))}if(y<m||y>H-m){w.ang=-w.ang;y=Math.min(H-m,Math.max(m,y))}w.nx=x/W;w.ny=y/H;drawPaw(w)});ctx.globalAlpha=1;if($('entry-home').hidden){running=false;return}requestAnimationFrame(tick)} let running=true; canvas._start=function(){if(running)return;running=true;last=performance.now();requestAnimationFrame(tick)}; new ResizeObserver(resize).observe(canvas);resize();requestAnimationFrame(tick); }
   function $(id) { return document.getElementById(id) }  
@@ -4170,7 +4262,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       $('box-install').hidden = true; $('box-register').hidden = false;
     } catch (e) { try { $('box-install').hidden = true; } catch (e2) { } }
   }
-  async function handleRegister() { let uEl = $('reg-user'), pEl = $('reg-pass'), p2El = $('reg-pass2'), errEl = $('reg-error'); let u = uEl ? uEl.value.trim() : '', p = pEl ? pEl.value : '', p2 = p2El ? p2El.value : ''; if (errEl) errEl.textContent = ''; if (!u || !p) { if (errEl) errEl.textContent = 'Fill username and password'; return; } if (p !== p2) { if (errEl) errEl.textContent = 'Passwords do not match'; return; } let users = []; try { users = JSON.parse(localStorage.getItem("bt_users") || "[]") } catch (e) { users = [] } if (users.some(x => x.toLowerCase() === u.toLowerCase())) { if (errEl) errEl.textContent = 'Username taken'; return; } localStorage.setItem("bt_owner", u); try { localStorage.removeItem("bt_pass_" + u.toLowerCase()); } catch (e) { } try { await storePassword(u, p); mirrorPassword(u); await mkStore(u, p); } catch (e) { } users.push(u); localStorage.setItem("bt_users", JSON.stringify(users)); let inviteParam = null; try { inviteParam = new URLSearchParams(location.search).get("invite"); } catch (e) { } await installGate(inviteParam); if (inviteParam) { if (postRegisterTarget === 'chinesecheckers') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await chkJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'fourbear') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await fbJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'othello') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await othJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'cribbage') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await cribJoinViaInvite(inv, u)) return; } } catch (e) { } } else { try { let res = await linkGameViaInvite(inviteParam, u); if (res && res.game) { forgetPendingInvite(inviteParam); currentInvite = res.invite || currentInvite; await enterGameDirect(res.game, 1); return; } } catch (e) { } } } if (pendingGameOnRegister) { let pg = pendingGameOnRegister; pendingGameOnRegister = null; try { let fg = await loadGame(pg.id); if (fg) pg = fg; let mi = (pg.players || []).findIndex(pl => String(pl.name || '').toLowerCase() === u.toLowerCase()); if (mi >= 0) { await enterGameDirect(pg, mi); return; } } catch (e) { } $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); return; } { let G = btByKind(postRegisterTarget); if (G) { G.afterRegister(u); return; } } if (postRegisterTarget === 'cribbage') { showCribbageLanding(); } else if (postRegisterTarget === 'foyer') { $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); } else { renderBoxes(); } }
+  async function handleRegister() { let uEl = $('reg-user'), pEl = $('reg-pass'), p2El = $('reg-pass2'), errEl = $('reg-error'); let u = uEl ? uEl.value.trim() : '', p = pEl ? pEl.value : '', p2 = p2El ? p2El.value : ''; if (errEl) errEl.textContent = ''; if (!u || !p) { if (errEl) errEl.textContent = 'Fill username and password'; return; } if (p !== p2) { if (errEl) errEl.textContent = 'Passwords do not match'; return; } let users = []; try { users = JSON.parse(localStorage.getItem("bt_users") || "[]") } catch (e) { users = [] } if (users.some(x => x.toLowerCase() === u.toLowerCase())) { if (errEl) errEl.textContent = 'Username taken'; return; } localStorage.setItem("bt_owner", u); try { localStorage.removeItem("bt_pass_" + u.toLowerCase()); } catch (e) { } try { await storePassword(u, p); mirrorPassword(u); await mkStore(u, p); } catch (e) { } users.push(u); localStorage.setItem("bt_users", JSON.stringify(users)); let inviteParam = null; try { inviteParam = new URLSearchParams(location.search).get("invite"); } catch (e) { } await installGate(inviteParam); if (inviteParam) { if (postRegisterTarget === 'checkers') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await chqJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'chinesecheckers') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await chkJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'fourbear') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await fbJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'othello') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await othJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'cribbage') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await cribJoinViaInvite(inv, u)) return; } } catch (e) { } } else { try { let res = await linkGameViaInvite(inviteParam, u); if (res && res.game) { forgetPendingInvite(inviteParam); currentInvite = res.invite || currentInvite; await enterGameDirect(res.game, 1); return; } } catch (e) { } } } if (pendingGameOnRegister) { let pg = pendingGameOnRegister; pendingGameOnRegister = null; try { let fg = await loadGame(pg.id); if (fg) pg = fg; let mi = (pg.players || []).findIndex(pl => String(pl.name || '').toLowerCase() === u.toLowerCase()); if (mi >= 0) { await enterGameDirect(pg, mi); return; } } catch (e) { } $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); return; } { let G = btByKind(postRegisterTarget); if (G) { G.afterRegister(u); return; } } if (postRegisterTarget === 'cribbage') { showCribbageLanding(); } else if (postRegisterTarget === 'foyer') { $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); } else { renderBoxes(); } }
   async function handleBegin() { let owner = getOwner(); if (!owner) { renderBoxes(); return; } let opp = ($('nameB') ? $('nameB').value.trim() : ''); let g = fresh(owner, opp || "Opponent"); await saveGameToCF(g, { withSeat1: !!opp }); initBroadcastChannel(g.id); if (!opp) { let iid = randomId(); currentInvite = { id: iid, invitedBy: owner, invitedByOpponents: getOpponents(), gameId: g.id, mode: "game-invite", created: Date.now() }; try { await saveInviteToCF(currentInvite); } catch (e) { } addOpponent(opp); await showHeadsUp(iid, g, true); } else { currentInvite = null; if (opp) addOpponent(opp); await btNotifyOpponent(g, '', 'Wordage', opp); enterGameDirect(g, 0); } }  
   async function handleCreateInvitation() { let owner = getOwner(); if (!owner) { renderBoxes(); return; } let id = randomId(); let placeholder = fresh(owner, "Opponent"); await saveGameToCF(placeholder); initBroadcastChannel(placeholder.id); let inv = { id: id, invitedBy: owner, invitedByOpponents: getOpponents(), gameId: placeholder.id, mode: "unregistered-invite", created: Date.now() }; await saveInviteToCF(inv); currentInvite = inv; await showHeadsUp(id, placeholder, true); }  
   // ===== WORDAGE MODULE: the screen exists only while a Wordage game is open =====
@@ -4347,7 +4439,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     });
   })();
   requestPersistence();
-  $('btn-register').onclick = handleRegister; $('btn-begin').onclick = function () { if (postRegisterTarget === 'chinesecheckers') chkHandleBegin(); else if (postRegisterTarget === 'fourbear') fbHandleBegin(); else if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); }; $('btn-invite').onclick = function () { if (postRegisterTarget === 'chinesecheckers') chkHandleCreateInvitation(); else if (postRegisterTarget === 'fourbear') fbHandleCreateInvitation(); else if (postRegisterTarget === 'othello') othHandleCreateInvitation(); else if (postRegisterTarget === 'cribbage') cribHandleCreateInvitation(); else handleCreateInvitation(); }; $('entry-wordage').onclick = entryWordage; $('entry-cribbage').onclick = entryCribbage; $('entry-othello').onclick = entryOthello; $('entry-fourbear').onclick = entryFourBear; $('entry-chk').onclick = entryChk; $('entry-groupwords').onclick = entryGroupWords;
+  $('btn-register').onclick = handleRegister; $('btn-begin').onclick = function () { if (postRegisterTarget === 'checkers') chqHandleBegin(); else if (postRegisterTarget === 'chinesecheckers') chkHandleBegin(); else if (postRegisterTarget === 'fourbear') fbHandleBegin(); else if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); }; $('btn-invite').onclick = function () { if (postRegisterTarget === 'checkers') chqHandleCreateInvitation(); else if (postRegisterTarget === 'chinesecheckers') chkHandleCreateInvitation(); else if (postRegisterTarget === 'fourbear') fbHandleCreateInvitation(); else if (postRegisterTarget === 'othello') othHandleCreateInvitation(); else if (postRegisterTarget === 'cribbage') cribHandleCreateInvitation(); else handleCreateInvitation(); }; $('entry-wordage').onclick = entryWordage; $('entry-cribbage').onclick = entryCribbage; $('entry-othello').onclick = entryOthello; $('entry-fourbear').onclick = entryFourBear; $('entry-chk').onclick = entryChk; $('entry-chq').onclick = entryChq; $('entry-groupwords').onclick = entryGroupWords;
   $('crib-discard-btn').onclick = cribConfirmDiscard; $('crib-go-btn').onclick = cribSayGo; $('crib-game-back-btn').onclick = cribBackToFoyer; $('cFoyer').onclick = cribBackToFoyer;
   function showLogin() { wordageRemove(); hideEntryPage(); $('bt-headsup').hidden = true; $('box-register').hidden = true; $('box-start').hidden = true; $('box-unlock').hidden = true; $('box-install').hidden = true; $('box-login').hidden = false; $('setup').hidden = false; $('login-user').value = ''; $('login-pass').value = ''; $('login-error').textContent = ''; setTimeout(function () { try { $('login-user').focus(); } catch (e) { } }, 30); }
   function showRegistration() { postRegisterTarget = 'foyer'; wordageRemove(); hideEntryPage(); $('box-login').hidden = true; $('setup').hidden = false; renderBoxes(); }
@@ -4360,7 +4452,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   $('reg-user').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); handleRegister(); } };  
   $('reg-pass').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); handleRegister(); } };  
   $('reg-pass2').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); handleRegister(); } };  
-  $('nameB').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (postRegisterTarget === 'chinesecheckers') chkHandleBegin(); else if (postRegisterTarget === 'fourbear') fbHandleBegin(); else if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); } };  
+  $('nameB').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (postRegisterTarget === 'checkers') chqHandleBegin(); else if (postRegisterTarget === 'chinesecheckers') chkHandleBegin(); else if (postRegisterTarget === 'fourbear') fbHandleBegin(); else if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); } };  
   $('bt-headsup-copy-msg').onclick = handleHeadsUpCopyMsg; $('bt-headsup-copy-link').onclick = handleHeadsUpCopyLink; $('bt-headsup-continue').onclick = handleHeadsUpContinue;  
   // BEGIN FIX opponent-name  
   setInterval(async () => {  
@@ -4906,7 +4998,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   // A build id is looked into once a minute at most (a header rides on every reply), but a different id is always looked into.
   const btUpdHinted = {};
   function btUpdHint(id, force) { if (!BT_BUILD || !id || id === BT_BUILD) return; let now = Date.now(); if (!force && btUpdHinted[id] && now - btUpdHinted[id] < 60000) return; btUpdHinted[id] = now; btUpdCheck(true); }
-  function btUpdSafe() { try { let e = $('entry-home'), g = $('gw-game'), o = $('othello-game'), f4 = $('fourbear-game'), c5 = $('chk-game'); return !!(e && !e.hidden && (!g || g.hidden) && (!o || o.hidden) && (!f4 || f4.hidden) && (!c5 || c5.hidden)); } catch (x) { return false; } }
+  function btUpdSafe() { try { let e = $('entry-home'), g = $('gw-game'), o = $('othello-game'), f4 = $('fourbear-game'), c5 = $('chk-game'), c6 = $('chq-game'); return !!(e && !e.hidden && (!g || g.hidden) && (!o || o.hidden) && (!f4 || f4.hidden) && (!c5 || c5.hidden) && (!c6 || c6.hidden)); } catch (x) { return false; } }
   function btUpdTryReload(force) {
     let now = Date.now(), k = 'bt_upd_try';
     try { let m = (sessionStorage.getItem(k) || '').split('|'); if (!force && m[0] === btUpd.target && now - Number(m[1] || 0) < 90000) return false; sessionStorage.setItem(k, btUpd.target + '|' + now); } catch (e) { }
@@ -5957,6 +6049,426 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   $('chkChatSend').onclick = chkChatSend;
   $('chkChatIn').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); chkChatSend(); } };
   // ================= END 中国人 CHECKERS MODULE =================
+
+  // ================= CHECKERS MODULE =================
+  let chqState = null, chqBusy = false, chqNote = '', chqChan = null, chqSeenChat = new Set(), chqPolling = false;
+  let chqSel = null, chqPath = [], chqAnim = null, chqDrag = null, chqBusyAt = 0;
+  // Game object: { kind:'checkers', version:1, id, players:[{name},{name}], board:[64] (rows from the top, left to right; 0 empty, 1 black man, 2 black king, 3 red man, 4 red king; seat 0 is black and moves first),
+  //   turn, moveCount, history:[], last:{path, caps}, quiet (moves since a capture or a crowning), over, winner }.  The worker stores it like any other two-seat game.
+  function chqSeatOf(g) {
+    if (!g) return 0;
+    let ts = getTabSeat(g.id); if (ts !== null) return ts;
+    if (getSeatToken(g.id, 1) && !getSeatToken(g.id, 0)) return 1;
+    let me = (getOwner() || '').toLowerCase(), i = (g.players || []).findIndex(function (p) { return (p.name || '').toLowerCase() === me; });
+    return i < 0 ? 0 : i;
+  }
+  function chqSeat() { return chqSeatOf(chqState); }
+  async function chqSave(g, opts) {
+    addGameId(g.id);
+    try {
+      let r = await fetch(API + '/games/' + g.id, { method: 'PUT', headers: seatHeaders(g.id, chqSeatOf(g), { 'Content-Type': 'application/json' }), body: JSON.stringify({ game: g }) });
+      if (r.status === 404) {
+        r = await fetch(API + '/games', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ game: g, withSeat1: !!(opts && opts.withSeat1), k0: (await seatKeyFor(getOwner(), g.id, 0)) || undefined }) });
+        if (r.ok) { let j = await r.json(); setSeatToken(g.id, 0, j.seat0Token); if (j.seat1Token) setSeatToken(g.id, 1, j.seat1Token); }
+      }
+      return r.status;
+    } catch (e) { return 0; }
+  }
+  const CHQ_COL = ['#2a2b2e', '#c0392b'];   // seat 0 plays black and moves first, seat 1 plays red
+  function chqOwner(v) { return v <= 2 ? 0 : 1; }                       // 1 black man, 2 black king, 3 red man, 4 red king
+  function chqNum(i) { return (i >> 3) * 4 + ((i & 7) >> 1) + 1; }       // the usual 1-32 numbering of the dark squares, from red's back row
+  function chqDirs(v) { if (v % 2 === 0) return [[-1, -1], [-1, 1], [1, -1], [1, 1]]; return v <= 2 ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]]; }
+  function chqCount(b, s) { let n = 0; for (let i = 0; i < 64; i++) if (b[i] && chqOwner(b[i]) === s) n++; return n; }
+  // Every complete jump sequence for the piece on `from`. A man that reaches the far row in the middle of a jump is crowned and stops there.
+  function chqCaptures(b, from) {
+    const v0 = b[from], me = chqOwner(v0), res = [];
+    function dfs(pos, vv, path, caps) {
+      let any = false;
+      chqDirs(vv).forEach(function (d) {
+        const r = (pos >> 3) + d[0], c = (pos & 7) + d[1], r2 = r + d[0], c2 = c + d[1];
+        if (r2 < 0 || r2 > 7 || c2 < 0 || c2 > 7) return;
+        const mid = r * 8 + c, land = r2 * 8 + c2, m = b[mid];
+        if (!m || chqOwner(m) === me || caps.indexOf(mid) >= 0) return;
+        if (b[land] && land !== from) return;
+        any = true;
+        const crown = vv % 2 !== 0 && r2 === (me === 0 ? 0 : 7), np = path.concat(land), nc = caps.concat(mid);
+        if (crown) res.push({ path: np, caps: nc }); else dfs(land, vv, np, nc);
+      });
+      if (!any && path.length > 1) res.push({ path: path, caps: caps });
+    }
+    dfs(from, v0, [from], []);
+    return res;
+  }
+  // The legal moves for seat s: jumping is compulsory, and a jump must be carried through.
+  function chqLegal(b, s) {
+    let jumps = [], steps = [];
+    for (let i = 0; i < 64; i++) {
+      const v = b[i]; if (!v || chqOwner(v) !== s) continue;
+      chqCaptures(b, i).forEach(function (m) { jumps.push(m); });
+      chqDirs(v).forEach(function (d) { const r = (i >> 3) + d[0], c = (i & 7) + d[1]; if (r < 0 || r > 7 || c < 0 || c > 7) return; if (!b[r * 8 + c]) steps.push({ path: [i, r * 8 + c], caps: [] }); });
+    }
+    return jumps.length ? jumps : steps;
+  }
+  function chqFresh(a, c) {
+    const bd = new Array(64).fill(0);
+    for (let i = 0; i < 64; i++) { const r = i >> 3, k = i & 7; if ((r + k) % 2 !== 1) continue; if (r < 3) bd[i] = 3; else if (r > 4) bd[i] = 1; }
+    return { kind: 'checkers', version: 1, id: randomId(), players: [{ name: a }, { name: c }], board: bd, turn: 0, moveCount: 0, history: [], last: null, quiet: 0, over: false, winner: null };
+  }
+  // A move that arrives from the other seat travels along its path (hopping, if it jumped) before the board shows it.
+  function chqApply(g) {
+    if (!g || !chqState || g.id !== chqState.id || chqBusy) return;
+    let c = chqState;
+    if (g.moveCount > c.moveCount) {
+      if (g.moveCount === c.moveCount + 1 && g.last && g.last.path && g.last.path.length > 1 && !document.hidden && c.board[g.last.path[0]]) {
+        let path = g.last.path;
+        chqBusy = true; chqBusyAt = Date.now(); chqAnim = { idx: path[0] }; chqSel = null; chqPath = []; chqRender();
+        chqFly(path, c.board[path[0]]).then(function () { chqState = g; chqNote = ''; chqAnim = null; chqBusy = false; chqRender(); });
+        return;
+      }
+      chqState = g; chqNote = ''; chqSel = null; chqPath = []; chqRender(); return;
+    }
+    if (g.moveCount === c.moveCount && JSON.stringify(g.players) !== JSON.stringify(c.players)) { chqState = g; chqNote = ''; chqRender(); }
+  }
+  async function chqPoll() {
+    if (chqPolling || !chqState || $('chq-game').hidden) return; chqPolling = true;
+    try { let g = await Promise.race([loadGame(chqState.id), new Promise(function (r) { setTimeout(function () { r(null); }, 10000); })]); if (g) chqApply(g); } catch (e) { } finally { chqPolling = false; }
+  }
+  // Backup poll: the socket nudge delivers a move at once; this catches one that never arrived, and the opponent's arrival.
+  setInterval(function () { if (chqBusy && chqBusyAt && Date.now() - chqBusyAt > 10000) { chqBusy = false; chqAnim = null; try { chqRender(); } catch (e) { } } if (chqState && !$('chq-game').hidden && !chqBusy && !chqState.over && (chqState.turn !== chqSeat() || /^opponent$/i.test(chqState.players[1].name || ''))) chqPoll(); }, 2000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) chqPoll(); });
+  window.addEventListener('focus', function () { chqPoll(); }); window.addEventListener('online', function () { chqPoll(); }); window.addEventListener('pageshow', function () { chqPoll(); });
+
+  // ---- the view: a camera 24 in above and 24 in back from the near edge of a 16 in board, aimed at its middle (x across, y away from the player, z up) ----
+  const CHQ_EYE = [8, -24, 24], CHQ_AIM = [8, 8, 0], CHQ_R = 0.84, CHQ_H = 0.34;
+  const CHQ_FWD = (function () { const d = [CHQ_AIM[0] - CHQ_EYE[0], CHQ_AIM[1] - CHQ_EYE[1], CHQ_AIM[2] - CHQ_EYE[2]], n = Math.hypot(d[0], d[1], d[2]); return [d[0] / n, d[1] / n, d[2] / n]; }());
+  const CHQ_UPV = [0, -CHQ_FWD[2], CHQ_FWD[1]];
+  let CHQ_F = 1, CHQ_CY = 0, CHQ_VH = 560;
+  function chqRaw(x, y, z) { const vx = x - CHQ_EYE[0], vy = y - CHQ_EYE[1], vz = z - CHQ_EYE[2], zc = vy * CHQ_FWD[1] + vz * CHQ_FWD[2], yc = vy * CHQ_UPV[1] + vz * CHQ_UPV[2]; return [vx / zc, yc / zc]; }
+  function chqP(x, y, z) { const q = chqRaw(x, y, z); return [400 + CHQ_F * q[0], CHQ_CY - CHQ_F * q[1]]; }
+  (function () {
+    const pts = [[-1.1, -1.1, 0], [17.1, -1.1, 0], [-1.1, -1.1, -1], [17.1, -1.1, -1], [-1.1, 17.1, 0], [17.1, 17.1, 0], [1, 15, 1.9], [15, 15, 1.9]];
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    pts.forEach(function (p) { const q = chqRaw(p[0], p[1], p[2]); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+    CHQ_F = 784 / (x1 - x0); CHQ_CY = 14 + CHQ_F * y1; CHQ_VH = Math.ceil(CHQ_CY - CHQ_F * y0 + 14);
+  }());
+  // the point of the board under a point of the picture, taking the surface to be at height zp
+  function chqGround(sx, sy, zp) {
+    const a = (sx - 400) / CHQ_F, c = (CHQ_CY - sy) / CHQ_F, dx = a, dy = CHQ_UPV[1] * c + CHQ_FWD[1], dz = CHQ_UPV[2] * c + CHQ_FWD[2], t = (zp - CHQ_EYE[2]) / dz;
+    return [CHQ_EYE[0] + t * dx, CHQ_EYE[1] + t * dy];
+  }
+  // each player sees their own side nearest: seat 1 looks at the same board turned half way round
+  function chqW(i, seat) { const r = i >> 3, c = i & 7; return seat === 0 ? [c * 2 + 1, (7 - r) * 2 + 1] : [(7 - c) * 2 + 1, r * 2 + 1]; }
+  function chqSqAt(wx, wy, seat) { const cx = Math.floor(wx / 2), cy = Math.floor(wy / 2); if (cx < 0 || cx > 7 || cy < 0 || cy > 7) return -1; return seat === 0 ? (7 - cy) * 8 + cx : cy * 8 + (7 - cx); }
+  function chqPts(a) { return a.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+  function chqCirc(cx, cy, z, rad, n) { const o = []; for (let k = 0; k < n; k++) { const t = 2 * Math.PI * k / n; o.push(chqP(cx + rad * Math.cos(t), cy + rad * Math.sin(t), z)); } return o; }
+  function chqShade(hex, f) {
+    const c = [1, 3, 5].map(function (k) { return parseInt(hex.substr(k, 2), 16); });
+    return 'rgb(' + c.map(function (x) { return Math.round(Math.max(0, Math.min(255, f < 1 ? x * f : x + (255 - x) * (f - 1)))); }).join(',') + ')';
+  }
+  const CHQ_LIGHT = Math.atan2(-1, -0.6);   // the light comes from the front left
+  // one ridged disc: a wall of alternating ridges and grooves, then the top with its engraved rings
+  function chqDisc(cx, cy, z0, owner) {
+    const R = CHQ_R, H = CHQ_H, base = CHQ_COL[owner], phi = Math.atan2(CHQ_EYE[1] - cy, CHQ_EYE[0] - cx), M = 28, da = Math.PI / M, a0 = phi - Math.PI / 2;
+    let o = '';
+    for (let k = 0; k < M; k++) {
+      const t0 = a0 + k * da, t1 = t0 + da, x0 = cx + R * Math.cos(t0), y0 = cy + R * Math.sin(t0), x1 = cx + R * Math.cos(t1), y1 = cy + R * Math.sin(t1);
+      const lit = 0.5 + 0.5 * Math.cos((t0 + t1) / 2 - CHQ_LIGHT), f = (0.62 + 0.62 * lit) * (k % 2 ? 1 : 0.8), col = chqShade(base, f);
+      o += '<polygon points="' + chqPts([chqP(x0, y0, z0), chqP(x1, y1, z0), chqP(x1, y1, z0 + H), chqP(x0, y0, z0 + H)]) + '" fill="' + col + '" stroke="' + col + '" stroke-width=".6"/>';
+    }
+    const zt = z0 + H;
+    o += '<polygon points="' + chqPts(chqCirc(cx, cy, zt, R, 44)) + '" fill="' + chqShade(base, 1.02) + '" stroke="' + chqShade(base, 0.5) + '" stroke-width="1"/>';
+    o += '<polygon points="' + chqPts(chqCirc(cx - R * 0.12, cy - R * 0.12, zt, R * 0.62, 36)) + '" fill="' + chqShade(base, 1.22) + '" fill-opacity=".35"/>';
+    o += '<polygon points="' + chqPts(chqCirc(cx, cy, zt, R * 0.9, 44)) + '" fill="none" stroke="' + chqShade(base, 0.62) + '" stroke-width="3" stroke-dasharray="2.6 2.4"/>';
+    o += '<polygon points="' + chqPts(chqCirc(cx, cy, zt, R * 0.7, 40)) + '" fill="none" stroke="' + chqShade(base, 0.6) + '" stroke-width="1.3"/>';
+    o += '<polygon points="' + chqPts(chqCirc(cx, cy, zt, R * 0.46, 36)) + '" fill="none" stroke="' + chqShade(base, 0.6) + '" stroke-width="1.3"/>';
+    return o;
+  }
+  // a man is one disc, a king two stacked; lift raises the whole piece off the board
+  function chqPiece(wx, wy, v, lift, opacity) {
+    const owner = chqOwner(v);
+    let o = '<g' + (opacity !== undefined && opacity < 1 ? ' opacity="' + opacity + '"' : '') + '><polygon points="' + chqPts(chqCirc(wx + 0.18, wy + 0.2, 0.01, CHQ_R * 1.06, 30)) + '" fill="#000" fill-opacity="' + (lift ? 0.2 : 0.3) + '"/>';
+    o += chqDisc(wx, wy, 0.02 + lift, owner);
+    if (v % 2 === 0) o += chqDisc(wx, wy, 0.02 + lift + CHQ_H, owner);
+    return o + '</g>';
+  }
+  const chqBoardCache = {};
+  function chqBoardSvg(seat) {
+    if (chqBoardCache[seat]) return chqBoardCache[seat];
+    const Q = function (x0, y0, x1, y1, z) { return chqPts([chqP(x0, y0, z), chqP(x1, y0, z), chqP(x1, y1, z), chqP(x0, y1, z)]); };
+    let o = '<polygon points="' + chqPts([chqP(-1.1, -1.1, -1), chqP(17.1, -1.1, -1), chqP(17.1, -1.1, 0), chqP(-1.1, -1.1, 0)]) + '" fill="#22392f"/>';
+    o += '<polygon points="' + Q(-1.1, -1.1, 17.1, 17.1, 0) + '" fill="#315647" stroke="#22392f" stroke-width="1.5"/>';
+    o += '<polygon points="' + Q(-0.12, -0.12, 16.12, 16.12, 0) + '" fill="#1f3a2e"/>';
+    for (let i = 0; i < 64; i++) {
+      const r = i >> 3, c = i & 7, w = chqW(i, seat), dark = (r + c) % 2 === 1;
+      o += '<polygon points="' + Q(w[0] - 1, w[1] - 1, w[0] + 1, w[1] + 1, 0) + '" fill="' + (dark ? '#3f6f58' : '#eadfc4') + '"/>';
+    }
+    return (chqBoardCache[seat] = o);
+  }
+  function chqSqPoly(i, seat, fill, op) { const w = chqW(i, seat); return '<polygon points="' + chqPts([chqP(w[0] - 1, w[1] - 1, 0.01), chqP(w[0] + 1, w[1] - 1, 0.01), chqP(w[0] + 1, w[1] + 1, 0.01), chqP(w[0] - 1, w[1] + 1, 0.01)]) + '" fill="' + fill + '" fill-opacity="' + op + '"/>'; }
+  function chqRing(i, seat, w, dash) { const p = chqW(i, seat); return '<polygon points="' + chqPts(chqCirc(p[0], p[1], 0.03, CHQ_R + 0.25, 36)) + '" fill="none" stroke="#e8833a" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>'; }
+  // The piece travels square to square along its path, rising over each jump.
+  function chqFly(path, v) {
+    return new Promise(function (done) {
+      let fin = false, host = $('chqFly'), seat = chqSeat();
+      function end() { if (fin) return; fin = true; try { if ($('chqFly')) $('chqFly').innerHTML = ''; } catch (e) { } done(); }
+      if (!host || !path || path.length < 2) { end(); return; }
+      let segs = [], total = 0;
+      for (let j = 0; j + 1 < path.length; j++) { const a = chqW(path[j], seat), b = chqW(path[j + 1], seat), jump = Math.abs((path[j] >> 3) - (path[j + 1] >> 3)) === 2, dur = jump ? 340 : 260; segs.push({ a: a, b: b, jump: jump, dur: dur, t0: total }); total += dur; }
+      let start = null;
+      function frame(now) {
+        if (fin) return; if (start === null) start = now; const t = now - start;
+        if (t >= total) { end(); return; }
+        let sg = segs[0]; for (let j = 0; j < segs.length; j++) if (t >= segs[j].t0) sg = segs[j];
+        const k = Math.min(1, (t - sg.t0) / sg.dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const x = sg.a[0] + (sg.b[0] - sg.a[0]) * e, y = sg.a[1] + (sg.b[1] - sg.a[1]) * e, lift = Math.sin(Math.PI * k) * (sg.jump ? 1.1 : 0.35);
+        host.innerHTML = chqPiece(x, y, v, lift);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame); setTimeout(end, total + 1500);   // never left waiting on a page that is not painting
+    });
+  }
+  // The successor of `base` when seat s plays the move along `path`; null when that is no longer a legal move.
+  function chqBuild(base, s, path) {
+    if (!base || base.over || base.turn !== s || !path || path.length < 2) return null;
+    const mv = chqLegal(base.board, s).find(function (m) { return m.path.length === path.length && m.path.every(function (x, k) { return x === path[k]; }); });
+    if (!mv) return null;
+    const n = JSON.parse(JSON.stringify(base)), from = path[0], to = path[path.length - 1], v = n.board[from];
+    n.board[from] = 0; mv.caps.forEach(function (i) { n.board[i] = 0; });
+    const crowned = v % 2 !== 0 && (to >> 3) === (s === 0 ? 0 : 7);
+    n.board[to] = crowned ? v + 1 : v; n.last = { path: path.slice(), caps: mv.caps.slice() }; n.moveCount = (n.moveCount || 0) + 1;
+    n.quiet = (mv.caps.length || crowned) ? 0 : (base.quiet || 0) + 1;
+    n.history.push(n.players[s].name + ': ' + path.map(chqNum).join(mv.caps.length ? 'x' : '-') + (crowned ? ' (crowned)' : ''));
+    if (!chqLegal(n.board, 1 - s).length) { n.over = true; n.winner = s; n.turn = 1 - s; n.history.push('Game over: ' + n.players[s].name + ' wins'); }
+    else if (n.quiet >= 80) { n.over = true; n.winner = null; n.turn = 1 - s; n.history.push('Game over: a draw (forty moves each without a capture or a crowning)'); }
+    else n.turn = 1 - s;
+    return n;
+  }
+  async function chqPlay(path, instant) {
+    let g = chqState; if (!g || g.over || chqBusy) return;
+    let s = chqSeat(); if (g.turn !== s) return;
+    let v = g.board[path[0]];
+    chqBusy = true; chqBusyAt = Date.now(); chqAnim = { idx: path[0] }; chqSel = null; chqPath = []; chqRender();
+    if (!instant) await chqFly(path, v);
+    let n = chqBuild(g, s, path);
+    if (!n) { chqAnim = null; chqBusy = false; chqRender(); return; }
+    chqState = n; chqNote = ''; chqAnim = null; chqRender();
+    let st = await chqSave(n);
+    if (st === 409) {   // the game moved on underneath (an opponent joining changes the names, say): put the same move on the latest game and save that
+      let sv = await loadGame(n.id), n2 = sv && sv.moveCount === g.moveCount ? chqBuild(sv, s, path) : null;
+      if (n2) { chqState = n2; st = await chqSave(n2); chqRender(); }
+      else { if (sv) chqState = sv; chqNote = 'The game changed elsewhere – showing the latest.'; }
+    }
+    if (st === 401) { chqNote = 'This browser has no key for your seat. Open your seat link to resume.'; }
+    else if (st !== 200 && st !== 409 && !chqNote) { chqNote = 'Could not save that move. Check your connection.'; }
+    if (st === 200) { chqPing(); try { if (chqChan) chqChan.postMessage({ type: 'chq-sync' }); } catch (e) { } }
+    chqBusy = false; chqRender();
+  }
+  function chqRender() {
+    let g = chqState; if (!g) return;
+    let s = chqSeat(), b = g.board, mine = !g.over && g.turn === s && !chqBusy;
+    let legal = mine ? chqLegal(b, s) : [], pre = chqPath, mv = [];
+    if (mine && chqSel !== null) mv = legal.filter(function (m) { return m.path.length > pre.length && pre.every(function (x, k) { return m.path[k] === x; }); });
+    if (!mv.length) { chqSel = null; chqPath = []; pre = []; }
+    let nexts = new Set(); mv.forEach(function (m) { nexts.add(m.path[pre.length]); });
+    let taken = new Set(); mv.forEach(function (m) { m.caps.slice(0, pre.length - 1).forEach(function (i) { taken.add(i); }); });
+    let jumpNeeded = legal.length && legal[0].caps.length > 0, movable = new Set(); legal.forEach(function (m) { movable.add(m.path[0]); });
+    let hide = chqAnim ? chqAnim.idx : (chqDrag && chqDrag.moved ? chqDrag.from : -1), h = '';
+    h = '<svg viewBox="0 0 800 ' + CHQ_VH + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Checkers board">' + chqBoardSvg(s);
+    if (!chqAnim && g.last && g.last.path) { h += chqSqPoly(g.last.path[0], s, '#e8833a', .32); h += chqSqPoly(g.last.path[g.last.path.length - 1], s, '#e8833a', .32); }
+    for (let k = 1; k < pre.length; k++) h += chqSqPoly(pre[k], s, '#e8833a', .4);
+    if (mine && chqSel === null && jumpNeeded) movable.forEach(function (i) { h += chqRing(i, s, 2, true); });
+    if (chqSel !== null) h += chqRing(pre.length ? pre[pre.length - 1] : chqSel, s, 4);
+    nexts.forEach(function (i) { const w = chqW(i, s); h += '<polygon points="' + chqPts(chqCirc(w[0], w[1], 0.03, 0.42, 24)) + '" fill="#e8833a" fill-opacity=".92" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>'; });
+    let order = []; for (let i = 0; i < 64; i++) if (b[i] && i !== hide) order.push(i);
+    order.sort(function (x, y) { return chqW(y, s)[1] - chqW(x, s)[1]; });
+    order.forEach(function (i) { const w = chqW(i, s); h += chqPiece(w[0], w[1], b[i], 0, taken.has(i) ? 0.4 : 1); });
+    if (chqDrag && chqDrag.moved) h += '<g id="chqGhost">' + chqPiece(chqDrag.x, chqDrag.y, b[chqDrag.from], 0.5) + '</g>';
+    $('chqSvgHost').innerHTML = h + '<g id="chqFly"></g></svg>';
+    $('chqScores').innerHTML = g.players.map(function (p, i) { return '<div class="score ' + (!g.over && i === g.turn ? 'active' : '') + '"><span><i class="chq-sw p' + (i + 1) + '"></i>' + esc(p.name) + (!g.over && i === g.turn ? ' <em>– to move</em>' : '') + '</span><strong title="pieces left">' + chqCount(b, i) + '</strong></div>'; }).join('');
+    $('chqHistory').innerHTML = g.history.slice().reverse().map(function (x, i) { return '<li>' + (g.history.length - i) + '. ' + esc(x) + '</li>'; }).join('');
+    $('chqPlacement').textContent = 'You are ' + (s === 0 ? 'Black and move first.' : 'Red.');
+    let st = $('chqStatus'), oppName = g.players[1 - s].name || 'Opponent', waitingJoin = /^opponent$/i.test(g.players[1].name || '');
+    if (g.over) { st.className = 'status'; st.textContent = g.history[g.history.length - 1]; }
+    else if (g.turn === s) { st.className = 'status prompt'; st.textContent = chqSel === null ? (jumpNeeded ? 'Your move: you must jump.' : 'Your move: choose a piece.') : (pre.length > 1 ? 'The jump continues: choose the next square.' : 'Choose a highlighted square, or another piece.'); }
+    else { st.className = 'status'; st.textContent = (s === 0 && waitingJoin) ? 'Waiting for your opponent to join…' : 'Waiting for ' + oppName + '…'; }
+    if (chqNote) st.textContent += ' ' + chqNote;
+  }
+  // ---- choosing a piece, then its squares: click, tap, or drag the piece onto a highlighted square ----
+  function chqUx(e) { let sv = $('chqSvgHost').firstChild; if (!sv) return null; let r = sv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 800, (e.clientY - r.top) / r.height * CHQ_VH]; }
+  function chqSqFrom(e) { let u = chqUx(e); if (!u) return -1; let w = chqGround(u[0], u[1], 0.2); return chqSqAt(w[0], w[1], chqSeat()); }
+  function chqNexts() { let g = chqState, s = chqSeat(), set = new Set(); if (!g || chqSel === null) return set; chqLegal(g.board, s).forEach(function (m) { if (m.path.length > chqPath.length && chqPath.every(function (x, k) { return m.path[k] === x; })) set.add(m.path[chqPath.length]); }); return set; }
+  function chqStep(i, instant) {
+    chqPath.push(i);
+    let g = chqState, s = chqSeat(), full = chqLegal(g.board, s).some(function (m) { return m.path.length === chqPath.length && m.path.every(function (x, k) { return x === chqPath[k]; }); });
+    if (full) { chqPlay(chqPath.slice(), instant); return; }
+    chqRender();
+  }
+  function chqDown(e) {
+    let g = chqState; if (!g || g.over || chqBusy || g.turn !== chqSeat()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    let i = chqSqFrom(e), s = chqSeat(); if (i < 0) { if (chqSel !== null) { chqSel = null; chqPath = []; chqRender(); } return; }
+    if (chqSel !== null && chqNexts().has(i)) { e.preventDefault(); chqStep(i); return; }
+    let legal = chqLegal(g.board, s);
+    if (g.board[i] && chqOwner(g.board[i]) === s && legal.some(function (m) { return m.path[0] === i; })) {
+      let was = chqSel === i && chqPath.length === 1, u = chqUx(e), w = chqGround(u[0], u[1], 0.5);
+      chqSel = i; chqPath = [i]; chqNote = ''; chqDrag = { id: e.pointerId, from: i, sx: e.clientX, sy: e.clientY, moved: false, was: was, x: w[0], y: w[1] };
+      chqRender(); try { $('chqBoard').setPointerCapture(e.pointerId); } catch (x) { } e.preventDefault(); return;
+    }
+    if (g.board[i] && chqOwner(g.board[i]) === s) { chqNote = legal.length && legal[0].caps.length ? 'A jump is compulsory.' : 'That piece cannot move.'; chqSel = null; chqPath = []; chqRender(); chqNote = ''; return; }
+    if (chqSel !== null) { chqSel = null; chqPath = []; chqRender(); }
+  }
+  function chqMove(e) {
+    let d = chqDrag; if (!d || e.pointerId !== d.id) return;
+    let u = chqUx(e); if (!u) return; let w = chqGround(u[0], u[1], 0.5); d.x = w[0]; d.y = w[1];
+    if (!d.moved) { if (Math.abs(e.clientX - d.sx) + Math.abs(e.clientY - d.sy) < 8) return; d.moved = true; chqRender(); return; }
+    let gg = $('chqGhost'); if (gg && chqState) gg.innerHTML = chqPiece(d.x, d.y, chqState.board[d.from], 0.5);
+    e.preventDefault();
+  }
+  // let go over a highlighted square and the piece goes there; let go anywhere else and it stays chosen. A click on the chosen piece again lets it go.
+  function chqUp(e) {
+    let d = chqDrag; if (!d || e.pointerId !== d.id) return; chqDrag = null;
+    if (d.moved) {
+      let i = e.type === 'pointercancel' ? -1 : chqSqFrom(e);
+      if (chqState && !chqState.over && !chqBusy && i >= 0 && chqSel !== null && chqNexts().has(i)) { chqStep(i, true); return; }
+    } else if (d.was) { chqSel = null; chqPath = []; }
+    chqRender();
+  }
+
+  // ---- socket (btLink, like Cribbage) and chat (Convo-Ursidae): the room relays whatever one page sends to the others ----
+  function chqChatShow(m) {
+    if (m.id) { if (chqSeenChat.has(m.id)) return; chqSeenChat.add(m.id); }
+    let l = $('chqChatLog'), d = document.createElement('div'); btLinkify(d, (m.from || 'opp') + ': ' + m.text); l.appendChild(d); l.scrollTop = l.scrollHeight;
+  }
+  const chqClientId = randomId();
+  function chqPing() { try { btLink.send('chq', JSON.stringify({ t: 'chq-sync', c: chqClientId })); } catch (e) { } }
+  function chqConnect(gid) {
+    if (location.protocol === 'file:' || !gid) return;
+    let tok = null; try { tok = getSeatToken(gid, chqSeatOf(chqState)); } catch (e) { }
+    if (!tok) return;
+    try { if (btLink.live('chq')) btLink.close('chq'); } catch (e) { }
+    btLink.open('chq', { url: WS_URL + '?game=' + encodeURIComponent(gid) + '&user=' + encodeURIComponent(getOwner() || 'anon'), protocols: ['bt.' + tok], retryMs: 3000, keep: function () { return !!(chqState && chqState.id === gid); },
+      onopen: function () { chqPing(); chqPoll(); },
+      onmessage: function (ev) { try { let m = JSON.parse(ev.data); if (m && m.type === 'chat') chqChatShow(m); if (m && m.t === 'chq-sync' && m.c !== chqClientId) chqPoll(); } catch (e) { } } });
+  }
+  function chqChatInit(gid) {
+    try { if (chqChan) chqChan.close(); chqChan = new BroadcastChannel('bt_chqchat_' + gid); chqChan.onmessage = function (e) { let m = e.data; if (!m) return; if (m.type === 'chat') chqChatShow(m); if (m.type === 'chq-sync') chqPoll(); }; } catch (e) { }
+    chqConnect(gid);
+  }
+  function chqChatSend() {
+    let inp = $('chqChatIn'), t = inp.value.trim(); if (!t || !chqState) return;
+    let m = { type: 'chat', from: chqState.players[chqSeat()].name || getOwner() || 'You', text: t, id: randomId() };
+    chqChatShow(m);
+    try { if (chqChan) chqChan.postMessage(m); } catch (e) { }
+    try { btLink.send('chq', JSON.stringify(m)); } catch (e) { }
+    inp.value = '';
+  }
+
+  // ---- entering, leaving, creating, inviting ----
+  async function chqEnterGame(g, seat) {
+    try { addGameId(g.id); } catch (e) { }
+    chqState = g; chqNote = ''; chqSeenChat = new Set(); chqSel = null; chqPath = []; chqAnim = null; chqBusy = false; chqDrag = null; setTabSeat(g.id, seat);
+    wordageRemove(); hideEntryPage(); $('setup').hidden = true; $('bt-headsup').hidden = true;
+    $('chqChatLog').innerHTML = ''; $('chq-game').hidden = false; chqRender(); chqChatInit(g.id);
+    try { mirrorPassword(gateName()); } catch (e) { }
+    try { let url = new URL(location.href); url.searchParams.set('game', g.id); url.searchParams.set('kind', 'checkers'); url.searchParams.delete('p'); url.searchParams.delete('invite'); history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (e) { }
+  }
+  function chqOpenFromFoyer(g, seat) { chqEnterGame(g, seat); try { lockGate(); } catch (e) { } }
+  function chqLeave() {
+    $('chq-game').hidden = true;
+    try { btLink.close('chq'); if (chqChan) { chqChan.close(); chqChan = null; } } catch (e) { }
+    chqState = null;
+  }
+  function chqBackToFoyer(e) {
+    if (e) e.preventDefault();
+    chqLeave();
+    try { let url = new URL(location.href); url.searchParams.delete('game'); url.searchParams.delete('kind'); url.searchParams.delete('p'); history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (_) { }
+    showEntryPage(); try { initEntryPaws(); } catch (_) { } try { populateEntryGames(); } catch (_) { }
+  }
+  function entryChq() { postRegisterTarget = 'checkers'; hideEntryPage(); try { btFillOpponents(); $('nameB').value = ''; } catch (e) { } $('setup').hidden = false; renderBoxes(); }
+  function chqShowHeadsUp(url, g) {
+    let help = 'Join me for a game of Checkers on BearTracks:', msg = help + ' ' + url;
+    $('bt-headsup-input').value = msg; $('bt-headsup-help').textContent = help;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { }
+    $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied';
+    $('bt-headsup-copy-msg').onclick = function () { $('bt-headsup-input').value = msg; try { navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { } $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied'; $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link'; };
+    $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link';
+    $('bt-headsup-copy-link').onclick = function () { $('bt-headsup-input').value = url; try { navigator.clipboard.writeText(url).catch(function () { }); } catch (e) { } $('bt-headsup-copy-link').disabled = true; $('bt-headsup-copy-link').textContent = 'Link copied'; $('bt-headsup-copy-msg').disabled = false; $('bt-headsup-copy-msg').textContent = 'Copy message instead'; };
+    $('bt-headsup').hidden = false;
+    $('bt-headsup-continue').onclick = function () { $('bt-headsup').hidden = true; $('bt-headsup-continue').onclick = handleHeadsUpContinue; chqEnterGame(g, 0); };
+  }
+  async function chqSaveInvite(inv) { try { let r = await fetch(API + '/invites', { method: 'POST', headers: seatHeaders(inv.gameId, 0, { 'Content-Type': 'application/json' }), body: JSON.stringify({ invite: inv }) }); if (!r.ok) throw new Error('save invite failed ' + r.status); } catch (e) { try { localStorage.setItem('bt_pending_invite_' + inv.id, JSON.stringify(inv)); } catch (_e) { } } return inv; }
+  async function chqHandleBegin() {
+    let owner = getOwner(); if (!owner) return;
+    let opp = $('nameB') ? $('nameB').value.trim() : '';
+    if (!opp) return chqHandleCreateInvitation();
+    let g = chqFresh(owner, opp); await chqSave(g, { withSeat1: true }); await btNotifyOpponent(g, 'checkers', 'Checkers', opp);
+    chqEnterGame(g, 0);
+  }
+  async function chqHandleCreateInvitation() {
+    let owner = getOwner(); if (!owner) return;
+    let g = chqFresh(owner, 'Opponent'); await chqSave(g);
+    let iid = randomId();
+    await chqSaveInvite({ id: iid, invitedBy: owner, gameId: g.id, mode: 'game-invite', kind: 'checkers', created: Date.now() });
+    chqShowHeadsUp(LIVE_SITE + '?invite=' + encodeURIComponent(iid) + '&kind=checkers', g);
+  }
+  async function chqJoinViaInvite(inv, owner) {
+    if (!inv || !inv.id || !inv.gameId || !owner) return false;
+    let me = String(owner).toLowerCase();
+    if (String(inv.invitedBy || '').toLowerCase() === me && !getSeatToken(inv.gameId, 1)) {   // the host re-opening their own invite
+      let g0 = await loadGame(inv.gameId); if (!g0) return false;
+      let i0 = g0.players.findIndex(function (p) { return String(p.name || '').toLowerCase() === me; });
+      await chqEnterGame(g0, i0 < 0 ? 0 : i0); return true;
+    }
+    let g = await cribClaimInvite(inv, owner); if (!g) return false;   // the worker gives seat 1 to the first claimant and burns the invite
+    forgetPendingInvite(inv.id);
+    try { addOpponent(g.players[0].name); addOpponent(g.players[1].name); } catch (e) { }
+    if (getSeatToken(g.id, 0)) { markShared(g.id); gateFresh = true; }
+    await chqEnterGame(g, 1); return true;
+  }
+  async function chqBoot(gid, iid, pParam, owner) {
+    if (gid) {
+      absorbSeatKey(gid, pParam);
+      let g = await loadGame(gid); if (!g || g.kind !== 'checkers') return false;
+      let seat = 0, ts = getTabSeat(gid), held = [0, 1].filter(function (k) { return !!getSeatToken(gid, k); });
+      if (pParam === '0' || pParam === '1') seat = Number(pParam);
+      else if (ts !== null) seat = ts;
+      else if (held.length === 1) seat = held[0];
+      else if (owner) { let mi = g.players.findIndex(function (p) { return (p.name || '').toLowerCase() === owner.toLowerCase(); }); if (mi >= 0) seat = mi; }
+      await chqEnterGame(g, seat); try { lockGate(); } catch (e) { } return true;
+    }
+    if (iid) {
+      let inv = await cribLoadInvite(iid);
+      if (!inv || inv.kind !== 'checkers') { showEntryPage(); try { initEntryPaws(); await populateEntryGames(); } catch (e) { } try { message('That Checkers invitation could not be found - it may have expired. Ask your opponent for a new one.'); } catch (e) { } return true; }
+      currentInvite = inv; rememberPendingInvite(inv);
+      if (owner) { hideEntryPage(); $('setup').hidden = true; if (!(await chqJoinViaInvite(inv, owner))) { showEntryPage(); initEntryPaws(); await populateEntryGames(); } }
+      else { postRegisterTarget = 'checkers'; hideEntryPage(); $('setup').hidden = false; renderBoxes(); }
+      return true;
+    }
+    return false;
+  }
+  btHand.register('checkers', {
+    current: function () { let og = $('chq-game'); if (!(og && !og.hidden && chqState && chqState.id && chqState.players)) return null; let s = chqSeat(); return { gid: chqState.id, seat: s, name: (chqState.players[s] || {}).name || '', token: getSeatToken(chqState.id, s) || '' }; },
+    adopt: async function (b) {
+      setSeatToken(b.gameId, b.seat, b.token); try { setTabSeat(b.gameId, b.seat); } catch (e) { } try { addGameId(b.gameId); } catch (e) { }
+      let g = (await loadGame(b.gameId)) || b.game; if (!g || !g.players) return 'The game could not be loaded.';
+      try { let o = g.players[1 - b.seat]; if (o) addOpponent(o.name); } catch (e) { }
+      await chqEnterGame(g, b.seat); return '';
+    }
+  });
+  // ---- wiring ----
+  $('chqFoyerBtn').onclick = chqBackToFoyer;
+  (function () { let bd = $('chqBoard'); bd.addEventListener('pointerdown', chqDown); bd.addEventListener('pointermove', chqMove); bd.addEventListener('pointerup', chqUp); bd.addEventListener('pointercancel', chqUp) }());
+  $('chqSeatLink').onclick = function (e) {
+    e.preventDefault(); if (!chqState) return;
+    let s = chqSeat(), t = getSeatToken(chqState.id, s);
+    chqNote = t ? 'Seat link copied.' : 'No seat key in this browser.';
+    if (t) { let u = LIVE_SITE + '?game=' + encodeURIComponent(chqState.id) + '&kind=checkers&p=' + s + '#k=' + encodeURIComponent(t); try { navigator.clipboard.writeText(u).catch(function () { }); } catch (_) { prompt('Copy:', u); } }
+    chqRender(); chqNote = '';
+  };
+  (function () { let h = $('chqInstrHead'), p = $('chqInstrPanel'); let tog = function () { p.classList.toggle('collapsed'); h.setAttribute('aria-expanded', String(!p.classList.contains('collapsed'))); }; h.onclick = tog; h.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } }; }());
+  $('chqChatSend').onclick = chqChatSend;
+  $('chqChatIn').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); chqChatSend(); } };
+  // ================= END CHECKERS MODULE =================
 
   // ---- gameplay actions ----
   let cribSelectedDiscard = new Set();
@@ -11083,6 +11595,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (kindParam === 'othello') { if (await othBoot(gid, iid, pParam, owner)) return; }
     if (kindParam === 'fourbear') { if (await fbBoot(gid, iid, pParam, owner)) return; }
     if (kindParam === 'chinesecheckers') { if (await chkBoot(gid, iid, pParam, owner)) return; }
+    if (kindParam === 'checkers') { if (await chqBoot(gid, iid, pParam, owner)) return; }
     if (kindParam === 'cribbage') {
       if (gid) {
         absorbSeatKey(gid, pParam);
