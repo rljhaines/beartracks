@@ -772,10 +772,15 @@ html.bt-tab .chq-link { font-size: 15px; display: inline-block; padding: 10px 8p
 /* ===== buddyBear: a hinged blue case between the usual side boxes (boxes and case keep the Checkers distances, halved) ===== */
 #bdy-game { position: fixed; inset: 0; z-index: 6; background: var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; --paw: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="23" cy="28" r="14"/><circle cx="50" cy="15" r="16"/><circle cx="77" cy="28" r="14"/><path d="M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z"/></svg>');
   --bdy-e: calc(((100vw - min(96vw, max(1600px, calc(1600 * var(--u))))) / 2 + 8px) / 2);
-  --bdy-w: max(300px, min(calc(0.91165 * (100dvh - 2 * var(--bdy-e))), calc(100vw - 4 * var(--bdy-e) - 396px)));
+  /* the side boxes are the Checkers boxes: the same width and height, centred up and down; only their distance from the screen edge is halved */
+  --bdy-ce: calc((100vw - min(96vw, max(1600px, calc(1600 * var(--u))))) / 2 + 8px);
+  --bdy-s0: min(calc(100dvh - 40px), calc(100vw - 500px));
+  --bdy-size: calc((var(--bdy-s0) - 2 * (var(--bdy-ce) - clamp(10px, 1.2vw, 20px))) / 0.98);
+  --bdy-bw: calc((min(96vw, max(1600px, calc(1600 * var(--u)))) - 16px - var(--bdy-size) - 2 * (var(--bdy-ce) - var(--bdy-size) / 100)) / 2);
+  --bdy-w: max(300px, min(calc(0.91165 * (100dvh - 2 * var(--bdy-e))), calc(100vw - 4 * var(--bdy-e) - 2 * var(--bdy-bw))));
   --bdy-h: calc(var(--bdy-w) * 996 / 908) }
-#bdy-game .stage { width: 100vw; height: 100dvh; aspect-ratio: auto; box-sizing: border-box; padding: 0 var(--bdy-e); display: grid; grid-template-columns: minmax(0, 1fr) var(--bdy-w) minmax(0, 1fr); column-gap: var(--bdy-e); gap: 0 var(--bdy-e); align-items: center }
-#bdy-game .left-col, #bdy-game .right-col { height: calc(var(--bdy-h) - 34px); width: 100%; max-height: calc(100dvh - 2 * var(--bdy-e) - 34px); align-self: end; margin-bottom: var(--bdy-e) }
+#bdy-game .stage { width: 100vw; height: 100dvh; aspect-ratio: auto; box-sizing: border-box; padding: 0 var(--bdy-e); display: grid; grid-template-columns: var(--bdy-bw) var(--bdy-w) var(--bdy-bw); justify-content: space-between; column-gap: 0; align-items: center }
+#bdy-game .left-col, #bdy-game .right-col { height: var(--bdy-size); width: 100%; align-self: center }
 #bdy-game .status-panel, #bdy-game .score-panel { flex: 0 0 auto }
 #bdy-game .instr-panel:not(.collapsed) { flex: 1 1 0; min-height: 0 }
 #bdy-game .talk-panel { flex: 1 1 0; min-height: 0 }
@@ -6665,9 +6670,9 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function bdyFresh(a, c) { return { kind: 'buddybear', version: 1, id: randomId(), players: [{ name: a }, { name: c }], phase: 'place', ready: [false, false], turn: 0, moveCount: 0, shots: [[], []], lost: [[], []], history: [], over: false, winner: null }; }
   function bdyPlacing() { const g = bdyState; return !!(g && g.phase === 'place' && !(g.ready && g.ready[bdySeat()])); }
 
-  // ---- the case: a hinged blue box standing open, its lid face-on above and its base lying below (camera 30 degrees up) ----
+  // ---- the case: a hinged blue box open 90 degrees, hinged at the vertical middle of the picture so lid and base are mirror images; the camera is 45 degrees up and near enough that the side edges meet at the hinge at 152 degrees ----
   const BDY = (function () {
-    const S = 60, Wc = 16.2, D = 11.7, GX = 1.5, AW = 972, AH = 702, phi = 0, el = 30 * Math.PI / 180, R = 100, T = [Wc / 2, 2.0, 3.0], thick = 0.55, RW = 908, RH = 996;
+    const S = 60, Wc = 16.2, D = 11.7, GX = 1.5, AW = 972, AH = 702, phi = 0, el = 45 * Math.PI / 180, R = 24, T = [Wc / 2, D / 2, D / 2], thick = 0.55, RW = 908, RH = 996;
     const sub = function (a, b) { return a.map(function (v, i) { return v - b[i]; }); }, dot = function (a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; };
     const cross = function (a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; };
     const nrm = function (a) { const l = Math.hypot(a[0], a[1], a[2]); return a.map(function (v) { return v / l; }); };
