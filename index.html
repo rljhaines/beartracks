@@ -768,6 +768,62 @@ html.bt-tab .chq-link { font-size: 15px; display: inline-block; padding: 10px 8p
 #chq-game .chq-board { transform: translateY(calc(-0.75 * ((100dvh - var(--chq-size)) / 2 + var(--chq-size) * (1 - var(--chq-ar, .59)) / 2 + var(--chq-size) * var(--chq-m, .0175)))); }
 @media (orientation: portrait) { html.bt-tab #chq-game .chq-board { transform: none; } }
 
+
+/* ===== buddyBear: a hinged blue case between the usual side boxes (boxes and case keep the Checkers distances, halved) ===== */
+#bdy-game { position: fixed; inset: 0; z-index: 6; background: var(--paper); display: flex; align-items: center; justify-content: center; overflow: hidden; --paw: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="23" cy="28" r="14"/><circle cx="50" cy="15" r="16"/><circle cx="77" cy="28" r="14"/><path d="M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z"/></svg>');
+  --bdy-e: calc(((100vw - min(96vw, max(1600px, calc(1600 * var(--u))))) / 2 + 8px) / 2);
+  --bdy-w: max(300px, min(calc(0.91165 * (100dvh - 2 * var(--bdy-e))), calc(100vw - 4 * var(--bdy-e) - 396px)));
+  --bdy-h: calc(var(--bdy-w) * 996 / 908) }
+#bdy-game .stage { width: 100vw; height: 100dvh; aspect-ratio: auto; box-sizing: border-box; padding: 0 var(--bdy-e); display: grid; grid-template-columns: minmax(0, 1fr) var(--bdy-w) minmax(0, 1fr); column-gap: var(--bdy-e); gap: 0 var(--bdy-e); align-items: center }
+#bdy-game .left-col, #bdy-game .right-col { height: calc(var(--bdy-h) - 34px); width: 100%; max-height: calc(100dvh - 2 * var(--bdy-e) - 34px); align-self: end; margin-bottom: var(--bdy-e) }
+#bdy-game .status-panel, #bdy-game .score-panel { flex: 0 0 auto }
+#bdy-game .instr-panel:not(.collapsed) { flex: 1 1 0; min-height: 0 }
+#bdy-game .talk-panel { flex: 1 1 0; min-height: 0 }
+.bdy-link { font-size: .8em; color: inherit; text-decoration: underline; cursor: pointer }
+#bdyInstrHead { cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none }
+#bdyInstrHead::after { content: "\25BE"; transition: transform .15s }
+.instr-panel.collapsed #bdyInstrHead::after { transform: rotate(-90deg) }
+#bdyChatLog { flex: 1; min-height: 60px; overflow: auto; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #fff }
+.bdy-case { position: relative; width: var(--bdy-w); height: var(--bdy-h); justify-self: center; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden }
+#bdyStage { position: absolute; left: 0; top: 0; width: 908px; height: 996px; transform-origin: 0 0 }
+.bdy-plane { position: absolute; left: 0; top: 0; width: 972px; height: 702px; transform-origin: 0 0; pointer-events: none }
+.bdy-plane svg { display: block }
+#bdyOv { position: absolute; left: 0; top: 0; pointer-events: none }
+#bdy-game #bdyHistory { list-style: none; padding-left: 0; font-size: 12px; margin-top: 8px; max-height: 180px; overflow: auto; }
+#bdy-game #bdyHistory li { font-size: 12px !important; margin: 4px 0; }
+.bdy-sw { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 6px; vertical-align: -3px; -webkit-mask: var(--paw) center / contain no-repeat; mask: var(--paw) center / contain no-repeat }
+.bdy-sw.p1 { background: #1f63c9 } .bdy-sw.p2 { background: #e0a33a }
+.bdy-fleet { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 2px 0 8px 2px }
+.bdy-mini { background: #1f63c9; border-radius: 3px } .bdy-mini.dead { opacity: .5 }
+.bdy-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 }
+.bdy-tools .action { padding: 6px 10px; font-size: 13px }
+.bt-phone #entry-bdy { display: none; }
+html.bt-tab .bdy-link, html.bt-tab #bdyInstrHead { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+html.bt-tab #bdyChatIn { font-size: 16px; }
+html.bt-tab .bdy-link { font-size: 15px; display: inline-block; padding: 10px 8px; }
+html.bt-tab .bdy-tools .action { padding: 10px 14px; font-size: 15px }
+@media (orientation: landscape) {
+  html.bt-tab #bdy-game .status-panel, html.bt-tab #bdy-game .instr-panel { flex: 0 0 auto; }
+  html.bt-tab #bdy-game .instr-panel:not(.collapsed) { flex: 1 1 0; }
+  html.bt-tab #bdy-game .panel h3 { font-size: 14px; padding: 9px 10px; }
+  html.bt-tab #bdy-game .panel-body, html.bt-tab #bdy-game .placement, html.bt-tab #bdy-game .status { font-size: 14px; line-height: 1.4; }
+}
+@media (orientation: portrait) {
+  html.bt-tab #bdy-game { display: block; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; --bdy-w: calc(100vw - 16px); }
+  html.bt-tab #bdy-game .stage { display: grid; width: 100%; height: auto; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; padding: 8px 8px 24px; box-sizing: border-box; }
+  html.bt-tab #bdy-game .bdy-case { grid-column: 1 / 3; grid-row: 1; }
+  html.bt-tab #bdy-game .left-col, html.bt-tab #bdy-game .right-col { display: flex; width: auto; height: auto; max-height: none; justify-self: stretch; align-self: start; grid-row: 2; }
+  html.bt-tab #bdy-game .left-col { grid-column: 1; }
+  html.bt-tab #bdy-game .right-col { grid-column: 2; }
+  html.bt-tab #bdy-game .status-panel, html.bt-tab #bdy-game .score-panel, html.bt-tab #bdy-game .instr-panel { flex: 0 0 auto; }
+  html.bt-tab #bdy-game .talk-panel { flex: 0 0 auto; min-height: 220px; }
+  html.bt-tab #bdy-game .panel h3 { font-size: 15px; padding: 10px 12px; }
+  html.bt-tab #bdy-game .panel-body { font-size: 15px; }
+  html.bt-tab #bdy-game .placement, html.bt-tab #bdy-game .status { font-size: 15px; line-height: 1.4; }
+  html.bt-tab #bdy-game #bdyChatLog { min-height: 110px; max-height: 240px; }
+  html.bt-tab #bdy-game #bdyHistory { max-height: 180px; overflow: auto; }
+}
+
 /* ===== tablet: Othello (every rule is under html.bt-tab; landscape keeps the desktop layout, which suits it) ===== */
 html.bt-tab .oth-cell, html.bt-tab .oth-link, html.bt-tab #othInstrHead { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 html.bt-tab #othChatIn { font-size: 16px; }   /* 16px keeps iPadOS from zooming the page when the field is focused */
@@ -1470,7 +1526,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
         <div id="entry-boxes">
           <section class="entry-box"><h2>Underway-Games</h2><div id="underway-games" class="entry-games"><div class="entry-empty">Loading games...</div></div></section>
           <section class="entry-box" id="pending-box"><h2>Pending-Games</h2><div id="pending-games" class="entry-games"><div class="entry-empty">Loading games...</div></div><a href="#" id="join-link" class="join-link">Join with link</a></section>
-          <section class="entry-box"><h2>Start-a-Game</h2><div class="entry-list"><button class="entry-choice" id="entry-wordage">Wordage</button><button class="entry-choice" id="entry-cribbage">Cribbage</button><button class="entry-choice" id="entry-othello">Othello</button><button class="entry-choice" id="entry-fourbear">fourBear</button><button class="entry-choice" id="entry-chk">中国人 Checkers</button><button class="entry-choice" id="entry-chq">Checkers</button><button class="entry-choice" id="entry-groupwords">groupWords</button></div></section>
+          <section class="entry-box"><h2>Start-a-Game</h2><div class="entry-list"><button class="entry-choice" id="entry-wordage">Wordage</button><button class="entry-choice" id="entry-cribbage">Cribbage</button><button class="entry-choice" id="entry-othello">Othello</button><button class="entry-choice" id="entry-fourbear">fourBear</button><button class="entry-choice" id="entry-chk">中国人 Checkers</button><button class="entry-choice" id="entry-chq">Checkers</button><button class="entry-choice" id="entry-bdy">buddyBear</button><button class="entry-choice" id="entry-groupwords">groupWords</button></div></section>
           <section class="entry-box"><h2>Played-Games</h2><div id="played-games" class="entry-games"><div class="entry-empty">Loading games...</div></div></section>
         </div>
         <div id="entry-backup"><a href="#" id="backup-export">Back up my games</a> &middot; <a href="#" id="backup-import">Restore from backup</a><input type="file" id="backup-file" accept="application/json,.json" hidden><div id="backup-note"></div></div>
@@ -1625,6 +1681,84 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
         <div class="panel-body talk-body">
           <div style="display:flex;gap:6px;margin-bottom:6px"><input id="chqChatIn" placeholder="Message..." maxlength="200" autocomplete="off" style="flex:1;min-width:0;border:1px solid #b7bcad;border-radius:8px;padding:8px"><button id="chqChatSend" class="action alt" style="padding:8px 10px">Send</button></div>
           <div id="chqChatLog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="bdy-game" hidden>
+  <button class="foyer-link" id="bdyFoyerBtn" type="button">&lsaquo; Foyer</button>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="bdyCyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+<linearGradient id="bdySal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55707f"/><stop offset=".28" stop-color="#8ea3ae"/><stop offset=".46" stop-color="#f29a82"/><stop offset=".78" stop-color="#f6b5a2"/><stop offset="1" stop-color="#fde4da"/></linearGradient><radialGradient id="bdyHole" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#0b2f6c"/><stop offset="1" stop-color="#1a54ad"/></radialGradient><g id="bdyA0">
+ <path d="M20 26 V470 C20 492 80 492 80 470 V26 Z" fill="#8a5a2b"/>
+ <path d="M20 26 V470 C20 492 80 492 80 470 V26 Z" fill="url(#bdyCyl)"/>
+ <g stroke="#5a3715" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M34 40 C30 120 38 200 33 300 S36 420 32 476"/><path d="M50 36 C54 110 46 220 52 320 S48 430 51 488"/><path d="M67 40 C71 130 63 230 68 330 S66 430 69 474"/></g>
+ <ellipse cx="50" cy="26" rx="30" ry="12" fill="#e7c48c" stroke="#5a3715" stroke-width="2.4"/>
+ <ellipse cx="50" cy="26" rx="21" ry="8" fill="none" stroke="#b98d55" stroke-width="2"/><ellipse cx="50" cy="26" rx="12" ry="4.5" fill="none" stroke="#b98d55" stroke-width="2"/><circle cx="50" cy="26" r="1.8" fill="#8a5a2b"/>
+ <path d="M20 250 C6 246 4 266 20 270 Z" fill="#7a4d22" stroke="#5a3715" stroke-width="2"/><ellipse cx="9" cy="258" rx="3.6" ry="7" fill="#e7c48c" stroke="#5a3715" stroke-width="1.6"/>
+ <ellipse cx="62" cy="390" rx="7" ry="11" fill="#4d2f12"/>
+ <path d="M22 452 C30 440 44 448 40 460 C34 470 22 466 22 452Z M66 470 C72 458 80 462 79 472 C76 480 66 480 66 470Z" fill="#5d9a3c"/>
+</g><g id="bdyA1"><g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M340 48 L392 20 Q384 50 392 82 L340 56 Z" fill="#d9795f" stroke="#7b3b2b" stroke-width="2"/>
+ <path d="M346 50 L386 30 M346 52 L388 52 M346 54 L386 74" stroke="#b9553d" stroke-width="1.4" fill="none"/>
+ <path d="M168 26 L192 6 Q206 8 220 28 Z" fill="#c9694f" stroke="#7b3b2b" stroke-width="2"/>
+ <path d="M248 80 L262 94 L288 78 Z" fill="#d9795f" stroke="#7b3b2b" stroke-width="2"/>
+ <path d="M296 70 L316 84 L330 62 Z" fill="#d9795f" stroke="#7b3b2b" stroke-width="2"/>
+ <path d="M8 55 C34 28 110 20 200 25 C262 29 310 42 342 48 L342 56 C304 67 252 81 190 81 C110 83 38 78 8 55 Z" fill="url(#bdySal)" stroke="#7b3b2b" stroke-width="2.2"/>
+ <path d="M8 55 C12 62 20 66 30 66" fill="none" stroke="#7b3b2b" stroke-width="2"/>
+ <path d="M10 56 L34 60" stroke="#7b3b2b" stroke-width="2" fill="none"/>
+ <path d="M70 34 C80 48 80 64 70 76" stroke="#8b4a38" stroke-width="2.2" fill="none"/>
+ <ellipse cx="96" cy="68" rx="18" ry="7" transform="rotate(22 96 68)" fill="#d9795f" stroke="#7b3b2b" stroke-width="1.8"/>
+ <circle cx="40" cy="45" r="6" fill="#f6efc6" stroke="#4a2417" stroke-width="1.6"/><circle cx="41" cy="45" r="3" fill="#111"/>
+ <g fill="#3d4f5a" opacity=".75"><circle cx="110" cy="33" r="2.2"/><circle cx="132" cy="31" r="2.4"/><circle cx="154" cy="31" r="2"/><circle cx="178" cy="33" r="2.4"/><circle cx="204" cy="35" r="2.2"/><circle cx="230" cy="37" r="2"/><circle cx="258" cy="40" r="2.2"/><circle cx="286" cy="44" r="2"/><circle cx="120" cy="42" r="1.8"/><circle cx="166" cy="42" r="1.8"/><circle cx="216" cy="46" r="1.8"/><circle cx="270" cy="50" r="1.8"/></g>
+ <path d="M80 54 C150 50 250 56 336 52" stroke="#fff" stroke-width="1.6" opacity=".5" fill="none"/>
+</g></g><g id="bdyA2">
+ <path d="M34 90 H66 L70 276 C78 286 84 292 90 294 H10 C16 292 22 286 30 276 Z" fill="#b98652"/>
+ <path d="M34 90 H66 L70 276 C78 286 84 292 90 294 H10 C16 292 22 286 30 276 Z" fill="url(#bdyCyl)"/>
+ <g stroke="#7a5128" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M42 98 C40 160 44 220 41 270"/><path d="M58 98 C60 160 56 220 59 270"/></g>
+ <g fill="#3f8f3a" stroke="#27632a" stroke-width="2.4"><circle cx="50" cy="46" r="31"/><circle cx="26" cy="64" r="22"/><circle cx="74" cy="64" r="22"/><circle cx="50" cy="26" r="20"/></g>
+ <g fill="#5fb455" opacity=".7"><circle cx="40" cy="38" r="8"/><circle cx="64" cy="56" r="7"/><circle cx="26" cy="58" r="6"/></g>
+ <!-- bear from behind, climbing -->
+ <g fill="#3d2616">
+  <ellipse cx="50" cy="190" rx="22" ry="34"/>
+  <ellipse cx="30" cy="154" rx="9" ry="17" transform="rotate(-22 30 154)"/><ellipse cx="70" cy="154" rx="9" ry="17" transform="rotate(22 70 154)"/>
+  <ellipse cx="34" cy="232" rx="10" ry="18" transform="rotate(14 34 232)"/><ellipse cx="66" cy="232" rx="10" ry="18" transform="rotate(-14 66 232)"/>
+  <circle cx="50" cy="146" r="16"/><circle cx="38" cy="132" r="6.5"/><circle cx="62" cy="132" r="6.5"/>
+ </g>
+ <circle cx="38" cy="132" r="3" fill="#9a6a44"/><circle cx="62" cy="132" r="3" fill="#9a6a44"/>
+ <circle cx="50" cy="214" r="5" fill="#2a190d"/>
+</g><g id="bdyA3"><path d="M4 20 C30 6 70 6 98 18" stroke="#6b4a22" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M80 12 C88 -2 100 2 96 12 C92 20 84 18 80 12Z" fill="#4c9a3f" stroke="#2d6a2b" stroke-width="1.6"/><path d="M50 14 V40 M50 118 V126 M50 204 V212" stroke="#6b4a22" stroke-width="3.5" stroke-linecap="round"/><path d="M50 40 C62 44 85 66 83 92 C81 112 68 118 50 118 C32 118 19 112 17 92 C15 66 38 44 50 40 Z" fill="#d4a950" stroke="#6b4a1c" stroke-width="2.8" stroke-linejoin="round"/><path d="M50 40 C62 44 85 66 83 92 C81 112 68 118 50 118 C32 118 19 112 17 92 C15 66 38 44 50 40 Z" fill="url(#bdyCyl)" opacity=".5"/><g stroke="#8a6624" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M33 54 Q50 62 67 54"/><path d="M24 70 Q50 80 76 70"/><path d="M19 88 Q50 100 81 88"/><path d="M24 104 Q50 115 76 104"/></g><ellipse cx="50" cy="86" rx="10" ry="12" fill="#2b1a08" stroke="#6b4a1c" stroke-width="2"/><path d="M50 126 C62 130 85 152 83 178 C81 198 68 204 50 204 C32 204 19 198 17 178 C15 152 38 130 50 126 Z" fill="#d4a950" stroke="#6b4a1c" stroke-width="2.8" stroke-linejoin="round"/><path d="M50 126 C62 130 85 152 83 178 C81 198 68 204 50 204 C32 204 19 198 17 178 C15 152 38 130 50 126 Z" fill="url(#bdyCyl)" opacity=".5"/><g stroke="#8a6624" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M33 140 Q50 148 67 140"/><path d="M24 156 Q50 166 76 156"/><path d="M19 174 Q50 186 81 174"/><path d="M24 190 Q50 201 76 190"/></g><ellipse cx="50" cy="172" rx="10" ry="12" fill="#2b1a08" stroke="#6b4a1c" stroke-width="2"/><path d="M50 212 C62 216 85 238 83 264 C81 284 68 290 50 290 C32 290 19 284 17 264 C15 238 38 216 50 212 Z" fill="#d4a950" stroke="#6b4a1c" stroke-width="2.8" stroke-linejoin="round"/><path d="M50 212 C62 216 85 238 83 264 C81 284 68 290 50 290 C32 290 19 284 17 264 C15 238 38 216 50 212 Z" fill="url(#bdyCyl)" opacity=".5"/><g stroke="#8a6624" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M33 226 Q50 234 67 226"/><path d="M24 242 Q50 252 76 242"/><path d="M19 260 Q50 272 81 260"/><path d="M24 276 Q50 287 76 276"/></g><ellipse cx="50" cy="258" rx="10" ry="12" fill="#2b1a08" stroke="#6b4a1c" stroke-width="2"/><g transform="translate(76 100) rotate(-25)"><ellipse cx="0" cy="0" rx="8" ry="5.5" fill="#f5c31e" stroke="#222" stroke-width="1.6"/><path d="M-2.5 -5 v10 M2.5 -5 v10" stroke="#222" stroke-width="1.8"/><ellipse cx="-1" cy="-7" rx="4" ry="2.6" fill="#fff" opacity=".9" stroke="#8a97a3" stroke-width=".8"/></g><g transform="translate(24 186) rotate(20)"><ellipse cx="0" cy="0" rx="8" ry="5.5" fill="#f5c31e" stroke="#222" stroke-width="1.6"/><path d="M-2.5 -5 v10 M2.5 -5 v10" stroke="#222" stroke-width="1.8"/><ellipse cx="-1" cy="-7" rx="4" ry="2.6" fill="#fff" opacity=".9" stroke="#8a97a3" stroke-width=".8"/></g><g transform="translate(72 258) rotate(-10)"><ellipse cx="0" cy="0" rx="8" ry="5.5" fill="#f5c31e" stroke="#222" stroke-width="1.6"/><path d="M-2.5 -5 v10 M2.5 -5 v10" stroke="#222" stroke-width="1.8"/><ellipse cx="-1" cy="-7" rx="4" ry="2.6" fill="#fff" opacity=".9" stroke="#8a97a3" stroke-width=".8"/></g></g><g id="bdyA4"><image href="data:image/webp;base64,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" x="2" y="-2" width="96" height="204" preserveAspectRatio="xMidYMid meet"/></g></defs></svg><div class="stage">
+    <div class="left-col">
+      <div class="panel status-panel">
+        <h3>Play Status</h3>
+        <div class="panel-body gameplay-box">
+          <div class="placement" id="bdyPlacement"></div>
+          <div class="status" id="bdyStatus"></div>
+          <div class="bdy-tools"><button type="button" class="action alt" id="bdyRotBtn" hidden>Rotate</button><button type="button" class="action alt" id="bdyShufBtn" hidden>Shuffle</button><button type="button" class="action" id="bdyReadyBtn" hidden>Ready</button><button type="button" class="action" id="bdyFireBtn" hidden>Fire</button></div>
+          <div><a href="#" class="bdy-link" id="bdySeatLink">Copy my seat link</a></div>
+        </div>
+      </div>
+      <div class="panel instr-panel" id="bdyInstrPanel">
+        <h3 id="bdyInstrHead" role="button" tabindex="0" aria-expanded="true">Gameplay Instructions</h3>
+        <div class="panel-body">
+          <p>Each player hides a fleet of five bear-country pieces in their own waters, the lower grid: the Fallen Log (5 squares), Salmon (4), Climbing Bear (3), Hanging Hives (3) and Bear Hug (2).<br><br>&bull; Placing: choose a piece from the list on the lid, or on your grid, then click a square to put it there, or drag it. Rotate (or the R key, or a right-click) turns it, Shuffle rearranges the whole fleet, Ready locks it in. Pieces may touch but not overlap.<br>&bull; Firing: the player who placed seat one fires first, then you alternate, one shot each turn, hit or miss. Click a square on the target grid (the lid) to aim, then click it again or press Fire. A red peg is a hit and a white peg a miss.<br>&bull; A piece is sunk when every one of its squares has been hit, and you are told which it was.<br>&bull; Sink all five of your opponent's pieces first to win.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bdy-case" id="bdyCase"><div id="bdyStage"><div class="bdy-plane" id="bdyLid"></div><div class="bdy-plane" id="bdyBase"></div><svg id="bdyOv" xmlns="http://www.w3.org/2000/svg" width="908" height="996" viewBox="0 0 908 996"></svg></div></div>
+    <div class="right-col">
+      <div class="panel score-panel">
+        <h3>Players</h3>
+        <div class="panel-body">
+          <div class="scores" id="bdyScores"></div>
+          <ul class="history" id="bdyHistory"></ul>
+        </div>
+      </div>
+      <div class="panel talk-panel">
+        <h3>Convo-Ursidae</h3>
+        <div class="panel-body talk-body">
+          <div style="display:flex;gap:6px;margin-bottom:6px"><input id="bdyChatIn" placeholder="Message..." maxlength="200" autocomplete="off" style="flex:1;min-width:0;border:1px solid #b7bcad;border-radius:8px;padding:8px"><button id="bdyChatSend" class="action alt" style="padding:8px 10px">Send</button></div>
+          <div id="bdyChatLog"></div>
         </div>
       </div>
     </div>
@@ -2073,6 +2207,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       if (ck && !ck.hidden && chkState && chkState.id) return { id: chkState.id, name: chkState.players[chkSeat()].name };
       let cq = document.getElementById('chq-game');
       if (cq && !cq.hidden && chqState && chqState.id) return { id: chqState.id, name: chqState.players[chqSeat()].name };
+      let bq = document.getElementById('bdy-game');
+      if (bq && !bq.hidden && bdyState && bdyState.id) return { id: bdyState.id, name: bdyState.players[bdySeat()].name };
       if (state && state.id) return { id: state.id, name: state.players[getLocalIdx()].name };
     } catch (e) { }
     return null;
@@ -2082,13 +2218,13 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function lockGate() {
     if (gateLocked || !gateArmed()) return;
     gateLocked = true;
-    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('fourbear-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('chk-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('chq-game'); if (cgl) cgl.style.visibility = 'hidden'; } catch (e) { }  // the Cribbage board sits above the splash, so hide it while locked
+    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('fourbear-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('chk-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('chq-game'); if (cgl) cgl.style.visibility = 'hidden'; cgl = document.getElementById('bdy-game'); if (cgl) cgl.style.visibility = 'hidden'; } catch (e) { }  // the Cribbage board sits above the splash, so hide it while locked
     $('unlock-name').textContent = gateName(); $('unlock-pass').value = ''; $('unlock-error').textContent = '';
     $('box-register').hidden = true; $('box-start').hidden = true; $('bt-headsup').hidden = true; $('box-unlock').hidden = false; $('setup').hidden = false;
     setTimeout(function () { try { $('unlock-pass').focus(); } catch (e) { } }, 30);
   }
   function unlockGate() {
-    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('fourbear-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('chk-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('chq-game'); if (cgl) cgl.style.visibility = ''; } catch (e) { }
+    try { let cgl = document.getElementById('cribbage-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('othello-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('fourbear-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('chk-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('chq-game'); if (cgl) cgl.style.visibility = ''; cgl = document.getElementById('bdy-game'); if (cgl) cgl.style.visibility = ''; } catch (e) { }
     gateLocked = false; gateLeft = false; $('box-unlock').hidden = true; $('setup').hidden = true; $('unlock-pass').value = '';
     setTimeout(function () { try { $('wordInput').focus(); } catch (e) { } }, 0);
   }
@@ -3699,7 +3835,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     } catch (e) { return false; }
   }
   // ---- right-click (long-press on touch) on a game in Underway- or Pending-Games: copy its invite link or its game link ----
-  function btGameKind(g) { return g.kind === 'checkers' ? 'checkers' : g.kind === 'chinesecheckers' ? 'chinesecheckers' : g.kind === 'fourbear' ? 'fourbear' : g.kind === 'othello' ? 'othello' : (g.phase !== undefined ? 'cribbage' : ''); }
+  function btGameKind(g) { return g.kind === 'buddybear' ? 'buddybear' : g.kind === 'checkers' ? 'checkers' : g.kind === 'chinesecheckers' ? 'chinesecheckers' : g.kind === 'fourbear' ? 'fourbear' : g.kind === 'othello' ? 'othello' : (g.phase !== undefined ? 'cribbage' : ''); }
   function btCopyText(t) {
     return new Promise(function (ok) {
       function fb() { try { let a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;left:-999px;top:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); ok(true); } catch (e) { try { prompt('Copy:', t); } catch (x) { } ok(false); } }
@@ -3767,7 +3903,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       await enterGameDirect(cloneRacks(g), b.seat); return '';
     }
   });
-  async function openPendingInvite(inv) { if (!inv || !inv.id) return; rememberPendingInvite(inv); if (inv.kind === 'othello') postRegisterTarget = 'othello'; if (inv.kind === 'fourbear') postRegisterTarget = 'fourbear'; if (inv.kind === 'chinesecheckers') postRegisterTarget = 'chinesecheckers'; if (inv.kind === 'checkers') postRegisterTarget = 'checkers'; try { let owner = getOwner(); if (!owner) { let url = new URL(location.href); url.searchParams.set('invite', inv.id); history.replaceState(null, '', url.pathname + url.search + url.hash); hideEntryPage(); $('setup').hidden = false; renderBoxes(); return; } currentInvite = inv; hideEntryPage(); if (!(await (inv.kind === 'checkers' ? chqJoinViaInvite(inv, owner) : inv.kind === 'chinesecheckers' ? chkJoinViaInvite(inv, owner) : inv.kind === 'fourbear' ? fbJoinViaInvite(inv, owner) : inv.kind === 'othello' ? othJoinViaInvite(inv, owner) : joinViaInvite(inv, owner)))) showEntryPage(); } catch (e) { } }
+  async function openPendingInvite(inv) { if (!inv || !inv.id) return; rememberPendingInvite(inv); if (inv.kind === 'othello') postRegisterTarget = 'othello'; if (inv.kind === 'fourbear') postRegisterTarget = 'fourbear'; if (inv.kind === 'chinesecheckers') postRegisterTarget = 'chinesecheckers'; if (inv.kind === 'checkers') postRegisterTarget = 'checkers'; if (inv.kind === 'buddybear') postRegisterTarget = 'buddybear'; try { let owner = getOwner(); if (!owner) { let url = new URL(location.href); url.searchParams.set('invite', inv.id); history.replaceState(null, '', url.pathname + url.search + url.hash); hideEntryPage(); $('setup').hidden = false; renderBoxes(); return; } currentInvite = inv; hideEntryPage(); if (!(await (inv.kind === 'buddybear' ? bdyJoinViaInvite(inv, owner) : inv.kind === 'checkers' ? chqJoinViaInvite(inv, owner) : inv.kind === 'chinesecheckers' ? chkJoinViaInvite(inv, owner) : inv.kind === 'fourbear' ? fbJoinViaInvite(inv, owner) : inv.kind === 'othello' ? othJoinViaInvite(inv, owner) : joinViaInvite(inv, owner)))) showEntryPage(); } catch (e) { } }
   // Underway list: one line with the other player's name, then each game with that player on its own indented line, pointed to by an arrow.
   // Several of the same game with the same player are numbered.
   // The Foyer lists: games grouped under an opponent (or group) row with an arrow; each game has an x that hides it from the list (Undo brings it back).
@@ -3808,11 +3944,11 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function undoRemoved() { if (lastRemoved) { setHiddenGame(lastRemoved.it.id, false); if (lastRemoved.it.game === 'groupWords') gwLeaveUnmark(lastRemoved.it.id); paintEntryGames(lastRemoved.L); lastRemoved = null; } closeRemoved(); }
   function cribOpenFromFoyer(g, seat) { cribEnterGame(g, seat); try { lockGate(); } catch (e) { } }
   async function populateEntryGames() { updateBackupVisibility(); let unjoined = []; try { if (getOwner()) { await btPullInbox(); if (window.btInboxPushReg) window.btInboxPushReg(); } } catch (e) { } let owner = getOwner(), underwayEl = $('underway-games'), pendingEl = $('pending-games'), playedEl = $('played-games'); if (!underwayEl || !pendingEl) return; underwayEl.innerHTML = ''; pendingEl.innerHTML = ''; if (!owner) { underwayEl.innerHTML = '<div class="entry-empty">No underway games.</div>'; if (playedEl) playedEl.innerHTML = '<div class="entry-empty">No played games.</div>'; } else { let ids = getAllGameIds(), items = [], played = [];
-      for (let i = 0; i < ids.length; i++) { try { let g = await loadGame(ids[i]); if (!g || !g.players) continue; let my = g.players.findIndex(p => (p.name || '').toLowerCase() === owner.toLowerCase()); if (my < 0) continue; let fb4 = g.kind === 'fourbear', ck4 = g.kind === 'chinesecheckers', cq = g.kind === 'checkers', oth = g.kind === 'othello', crib = !oth && !fb4 && !ck4 && !cq && g.phase !== undefined, done = crib ? g.phase === 'done' : !!g.over; let oname = g.players[1 - my]?.name || 'Opponent'; (done ? played : (my === 0 && /^opponent$/i.test(oname) ? unjoined : items)).push({ lk: { g: g, my: my }, done: done, id: g.id, who: oname, game: cq ? 'Checkers' : ck4 ? '中国人 Checkers' : fb4 ? 'fourBear' : oth ? 'Othello' : (crib ? 'Cribbage' : 'Wordage'), open: cq ? (() => chqOpenFromFoyer(g, my)) : ck4 ? (() => chkOpenFromFoyer(g, my)) : fb4 ? (() => fbOpenFromFoyer(g, my)) : oth ? (() => othOpenFromFoyer(g, my)) : (crib ? (() => cribOpenFromFoyer(g, my)) : (() => enterGameDirect(g, my))) }); } catch (e) { } }
+      for (let i = 0; i < ids.length; i++) { try { let g = await loadGame(ids[i]); if (!g || !g.players) continue; let my = g.players.findIndex(p => (p.name || '').toLowerCase() === owner.toLowerCase()); if (my < 0) continue; let fb4 = g.kind === 'fourbear', ck4 = g.kind === 'chinesecheckers', cq = g.kind === 'checkers', bq = g.kind === 'buddybear', oth = g.kind === 'othello', crib = !oth && !fb4 && !ck4 && !cq && !bq && g.phase !== undefined, done = crib ? g.phase === 'done' : !!g.over; let oname = g.players[1 - my]?.name || 'Opponent'; (done ? played : (my === 0 && /^opponent$/i.test(oname) ? unjoined : items)).push({ lk: { g: g, my: my }, done: done, id: g.id, who: oname, game: bq ? 'buddyBear' : cq ? 'Checkers' : ck4 ? '中国人 Checkers' : fb4 ? 'fourBear' : oth ? 'Othello' : (crib ? 'Cribbage' : 'Wordage'), open: bq ? (() => bdyOpenFromFoyer(g, my)) : cq ? (() => chqOpenFromFoyer(g, my)) : ck4 ? (() => chkOpenFromFoyer(g, my)) : fb4 ? (() => fbOpenFromFoyer(g, my)) : oth ? (() => othOpenFromFoyer(g, my)) : (crib ? (() => cribOpenFromFoyer(g, my)) : (() => enterGameDirect(g, my))) }); } catch (e) { } }
       try { let gk = gwKeys(); for (const gid of Object.keys(gk)) { let seats = gwSeatsOf(gid), sk = Object.keys(seats); if (!sk.length) continue; let mine = sk.find(n => (seats[n].name || '').toLowerCase() === owner.toLowerCase()); if (mine == null) continue; let r = await gwApi('GET', 'status', null, gid, seats[mine].token); if (r.s === 404) { gwPrune(gid); continue; } if (r.s !== 200 || !r.j || !r.j.seats) continue; let others = r.j.seats.filter(x => String(x.n) !== String(mine) && x.name).map(x => x.name); items.push({ id: gid, who: r.j.title || 'Group', game: 'groupWords', open: (() => gwUse(gid, mine, seats[mine].token)) }); } } catch (e) { }
       try { items.concat(played).forEach(function (x) { if (x.game !== 'groupWords') addOpponent(x.who); }); } catch (e) { }
       renderEntryGames(underwayEl, items); if (playedEl) renderEntryGames(playedEl, played, { empty: 'No played games.' }); }
-    let pids = getPendingInviteIds(); { let pitems = []; for (let i = 0; i < pids.length; i++) { try { let inv = await loadInvite(pids[i]); if (!inv) { forgetPendingInvite(pids[i]); continue; } try { addOpponent(inv.invitedBy); } catch (e) { } pitems.push({ id: inv.id, who: inv.invitedBy || 'Opponent', game: inv.kind === 'checkers' ? 'Checkers' : inv.kind === 'chinesecheckers' ? '中国人 Checkers' : inv.kind === 'fourbear' ? 'fourBear' : inv.kind === 'othello' ? 'Othello' : (inv.kind === 'cribbage' ? 'Cribbage' : 'Wordage'), open: (function (v) { return function () { openPendingInvite(v); }; })(inv), inv: inv }); } catch (e) { } } pitems = pitems.concat(unjoined); renderEntryGames(pendingEl, pitems, { empty: 'No pending games.', expanded: true }); }
+    let pids = getPendingInviteIds(); { let pitems = []; for (let i = 0; i < pids.length; i++) { try { let inv = await loadInvite(pids[i]); if (!inv) { forgetPendingInvite(pids[i]); continue; } try { addOpponent(inv.invitedBy); } catch (e) { } pitems.push({ id: inv.id, who: inv.invitedBy || 'Opponent', game: inv.kind === 'buddybear' ? 'buddyBear' : inv.kind === 'checkers' ? 'Checkers' : inv.kind === 'chinesecheckers' ? '中国人 Checkers' : inv.kind === 'fourbear' ? 'fourBear' : inv.kind === 'othello' ? 'Othello' : (inv.kind === 'cribbage' ? 'Cribbage' : 'Wordage'), open: (function (v) { return function () { openPendingInvite(v); }; })(inv), inv: inv }); } catch (e) { } } pitems = pitems.concat(unjoined); renderEntryGames(pendingEl, pitems, { empty: 'No pending games.', expanded: true }); }
   }
   function initEntryPaws() { let canvas = $('entry-paws'); if (!canvas) return; if (canvas.dataset.ready) { if (canvas._start) canvas._start(); return; } canvas.dataset.ready = '1'; let ctx = canvas.getContext('2d'); const colors = ['#c94a3c','#e68a82','#2e8aa8','#86c2cc']; const pad = new Path2D('M 20 56 C 20 46 35 42 50 42 C 65 42 80 46 80 56 C 84 70 78 86 50 92 C 22 86 16 70 20 56 Z'); const toes = [[23,28,14],[50,15,16],[77,28,14]]; let W=0,H=0; const walkers = Array.from({length:61}, () => ({nx:Math.random(),ny:Math.random(),ang:Math.random()*Math.PI*2,speed:.4+Math.random()*.9,color:colors[Math.floor(Math.random()*colors.length)]})); function resize(){let dpr=window.devicePixelRatio||1;if(!canvas.clientWidth||!canvas.clientHeight)return;W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)} function drawPaw(w){let k=Math.min(W,H)/15*.6/100;ctx.save();ctx.translate(w.nx*W,w.ny*H);ctx.rotate(w.ang+Math.PI/2);ctx.scale(k,k);ctx.translate(-50,-50);ctx.fillStyle=w.color;toes.forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()});ctx.fill(pad);ctx.restore()} let last=performance.now(); function tick(now){ctx.globalAlpha=.85;let dt=Math.min((now-last)/1000,.05);last=now;ctx.clearRect(0,0,W,H);walkers.forEach(w=>{w.ang+=(Math.random()-.5)*.15*(dt*60);let x=w.nx*W+Math.cos(w.ang)*w.speed*Math.min(W,H)/15*dt;let y=w.ny*H+Math.sin(w.ang)*w.speed*Math.min(W,H)/15*dt;let m=Math.min(W,H)*.01;if(x<m||x>W-m){w.ang=Math.PI-w.ang;x=Math.min(W-m,Math.max(m,x))}if(y<m||y>H-m){w.ang=-w.ang;y=Math.min(H-m,Math.max(m,y))}w.nx=x/W;w.ny=y/H;drawPaw(w)});ctx.globalAlpha=1;if($('entry-home').hidden){running=false;return}requestAnimationFrame(tick)} let running=true; canvas._start=function(){if(running)return;running=true;last=performance.now();requestAnimationFrame(tick)}; new ResizeObserver(resize).observe(canvas);resize();requestAnimationFrame(tick); }
   function $(id) { return document.getElementById(id) }  
@@ -4270,7 +4406,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
       $('box-install').hidden = true; $('box-register').hidden = false;
     } catch (e) { try { $('box-install').hidden = true; } catch (e2) { } }
   }
-  async function handleRegister() { let uEl = $('reg-user'), pEl = $('reg-pass'), p2El = $('reg-pass2'), errEl = $('reg-error'); let u = uEl ? uEl.value.trim() : '', p = pEl ? pEl.value : '', p2 = p2El ? p2El.value : ''; if (errEl) errEl.textContent = ''; if (!u || !p) { if (errEl) errEl.textContent = 'Fill username and password'; return; } if (p !== p2) { if (errEl) errEl.textContent = 'Passwords do not match'; return; } let users = []; try { users = JSON.parse(localStorage.getItem("bt_users") || "[]") } catch (e) { users = [] } if (users.some(x => x.toLowerCase() === u.toLowerCase())) { if (errEl) errEl.textContent = 'Username taken'; return; } localStorage.setItem("bt_owner", u); try { localStorage.removeItem("bt_pass_" + u.toLowerCase()); } catch (e) { } try { await storePassword(u, p); mirrorPassword(u); await mkStore(u, p); } catch (e) { } users.push(u); localStorage.setItem("bt_users", JSON.stringify(users)); let inviteParam = null; try { inviteParam = new URLSearchParams(location.search).get("invite"); } catch (e) { } await installGate(inviteParam); if (inviteParam) { if (postRegisterTarget === 'checkers') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await chqJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'chinesecheckers') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await chkJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'fourbear') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await fbJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'othello') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await othJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'cribbage') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await cribJoinViaInvite(inv, u)) return; } } catch (e) { } } else { try { let res = await linkGameViaInvite(inviteParam, u); if (res && res.game) { forgetPendingInvite(inviteParam); currentInvite = res.invite || currentInvite; await enterGameDirect(res.game, 1); return; } } catch (e) { } } } if (pendingGameOnRegister) { let pg = pendingGameOnRegister; pendingGameOnRegister = null; try { let fg = await loadGame(pg.id); if (fg) pg = fg; let mi = (pg.players || []).findIndex(pl => String(pl.name || '').toLowerCase() === u.toLowerCase()); if (mi >= 0) { await enterGameDirect(pg, mi); return; } } catch (e) { } $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); return; } { let G = btByKind(postRegisterTarget); if (G) { G.afterRegister(u); return; } } if (postRegisterTarget === 'cribbage') { showCribbageLanding(); } else if (postRegisterTarget === 'foyer') { $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); } else { renderBoxes(); } }
+  async function handleRegister() { let uEl = $('reg-user'), pEl = $('reg-pass'), p2El = $('reg-pass2'), errEl = $('reg-error'); let u = uEl ? uEl.value.trim() : '', p = pEl ? pEl.value : '', p2 = p2El ? p2El.value : ''; if (errEl) errEl.textContent = ''; if (!u || !p) { if (errEl) errEl.textContent = 'Fill username and password'; return; } if (p !== p2) { if (errEl) errEl.textContent = 'Passwords do not match'; return; } let users = []; try { users = JSON.parse(localStorage.getItem("bt_users") || "[]") } catch (e) { users = [] } if (users.some(x => x.toLowerCase() === u.toLowerCase())) { if (errEl) errEl.textContent = 'Username taken'; return; } localStorage.setItem("bt_owner", u); try { localStorage.removeItem("bt_pass_" + u.toLowerCase()); } catch (e) { } try { await storePassword(u, p); mirrorPassword(u); await mkStore(u, p); } catch (e) { } users.push(u); localStorage.setItem("bt_users", JSON.stringify(users)); let inviteParam = null; try { inviteParam = new URLSearchParams(location.search).get("invite"); } catch (e) { } await installGate(inviteParam); if (inviteParam) { if (postRegisterTarget === 'buddybear') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await bdyJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'checkers') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await chqJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'chinesecheckers') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await chkJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'fourbear') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await fbJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'othello') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await othJoinViaInvite(inv, u)) return; } } catch (e) { } } else if (postRegisterTarget === 'cribbage') { try { let inv = await cribLoadInvite(inviteParam); if (inv) { forgetPendingInvite(inviteParam); currentInvite = inv; if (await cribJoinViaInvite(inv, u)) return; } } catch (e) { } } else { try { let res = await linkGameViaInvite(inviteParam, u); if (res && res.game) { forgetPendingInvite(inviteParam); currentInvite = res.invite || currentInvite; await enterGameDirect(res.game, 1); return; } } catch (e) { } } } if (pendingGameOnRegister) { let pg = pendingGameOnRegister; pendingGameOnRegister = null; try { let fg = await loadGame(pg.id); if (fg) pg = fg; let mi = (pg.players || []).findIndex(pl => String(pl.name || '').toLowerCase() === u.toLowerCase()); if (mi >= 0) { await enterGameDirect(pg, mi); return; } } catch (e) { } $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); return; } { let G = btByKind(postRegisterTarget); if (G) { G.afterRegister(u); return; } } if (postRegisterTarget === 'cribbage') { showCribbageLanding(); } else if (postRegisterTarget === 'foyer') { $('setup').hidden = true; showEntryPage(); initEntryPaws(); await populateEntryGames(); } else { renderBoxes(); } }
   async function handleBegin() { let owner = getOwner(); if (!owner) { renderBoxes(); return; } let opp = ($('nameB') ? $('nameB').value.trim() : ''); let g = fresh(owner, opp || "Opponent"); await saveGameToCF(g, { withSeat1: !!opp }); initBroadcastChannel(g.id); if (!opp) { let iid = randomId(); currentInvite = { id: iid, invitedBy: owner, invitedByOpponents: getOpponents(), gameId: g.id, mode: "game-invite", created: Date.now() }; try { await saveInviteToCF(currentInvite); } catch (e) { } addOpponent(opp); await showHeadsUp(iid, g, true); } else { currentInvite = null; if (opp) addOpponent(opp); await btNotifyOpponent(g, '', 'Wordage', opp); enterGameDirect(g, 0); } }  
   async function handleCreateInvitation() { let owner = getOwner(); if (!owner) { renderBoxes(); return; } let id = randomId(); let placeholder = fresh(owner, "Opponent"); await saveGameToCF(placeholder); initBroadcastChannel(placeholder.id); let inv = { id: id, invitedBy: owner, invitedByOpponents: getOpponents(), gameId: placeholder.id, mode: "unregistered-invite", created: Date.now() }; await saveInviteToCF(inv); currentInvite = inv; await showHeadsUp(id, placeholder, true); }  
   // ===== WORDAGE MODULE: the screen exists only while a Wordage game is open =====
@@ -4447,7 +4583,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     });
   })();
   requestPersistence();
-  $('btn-register').onclick = handleRegister; $('btn-begin').onclick = function () { if (postRegisterTarget === 'checkers') chqHandleBegin(); else if (postRegisterTarget === 'chinesecheckers') chkHandleBegin(); else if (postRegisterTarget === 'fourbear') fbHandleBegin(); else if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); }; $('btn-invite').onclick = function () { if (postRegisterTarget === 'checkers') chqHandleCreateInvitation(); else if (postRegisterTarget === 'chinesecheckers') chkHandleCreateInvitation(); else if (postRegisterTarget === 'fourbear') fbHandleCreateInvitation(); else if (postRegisterTarget === 'othello') othHandleCreateInvitation(); else if (postRegisterTarget === 'cribbage') cribHandleCreateInvitation(); else handleCreateInvitation(); }; $('entry-wordage').onclick = entryWordage; $('entry-cribbage').onclick = entryCribbage; $('entry-othello').onclick = entryOthello; $('entry-fourbear').onclick = entryFourBear; $('entry-chk').onclick = entryChk; $('entry-chq').onclick = entryChq; $('entry-groupwords').onclick = entryGroupWords;
+  $('btn-register').onclick = handleRegister; $('btn-begin').onclick = function () { if (postRegisterTarget === 'buddybear') bdyHandleBegin(); else if (postRegisterTarget === 'checkers') chqHandleBegin(); else if (postRegisterTarget === 'chinesecheckers') chkHandleBegin(); else if (postRegisterTarget === 'fourbear') fbHandleBegin(); else if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); }; $('btn-invite').onclick = function () { if (postRegisterTarget === 'buddybear') bdyHandleCreateInvitation(); else if (postRegisterTarget === 'checkers') chqHandleCreateInvitation(); else if (postRegisterTarget === 'chinesecheckers') chkHandleCreateInvitation(); else if (postRegisterTarget === 'fourbear') fbHandleCreateInvitation(); else if (postRegisterTarget === 'othello') othHandleCreateInvitation(); else if (postRegisterTarget === 'cribbage') cribHandleCreateInvitation(); else handleCreateInvitation(); }; $('entry-wordage').onclick = entryWordage; $('entry-cribbage').onclick = entryCribbage; $('entry-othello').onclick = entryOthello; $('entry-fourbear').onclick = entryFourBear; $('entry-chk').onclick = entryChk; $('entry-chq').onclick = entryChq; $('entry-bdy').onclick = entryBdy; $('entry-groupwords').onclick = entryGroupWords;
   $('crib-discard-btn').onclick = cribConfirmDiscard; $('crib-go-btn').onclick = cribSayGo; $('crib-game-back-btn').onclick = cribBackToFoyer; $('cFoyer').onclick = cribBackToFoyer;
   function showLogin() { wordageRemove(); hideEntryPage(); $('bt-headsup').hidden = true; $('box-register').hidden = true; $('box-start').hidden = true; $('box-unlock').hidden = true; $('box-install').hidden = true; $('box-login').hidden = false; $('setup').hidden = false; $('login-user').value = ''; $('login-pass').value = ''; $('login-error').textContent = ''; setTimeout(function () { try { $('login-user').focus(); } catch (e) { } }, 30); }
   function showRegistration() { postRegisterTarget = 'foyer'; wordageRemove(); hideEntryPage(); $('box-login').hidden = true; $('setup').hidden = false; renderBoxes(); }
@@ -4460,7 +4596,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   $('reg-user').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); handleRegister(); } };  
   $('reg-pass').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); handleRegister(); } };  
   $('reg-pass2').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); handleRegister(); } };  
-  $('nameB').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (postRegisterTarget === 'checkers') chqHandleBegin(); else if (postRegisterTarget === 'chinesecheckers') chkHandleBegin(); else if (postRegisterTarget === 'fourbear') fbHandleBegin(); else if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); } };  
+  $('nameB').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (postRegisterTarget === 'buddybear') bdyHandleBegin(); else if (postRegisterTarget === 'checkers') chqHandleBegin(); else if (postRegisterTarget === 'chinesecheckers') chkHandleBegin(); else if (postRegisterTarget === 'fourbear') fbHandleBegin(); else if (postRegisterTarget === 'othello') othHandleBegin(); else if (postRegisterTarget === 'cribbage') cribHandleBegin(); else handleBegin(); } };  
   $('bt-headsup-copy-msg').onclick = handleHeadsUpCopyMsg; $('bt-headsup-copy-link').onclick = handleHeadsUpCopyLink; $('bt-headsup-continue').onclick = handleHeadsUpContinue;  
   // BEGIN FIX opponent-name  
   setInterval(async () => {  
@@ -5006,7 +5142,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   // A build id is looked into once a minute at most (a header rides on every reply), but a different id is always looked into.
   const btUpdHinted = {};
   function btUpdHint(id, force) { if (!BT_BUILD || !id || id === BT_BUILD) return; let now = Date.now(); if (!force && btUpdHinted[id] && now - btUpdHinted[id] < 60000) return; btUpdHinted[id] = now; btUpdCheck(true); }
-  function btUpdSafe() { try { let e = $('entry-home'), g = $('gw-game'), o = $('othello-game'), f4 = $('fourbear-game'), c5 = $('chk-game'), c6 = $('chq-game'); return !!(e && !e.hidden && (!g || g.hidden) && (!o || o.hidden) && (!f4 || f4.hidden) && (!c5 || c5.hidden) && (!c6 || c6.hidden)); } catch (x) { return false; } }
+  function btUpdSafe() { try { let e = $('entry-home'), g = $('gw-game'), o = $('othello-game'), f4 = $('fourbear-game'), c5 = $('chk-game'), c6 = $('chq-game'), c7 = $('bdy-game'); return !!((!c7 || c7.hidden) && e && !e.hidden && (!g || g.hidden) && (!o || o.hidden) && (!f4 || f4.hidden) && (!c5 || c5.hidden) && (!c6 || c6.hidden)); } catch (x) { return false; } }
   function btUpdTryReload(force) {
     let now = Date.now(), k = 'bt_upd_try';
     try { let m = (sessionStorage.getItem(k) || '').split('|'); if (!force && m[0] === btUpd.target && now - Number(m[1] || 0) < 90000) return false; sessionStorage.setItem(k, btUpd.target + '|' + now); } catch (e) { }
@@ -6479,6 +6615,487 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   $('chqChatSend').onclick = chqChatSend;
   $('chqChatIn').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); chqChatSend(); } };
   // ================= END CHECKERS MODULE =================
+
+  // ================= buddyBear MODULE =================
+  let bdyState = null, bdyFleet = null, bdyDraft = null, bdySel = null, bdyAim = null, bdyHover = null, bdyDrag = null, bdyBusy = false, bdyNote = '', bdyChan = null, bdySeenChat = new Set(), bdyPolling = false, bdyBusyAt = 0;
+  // Game object (public, from GET /games/<id>): { kind:'buddybear', version:1, id, players:[{name},{name}], phase:'place'|'play'|'over', ready:[bool,bool], turn, moveCount,
+  //   shots:[[{c,h,s}],[...]] (shots fired BY each seat: cell 0-99 = row*10+col, hit, and the piece sunk by it or -1), lost:[[piece ids sunk],[..]] (pieces of that seat that are sunk), history:[{by,c,h,s}], over, winner, fleets (only when over) }.
+  // The fleets are secret: the worker keeps them (/bdy/<id>/place, /shoot, /mine); a PUT of this kind of game is refused. Pieces: 0 Fallen Log 5, 1 Salmon 4, 2 Climbing Bear 3, 3 Hanging Hives 3, 4 Bear Hug 2; a fleet entry is {p, x, y, o} (o 1 = running down).
+  function bdySeatOf(g) {
+    if (!g) return 0;
+    let ts = getTabSeat(g.id); if (ts !== null) return ts;
+    if (getSeatToken(g.id, 1) && !getSeatToken(g.id, 0)) return 1;
+    let me = (getOwner() || '').toLowerCase(), i = (g.players || []).findIndex(function (p) { return (p.name || '').toLowerCase() === me; });
+    return i < 0 ? 0 : i;
+  }
+  function bdySeat() { return bdySeatOf(bdyState); }
+  async function bdySave(g, opts) {
+    addGameId(g.id);
+    try {
+      let r = await fetch(API + '/games/' + g.id, { method: 'PUT', headers: seatHeaders(g.id, bdySeatOf(g), { 'Content-Type': 'application/json' }), body: JSON.stringify({ game: g }) });
+      if (r.status === 404) {
+        r = await fetch(API + '/games', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ game: g, withSeat1: !!(opts && opts.withSeat1), k0: (await seatKeyFor(getOwner(), g.id, 0)) || undefined }) });
+        if (r.ok) { let j = await r.json(); setSeatToken(g.id, 0, j.seat0Token); if (j.seat1Token) setSeatToken(g.id, 1, j.seat1Token); }
+      }
+      return r.status;
+    } catch (e) { return 0; }
+  }
+  // ---- the pieces ----
+  const BDY_NAMES = ['Fallen Log', 'Salmon', 'Climbing Bear', 'Hanging Hives', 'Bear Hug'], BDY_LEN = [5, 4, 3, 3, 2], BDY_NATV = [true, false, true, true, true], BDY_COLS = 'ABCDEFGHIJ';
+  const BDY_PEG = {"hit": "<g transform=\"translate(0 0) scale(1.0)\"><ellipse cx=\"0\" cy=\"0.5\" rx=\"8\" ry=\"3.2\" fill=\"#0a2a62\" opacity=\".9\"/>\n <rect x=\"-6\" y=\"-3.2\" width=\"12\" height=\"4.4\" rx=\"1.8\" fill=\"#e0343b\" stroke=\"#6d0d12\" stroke-width=\"1.1\"/>\n <rect x=\"-2.1\" y=\"-32.5\" width=\"4.2\" height=\"30\" rx=\"2.1\" fill=\"#e0343b\" stroke=\"#6d0d12\" stroke-width=\"1.1\"/>\n <path d=\"M6 -24.5 C1.5 -28.5, -6.2 -26.1, -5.6 -21.7 C-5 -17.3, 5 -18.5, 5.6 -14.7 C6.2 -10.7, -1 -9.9, -5.6 -12.5\" fill=\"none\" stroke=\"#6d0d12\" stroke-width=\"5.4\" stroke-linecap=\"round\"/>\n <path d=\"M6 -24.5 C1.5 -28.5, -6.2 -26.1, -5.6 -21.7 C-5 -17.3, 5 -18.5, 5.6 -14.7 C6.2 -10.7, -1 -9.9, -5.6 -12.5\" fill=\"none\" stroke=\"#e0343b\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n <rect x=\"-1.1\" y=\"-31.5\" width=\"1.5\" height=\"27\" rx=\".7\" fill=\"#fff\" opacity=\".5\"/>\n</g>", "miss": "<g transform=\"translate(0 0) scale(1.0)\"><ellipse cx=\"0\" cy=\"0.5\" rx=\"8\" ry=\"3.2\" fill=\"#0a2a62\" opacity=\".9\"/>\n <rect x=\"-6\" y=\"-3.2\" width=\"12\" height=\"4.4\" rx=\"1.8\" fill=\"#fbfbf6\" stroke=\"#7d868d\" stroke-width=\"1.1\"/>\n <rect x=\"-2.1\" y=\"-32.5\" width=\"4.2\" height=\"30\" rx=\"2.1\" fill=\"#fbfbf6\" stroke=\"#7d868d\" stroke-width=\"1.1\"/>\n <path d=\"M6 -24.5 C1.5 -28.5, -6.2 -26.1, -5.6 -21.7 C-5 -17.3, 5 -18.5, 5.6 -14.7 C6.2 -10.7, -1 -9.9, -5.6 -12.5\" fill=\"none\" stroke=\"#7d868d\" stroke-width=\"5.4\" stroke-linecap=\"round\"/>\n <path d=\"M6 -24.5 C1.5 -28.5, -6.2 -26.1, -5.6 -21.7 C-5 -17.3, 5 -18.5, 5.6 -14.7 C6.2 -10.7, -1 -9.9, -5.6 -12.5\" fill=\"none\" stroke=\"#fbfbf6\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n <rect x=\"-1.1\" y=\"-31.5\" width=\"1.5\" height=\"27\" rx=\".7\" fill=\"#fff\" opacity=\".5\"/>\n</g>", "hitLy": "<g transform=\"translate(0 0) scale(1.0)\">\n <rect x=\"-6\" y=\"-3.2\" width=\"12\" height=\"4.4\" rx=\"1.8\" fill=\"#e0343b\" stroke=\"#6d0d12\" stroke-width=\"1.1\"/>\n <rect x=\"-2.1\" y=\"-32.5\" width=\"4.2\" height=\"30\" rx=\"2.1\" fill=\"#e0343b\" stroke=\"#6d0d12\" stroke-width=\"1.1\"/>\n <path d=\"M6 -24.5 C1.5 -28.5, -6.2 -26.1, -5.6 -21.7 C-5 -17.3, 5 -18.5, 5.6 -14.7 C6.2 -10.7, -1 -9.9, -5.6 -12.5\" fill=\"none\" stroke=\"#6d0d12\" stroke-width=\"5.4\" stroke-linecap=\"round\"/>\n <path d=\"M6 -24.5 C1.5 -28.5, -6.2 -26.1, -5.6 -21.7 C-5 -17.3, 5 -18.5, 5.6 -14.7 C6.2 -10.7, -1 -9.9, -5.6 -12.5\" fill=\"none\" stroke=\"#e0343b\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n <rect x=\"-1.1\" y=\"-31.5\" width=\"1.5\" height=\"27\" rx=\".7\" fill=\"#fff\" opacity=\".5\"/>\n</g>", "missLy": "<g transform=\"translate(0 0) scale(1.0)\">\n <rect x=\"-6\" y=\"-3.2\" width=\"12\" height=\"4.4\" rx=\"1.8\" fill=\"#fbfbf6\" stroke=\"#7d868d\" stroke-width=\"1.1\"/>\n <rect x=\"-2.1\" y=\"-32.5\" width=\"4.2\" height=\"30\" rx=\"2.1\" fill=\"#fbfbf6\" stroke=\"#7d868d\" stroke-width=\"1.1\"/>\n <path d=\"M6 -24.5 C1.5 -28.5, -6.2 -26.1, -5.6 -21.7 C-5 -17.3, 5 -18.5, 5.6 -14.7 C6.2 -10.7, -1 -9.9, -5.6 -12.5\" fill=\"none\" stroke=\"#7d868d\" stroke-width=\"5.4\" stroke-linecap=\"round\"/>\n <path d=\"M6 -24.5 C1.5 -28.5, -6.2 -26.1, -5.6 -21.7 C-5 -17.3, 5 -18.5, 5.6 -14.7 C6.2 -10.7, -1 -9.9, -5.6 -12.5\" fill=\"none\" stroke=\"#fbfbf6\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n <rect x=\"-1.1\" y=\"-31.5\" width=\"1.5\" height=\"27\" rx=\".7\" fill=\"#fff\" opacity=\".5\"/>\n</g>"};
+  function bdyCoord(c) { return BDY_COLS[c % 10] + (Math.floor(c / 10) + 1); }
+  function bdyCells(f) { const o = []; for (let i = 0; i < BDY_LEN[f.p]; i++) o.push(f.o ? (f.y + i) * 10 + f.x : f.y * 10 + f.x + i); return o; }
+  function bdyFits(f) { return f.x >= 0 && f.y >= 0 && (f.o ? f.x <= 9 && f.y + BDY_LEN[f.p] <= 10 : f.y <= 9 && f.x + BDY_LEN[f.p] <= 10); }
+  function bdyClash(fl, f) { const used = new Set(); fl.forEach(function (q) { if (q.p !== f.p) bdyCells(q).forEach(function (c) { used.add(c); }); }); return bdyCells(f).some(function (c) { return used.has(c); }); }
+  function bdyRandomFleet() {
+    for (let tries = 0; tries < 200; tries++) {
+      const fl = []; let bad = false;
+      for (let p = 0; p < 5 && !bad; p++) {
+        let ok = false;
+        for (let k = 0; k < 300 && !ok; k++) {
+          const o = Math.random() < 0.5 ? 1 : 0, L = BDY_LEN[p], f = { p: p, o: o, x: Math.floor(Math.random() * (o ? 10 : 11 - L)), y: Math.floor(Math.random() * (o ? 11 - L : 10)) };
+          if (bdyFits(f) && !bdyClash(fl, f)) { fl.push(f); ok = true; }
+        }
+        if (!ok) bad = true;
+      }
+      if (!bad) return fl;
+    }
+    return [0, 1, 2, 3, 4].map(function (p) { return { p: p, o: 0, x: 0, y: p * 2 }; });
+  }
+  function bdyFresh(a, c) { return { kind: 'buddybear', version: 1, id: randomId(), players: [{ name: a }, { name: c }], phase: 'place', ready: [false, false], turn: 0, moveCount: 0, shots: [[], []], lost: [[], []], history: [], over: false, winner: null }; }
+  function bdyPlacing() { const g = bdyState; return !!(g && g.phase === 'place' && !(g.ready && g.ready[bdySeat()])); }
+
+  // ---- the case: a hinged blue box standing open, its lid face-on above and its base lying below (camera 30 degrees up) ----
+  const BDY = (function () {
+    const S = 60, Wc = 16.2, D = 11.7, GX = 1.5, AW = 972, AH = 702, phi = 0, el = 30 * Math.PI / 180, R = 100, T = [Wc / 2, 2.0, 3.0], thick = 0.55, RW = 908, RH = 996;
+    const sub = function (a, b) { return a.map(function (v, i) { return v - b[i]; }); }, dot = function (a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; };
+    const cross = function (a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; };
+    const nrm = function (a) { const l = Math.hypot(a[0], a[1], a[2]); return a.map(function (v) { return v / l; }); };
+    const eye = [T[0], T[1] + R * Math.cos(el), T[2] + R * Math.sin(el)];
+    const fwd = nrm(sub(T, eye)), right = nrm(cross([0, 0, 1], fwd)), up = cross(fwd, right);
+    const raw = function (p) { const d = sub(p, eye), z = dot(d, fwd); return [dot(d, right) / z, -dot(d, up) / z]; };
+    const lidP = function (x, s) { return [x, -s * Math.sin(phi), s * Math.cos(phi)]; };
+    const cs = [[0, 0, 0], [Wc, 0, 0], [Wc, D, 0], [0, D, 0], [0, D, -thick], [Wc, D, -thick], lidP(0, D), lidP(Wc, D)], rr = cs.map(raw);
+    const minx = Math.min.apply(null, rr.map(function (p) { return p[0]; })), maxx = Math.max.apply(null, rr.map(function (p) { return p[0]; })), miny = Math.min.apply(null, rr.map(function (p) { return p[1]; })), maxy = Math.max.apply(null, rr.map(function (p) { return p[1]; }));
+    const k = Math.min(RW / (maxx - minx), RH / (maxy - miny)), ox = (RW - k * (maxx - minx)) / 2, oy = (RH - k * (maxy - miny)) / 2;
+    const pr = function (p) { const r = raw(p); return [ox + k * (r[0] - minx), oy + k * (r[1] - miny)]; };
+    function homog(w, h, d) {
+      const s = [[0, 0], [w, 0], [w, h], [0, h]], A = [], B = [];
+      for (let i = 0; i < 4; i++) { const x = s[i][0], y = s[i][1], u = d[i][0], v = d[i][1]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(v); }
+      for (let i = 0; i < 8; i++) {
+        let m = i; for (let j = i + 1; j < 8; j++) if (Math.abs(A[j][i]) > Math.abs(A[m][i])) m = j;
+        let t = A[i]; A[i] = A[m]; A[m] = t; t = B[i]; B[i] = B[m]; B[m] = t;
+        for (let j = i + 1; j < 8; j++) { const f = A[j][i] / A[i][i]; for (let c = i; c < 8; c++) A[j][c] -= f * A[i][c]; B[j] -= f * B[i]; }
+      }
+      const x = new Array(8); for (let i = 7; i >= 0; i--) { let s2 = B[i]; for (let j = i + 1; j < 8; j++) s2 -= A[i][j] * x[j]; x[i] = s2 / A[i][i]; }
+      return x;
+    }
+    const css = function (x) { return 'matrix3d(' + [x[0], x[3], 0, x[6], x[1], x[4], 0, x[7], 0, 0, 1, 0, x[2], x[5], 0, 1].join(',') + ')'; };
+    const hL = homog(AW, AH, [pr(lidP(0, D)), pr(lidP(Wc, D)), pr(lidP(Wc, 0)), pr(lidP(0, 0))]), hB = homog(AW, AH, [pr([0, 0, 0]), pr([Wc, 0, 0]), pr([Wc, D, 0]), pr([0, D, 0])]);
+    // the point of a plane under a point of the picture
+    const inv = function (x, u, v) { const a = x[0] - u * x[6], b = x[1] - u * x[7], c = u - x[2], d = x[3] - v * x[6], e = x[4] - v * x[7], f = v - x[5], det = a * e - b * d; if (Math.abs(det) < 1e-12) return null; return [(c * e - b * f) / det, (a * f - c * d) / det]; };
+    const fwdMap = function (x, px, py) { const w = x[6] * px + x[7] * py + 1; return [(x[0] * px + x[1] * py + x[2]) / w, (x[3] * px + x[4] * py + x[5]) / w]; };
+    const local = function (p) { const a = pr(p), b = pr([p[0] + 1, p[1], p[2]]); return Math.abs(b[0] - a[0]); };
+    function pegSvg(w, n, kind) {
+      const a = pr(w), b = pr([w[0] + n[0], w[1] + n[1], w[2] + n[2]]), vx = b[0] - a[0], vy = b[1] - a[1], len = Math.hypot(vx, vy);
+      const sx = local(w) / 43 * 0.95, sy = Math.max(len / 33.5, sx * 0.8), ang = Math.atan2(vx, -vy) * 180 / Math.PI;
+      return '<g transform="translate(' + a[0].toFixed(2) + ' ' + a[1].toFixed(2) + ') rotate(' + ang.toFixed(2) + ') scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')">' + BDY_PEG[kind] + '</g>';
+    }
+    const poly = function (pts, fill, extra) { return '<polygon points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="' + fill + '" ' + (extra || '') + '/>'; };
+    // hinge band, thickness faces of the lid and the base (fixed)
+    let st = '';
+    const back = function (p) { return [p[0], p[1] - thick * Math.cos(phi), p[2] - thick * Math.sin(phi)]; };
+    st += poly([pr(lidP(0, D)), pr(lidP(Wc, D)), pr(back(lidP(Wc, D))), pr(back(lidP(0, D)))], '#3d86ec', 'stroke="#154a9a" stroke-width="2"');
+    st += poly([pr([0, D, 0]), pr([Wc, D, 0]), pr([Wc, D, -thick]), pr([0, D, -thick])], '#143f87', 'stroke="#0e2f68" stroke-width="2"');
+    const hx0 = 0.7, hx1 = Wc - 0.7, hp = [pr([hx0, -0.2, 0.6]), pr([hx1, -0.2, 0.6]), pr([hx1, 0.45, 0.05]), pr([hx0, 0.45, 0.05])];
+    st += '<polygon points="' + hp.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="url(#bdyHg)" stroke="#0e2f68" stroke-width="2.5" stroke-linejoin="round"/>';
+    for (let i = 0; i <= 6; i++) { const x = hx0 + (hx1 - hx0) * i / 6, a = pr([x, -0.2, 0.6]), b = pr([x, 0.45, 0.05]); st += '<path d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '" stroke="#0e2f68" stroke-width="2" opacity=".5"/>'; }
+    const hc = pr([Wc / 2, 0.1, 0.3]); st += '<text x="' + hc[0].toFixed(1) + '" y="' + (hc[1] + 5).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" fill="#b4d3fa" font-family="Helvetica,Arial,sans-serif">buddyBear</text>';
+    return { S: S, GX: GX, AW: AW, AH: AH, Wc: Wc, D: D, RW: RW, RH: RH, k: k, lidP: lidP, pr: pr, hL: hL, hB: hB, cssL: css(hL), cssB: css(hB), inv: inv, fwdMap: fwdMap, pegSvg: pegSvg, ovStatic: st, phi: phi };
+  }());
+  function bdyRng(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const BDY_CX0 = 12.1 * 60, BDY_CW = 3.6 * 60, BDY_RADH = 4.9 * 60;
+  function bdyPieceG(p, o, x, y, sc) {
+    const u = '<use href="#bdyA' + p + '"/>';
+    if (o === 1) return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')' + (BDY_NATV[p] ? '' : ' matrix(0,1,-1,0,100,0)') + '">' + u + '</g>';
+    if (!BDY_NATV[p]) return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">' + u + '</g>';
+    return '<g transform="translate(' + x + ' ' + (y + 100 * sc) + ') rotate(-90) scale(' + sc + ')">' + u + '</g>';
+  }
+  function bdyPlate(py0, letters) {
+    const S = BDY.S, GX = BDY.GX;
+    let o = '<rect x="' + (GX * S - 8) + '" y="' + (py0 - 8) + '" width="' + (10 * S + 16) + '" height="' + (10 * S + 16) + '" rx="12" fill="#2b74dc" stroke="#154a9a" stroke-width="3"/>';
+    for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) o += '<circle cx="' + ((GX + c + .5) * S) + '" cy="' + (py0 + (r + .5) * S) + '" r="8" fill="url(#bdyHole)" stroke="#4a92f0" stroke-width="1.6"/>';
+    if (letters) for (let c = 0; c < 10; c++) o += '<text x="' + ((GX + c + .5) * S) + '" y="' + (py0 - 18) + '" text-anchor="middle" font-size="17" font-weight="700" fill="#dbe9ff">' + BDY_COLS[c] + '</text>';
+    for (let r = 0; r < 10; r++) o += '<text x="' + (GX * S - 26) + '" y="' + (py0 + (r + .5) * S + 6) + '" text-anchor="middle" font-size="17" font-weight="700" fill="#dbe9ff">' + (r + 1) + '</text>';
+    return o;
+  }
+  function bdyLying(x, y, kind, a, sc) { return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + a + ') translate(0 14)">' + '<g transform="scale(' + sc + ')">' + BDY_PEG[kind + 'Ly'] + '</g></g>'; }
+  function bdyTray(y0, y1, kind, n, seed) {
+    const cx0 = BDY_CX0, cw = BDY_CW, rnd = bdyRng(seed), angs = [-30, -12, 0, 14, 28, 76, 92, 104, 165, 188];
+    let o = '<rect x="' + cx0 + '" y="' + y0 + '" width="' + cw + '" height="' + (y1 - y0) + '" rx="12" fill="#1f63c9" stroke="#154a9a" stroke-width="4"/><rect x="' + (cx0 + 12) + '" y="' + (y0 + 12) + '" width="' + (cw - 24) + '" height="' + (y1 - y0 - 24) + '" rx="8" fill="#174a9c"/>';
+    const pts = []; let t = 0;
+    while (pts.length < 26 && t < 9000) { t++; const px = cx0 + 34 + rnd() * (cw - 68), py = y0 + 34 + rnd() * (y1 - y0 - 68); if (pts.every(function (q) { return (px - q[0]) * (px - q[0]) + (py - q[1]) * (py - q[1]) > 38 * 38; })) pts.push([px, py, angs[Math.floor(rnd() * angs.length)]]); }
+    pts.slice(0, Math.max(0, n)).sort(function (a, b) { return a[1] - b[1]; }).forEach(function (q) { o += bdyLying(q[0], q[1], kind, q[2], 1.05); });
+    return o;
+  }
+  function bdyShotsOf(g, s) { return (g && g.shots && g.shots[s]) || []; }
+  function bdyDial(x, y, val, max, lab, col) {
+    const ang = -130 + Math.min(1, val / max) * 160 * 1.0;
+    return '<circle cx="' + x + '" cy="' + y + '" r="44" fill="#f3ead2" stroke="#8d7b4a" stroke-width="3.5"/><path d="M' + (x - 30) + ' ' + (y + 14) + ' A34 34 0 0 1 ' + (x + 30) + ' ' + (y + 14) + '" fill="none" stroke="#b9a773" stroke-width="2.4"/><path d="M' + x + ' ' + (y + 5) + ' L' + (x + 23 * Math.cos(ang * Math.PI / 180)) + ' ' + (y + 5 + 23 * Math.sin(ang * Math.PI / 180)) + '" stroke="' + col + '" stroke-width="4" stroke-linecap="round"/><circle cx="' + x + '" cy="' + (y + 5) + '" r="6" fill="#333"/><text x="' + x + '" y="' + (y + 34) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#4a4030">' + lab + ' ' + val + '</text>';
+  }
+  // the lid: the target grid (where the other player's fleet is hunted), the radar or, while placing, the list of pieces; gauges and lights
+  function bdyLidSvg(g, s) {
+    const S = BDY.S, GX = BDY.GX, AW = BDY.AW, AH = BDY.AH, cx0 = BDY_CX0, cw = BDY_CW, py0 = 0.7 * S, placing = bdyPlacing(), mine = bdyShotsOf(g, s);
+    let o = '<svg xmlns="http://www.w3.org/2000/svg" width="' + AW + '" height="' + AH + '" viewBox="0 0 ' + AW + ' ' + AH + '" font-family="Helvetica,Arial,sans-serif"><rect width="' + AW + '" height="' + AH + '" rx="26" fill="#1f63c9"/><rect x="10" y="10" width="' + (AW - 20) + '" height="' + (AH - 20) + '" rx="20" fill="none" stroke="#3d86ec" stroke-width="3" opacity=".7"/>' + bdyPlate(py0, true);
+    if (g.over && g.fleets && g.fleets[1 - s]) g.fleets[1 - s].forEach(function (f) { o += '<g opacity=".72">' + bdyPieceG(f.p, f.o, (GX + f.x) * S, py0 + f.y * S, S / 100) + '</g>'; });
+    o += '<rect x="' + cx0 + '" y="' + py0 + '" width="' + cw + '" height="' + BDY_RADH + '" rx="12" fill="#2f2a78" stroke="#154a9a" stroke-width="4"/>';
+    if (placing) {
+      for (let p = 0; p < 5; p++) {
+        const ry = py0 + 12 + p * 56, sel = bdySel === p;
+        if (sel) o += '<rect x="' + (cx0 + 6) + '" y="' + (ry - 4) + '" width="' + (cw - 12) + '" height="52" rx="8" fill="#f2b21d" fill-opacity=".22" stroke="#f2b21d" stroke-width="3"/>';
+        o += bdyPieceG(p, 0, cx0 + 14, ry, 0.36) + '<text x="' + (cx0 + 14) + '" y="' + (ry + 46) + '" font-size="12" font-weight="700" fill="#e9e6ff">' + BDY_NAMES[p] + ' (' + BDY_LEN[p] + ')</text>';
+      }
+    } else {
+      const rcx = cx0 + cw / 2, rcy = py0 + BDY_RADH / 2, rr = Math.min(cw, BDY_RADH) / 2 - 22;
+      o += '<circle cx="' + rcx + '" cy="' + rcy + '" r="' + rr + '" fill="#e9f3ea" stroke="#fff" stroke-width="4"/><path d="M' + rcx + ' ' + rcy + ' L' + rcx + ' ' + (rcy - rr) + ' A' + rr + ' ' + rr + ' 0 0 1 ' + (rcx + rr * Math.sin(130 * Math.PI / 180)) + ' ' + (rcy - rr * Math.cos(130 * Math.PI / 180)) + ' Z" fill="#2c9a55"/><g stroke="#8fc9a0" fill="none" stroke-width="2"><circle cx="' + rcx + '" cy="' + rcy + '" r="' + (rr / 3) + '"/><circle cx="' + rcx + '" cy="' + rcy + '" r="' + (rr * 2 / 3) + '"/><path d="M' + (rcx - rr) + ' ' + rcy + 'H' + (rcx + rr) + 'M' + rcx + ' ' + (rcy - rr) + 'V' + (rcy + rr) + '"/></g>';
+      mine.filter(function (x) { return x.h; }).forEach(function (x) { const c = x.c % 10, r = Math.floor(x.c / 10); o += '<circle cx="' + (rcx + (c - 4.5) / 5 * rr * 0.86).toFixed(1) + '" cy="' + (rcy + (r - 4.5) / 5 * rr * 0.86).toFixed(1) + '" r="5" fill="#f2b21d"/>'; });
+    }
+    const dy = py0 + BDY_RADH + 12, dh = (0.7 + 10) * S - dy, hits = mine.filter(function (x) { return x.h; }).length, miss = mine.length - hits;
+    o += '<rect x="' + cx0 + '" y="' + dy + '" width="' + cw + '" height="' + dh + '" rx="12" fill="#10151c" stroke="#154a9a" stroke-width="4"/>' + bdyDial(cx0 + cw * 0.27, dy + 66, hits, 17, 'Hits', '#c8222a') + bdyDial(cx0 + cw * 0.73, dy + 66, miss, 60, 'Misses', '#555');
+    const myTurn = g.phase === 'play' && !g.over && g.turn === s, lit = [!g.over && g.phase === 'play' && !myTurn, g.phase === 'place' || g.over, myTurn, false];
+    ['#d3242b', '#f2b21d', '#2c9a55', '#f2b21d'].forEach(function (c, i) { o += '<circle cx="' + (cx0 + cw / 2 - 45 + i * 30) + '" cy="' + (dy + dh - 30) + '" r="8" fill="' + c + '" opacity="' + (lit[i] ? 1 : 0.22) + '"/>'; });
+    if (bdyAim !== null && myTurn) { const c = bdyAim % 10, r = Math.floor(bdyAim / 10), x = (GX + c + .5) * S, y = py0 + (r + .5) * S; o += '<circle cx="' + x + '" cy="' + y + '" r="25" fill="#ffd84a" fill-opacity=".25" stroke="#ffd84a" stroke-width="4" stroke-dasharray="7 5"/><path d="M' + (x - 33) + ' ' + y + 'H' + (x - 12) + 'M' + (x + 12) + ' ' + y + 'H' + (x + 33) + 'M' + x + ' ' + (y - 33) + 'V' + (y - 12) + 'M' + x + ' ' + (y + 12) + 'V' + (y + 33) + '" stroke="#ffd84a" stroke-width="4" stroke-linecap="round"/>'; }
+    if (mine.length) { const l = mine[mine.length - 1], c = l.c % 10, r = Math.floor(l.c / 10); o += '<circle cx="' + ((GX + c + .5) * S) + '" cy="' + (py0 + (r + .5) * S) + '" r="27" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>'; }
+    return o + '</svg>';
+  }
+  // the base: your own waters with your fleet, and the two trays of pegs
+  function bdyBaseSvg(g, s) {
+    const S = BDY.S, GX = BDY.GX, AW = BDY.AW, AH = BDY.AH, py0 = 1.1 * S, placing = bdyPlacing(), fleet = placing ? bdyDraft : (bdyFleet || (g.over && g.fleets ? g.fleets[s] : null)) || [];
+    let o = '<svg xmlns="http://www.w3.org/2000/svg" width="' + AW + '" height="' + AH + '" viewBox="0 0 ' + AW + ' ' + AH + '" font-family="Helvetica,Arial,sans-serif"><rect width="' + AW + '" height="' + AH + '" rx="26" fill="#1f63c9"/><rect x="10" y="10" width="' + (AW - 20) + '" height="' + (AH - 20) + '" rx="20" fill="none" stroke="#3d86ec" stroke-width="3" opacity=".7"/>' + bdyPlate(py0, false);
+    (fleet || []).forEach(function (f) {
+      o += bdyPieceG(f.p, f.o, (GX + f.x) * S, py0 + f.y * S, S / 100);
+      if (placing && bdySel === f.p) { const w = f.o ? 1 : BDY_LEN[f.p], h = f.o ? BDY_LEN[f.p] : 1; o += '<rect x="' + ((GX + f.x) * S + 2) + '" y="' + (py0 + f.y * S + 2) + '" width="' + (w * S - 4) + '" height="' + (h * S - 4) + '" rx="8" fill="#f2b21d" fill-opacity=".18" stroke="#ffd84a" stroke-width="4" stroke-dasharray="9 6"/>'; }
+    });
+    if (placing && bdyDrag && bdyDrag.moved && bdyHover) {
+      const p = bdyDrag.p, cur = bdyDraft.find(function (f) { return f.p === p; }), f = { p: p, o: cur.o, x: bdyHover.c - bdyDrag.ox, y: bdyHover.r - bdyDrag.oy }, okp = bdyFits(f) && !bdyClash(bdyDraft, f);
+      if (bdyFits(f)) o += '<g opacity=".6">' + bdyPieceG(p, f.o, (GX + f.x) * S, py0 + f.y * S, S / 100) + '</g><rect x="' + ((GX + f.x) * S + 2) + '" y="' + (py0 + f.y * S + 2) + '" width="' + ((f.o ? 1 : BDY_LEN[p]) * S - 4) + '" height="' + ((f.o ? BDY_LEN[p] : 1) * S - 4) + '" rx="8" fill="' + (okp ? '#3ddc84' : '#ff4d4d') + '" fill-opacity=".25" stroke="' + (okp ? '#3ddc84' : '#ff4d4d') + '" stroke-width="3"/>';
+    }
+    const theirs = bdyShotsOf(g, 1 - s);
+    if (theirs.length) { const l = theirs[theirs.length - 1], c = l.c % 10, r = Math.floor(l.c / 10); o += '<circle cx="' + ((GX + c + .5) * S) + '" cy="' + (py0 + (r + .5) * S) + '" r="27" fill="none" stroke="#ffa24a" stroke-width="3" opacity=".9"/>'; }
+    const mineS = bdyShotsOf(g, s), myHits = mineS.filter(function (x) { return x.h; }).length, myMiss = mineS.length - myHits, rnd = bdyRng(11);
+    for (let i = 0; i < 8; i++) o += bdyLying(GX * S + 40 + i * 105 + (rnd() - .5) * 16, 34 + (rnd() - .5) * 6, i % 3 === 1 ? 'hit' : 'miss', 78 + Math.floor(rnd() * 20), .95);
+    o += bdyTray(py0, (1.1 + 3.3) * S, 'hit', 17 - myHits, 21) + bdyTray((1.1 + 3.5) * S, (1.1 + 10) * S, 'miss', 26 - Math.min(26, myMiss), 22);
+    return o + '</svg>';
+  }
+  function bdyOverlay(g, s) {
+    const S = BDY.S, GX = BDY.GX, D = BDY.D, lidP = BDY.lidP;
+    let h = BDY.ovStatic;
+    bdyShotsOf(g, s).slice().sort(function (a, b) { return a.c - b.c; }).forEach(function (x) { const c = x.c % 10, r = Math.floor(x.c / 10); h += BDY.pegSvg(lidP(GX + c + 0.5, D - 0.7 - (r + 0.5)), [0, 1, 0], x.h ? 'hit' : 'miss'); });
+    bdyShotsOf(g, 1 - s).slice().sort(function (a, b) { return a.c - b.c; }).forEach(function (x) { const c = x.c % 10, r = Math.floor(x.c / 10); h += BDY.pegSvg([GX + c + 0.5, 1.1 + r + 0.5, 0], [0, 0, 1], x.h ? 'hit' : 'miss'); });
+    return h;
+  }
+  // scale the 908 x 996 picture of the case to the room it has
+  function bdyFit() { const w = $('bdyCase'), st = $('bdyStage'); if (!w || !st) return; const k = w.clientWidth / BDY.RW; if (k > 0) st.style.transform = 'scale(' + k + ')'; }
+  // the point of the picture under a mouse or finger, then the lid or base cell (or piece in the list) there
+  function bdyPt(e) { const r = $('bdyCase').getBoundingClientRect(); return [(e.clientX - r.left) / r.width * BDY.RW, (e.clientY - r.top) / r.height * BDY.RH]; }
+  function bdyHit(pt) {
+    const S = BDY.S, GX = BDY.GX;
+    let q = BDY.inv(BDY.hL, pt[0], pt[1]);
+    if (q && q[0] >= 0 && q[0] <= BDY.AW && q[1] >= 0 && q[1] <= BDY.AH) {
+      const c = Math.floor((q[0] - GX * S) / S), r = Math.floor((q[1] - 0.7 * S) / S);
+      if (c >= 0 && c < 10 && r >= 0 && r < 10) return { k: 'lid', c: c, r: r };
+      if (bdyPlacing() && q[0] >= BDY_CX0 && q[0] <= BDY_CX0 + BDY_CW) { const i = Math.floor((q[1] - 0.7 * S - 8) / 56); if (i >= 0 && i < 5) return { k: 'dock', p: i }; }
+      return { k: 'lidfree' };
+    }
+    q = BDY.inv(BDY.hB, pt[0], pt[1]);
+    if (q && q[0] >= 0 && q[0] <= BDY.AW && q[1] >= 0 && q[1] <= BDY.AH) {
+      const c = Math.floor((q[0] - GX * S) / S), r = Math.floor((q[1] - 1.1 * S) / S);
+      if (c >= 0 && c < 10 && r >= 0 && r < 10) return { k: 'base', c: c, r: r };
+    }
+    return null;
+  }
+
+  // ---- the game as the worker keeps it: GET /games/<id> is public, so it holds no fleet until the game is over; the fleets, the placing and the shooting are the worker's (/bdy/<id>/...) ----
+  async function bdyCall(path, method, body) {
+    try {
+      const g = bdyState, r = await fetch(API + path, { method: method, headers: seatHeaders(g.id, bdySeat(), { 'Content-Type': 'application/json' }), body: body === undefined ? undefined : JSON.stringify(body) });
+      let j = null; try { j = await r.json(); } catch (e) { }
+      return { s: r.status, j: j || {} };
+    } catch (e) { return { s: 0, j: {} }; }
+  }
+  async function bdyLoadMine() {
+    const g = bdyState; if (!g) return;
+    if (g.fleets && g.fleets[bdySeat()]) { bdyFleet = g.fleets[bdySeat()]; return; }
+    if (!getSeatToken(g.id, bdySeat())) return;
+    const r = await bdyCall('/bdy/' + g.id + '/mine', 'GET');
+    if (r.s === 200 && r.j.fleet) bdyFleet = r.j.fleet;
+  }
+  async function bdyInit() {
+    const g = bdyState; if (!g) return;
+    if (g.phase === 'place' && !(g.ready && g.ready[bdySeat()])) { bdyDraft = bdyRandomFleet(); bdyFleet = null; }
+    else await bdyLoadMine();
+    bdyRender();
+  }
+  function bdyPutPiece(p, x, y) {
+    const cur = bdyDraft.find(function (f) { return f.p === p; }), f = { p: p, o: cur.o, x: x, y: y };
+    f.x = Math.max(0, Math.min(f.x, f.o ? 9 : 10 - BDY_LEN[p])); f.y = Math.max(0, Math.min(f.y, f.o ? 10 - BDY_LEN[p] : 9));
+    if (bdyClash(bdyDraft, f)) { bdyNote = 'That spot is taken.'; bdyRender(); bdyNote = ''; return false; }
+    bdyDraft = bdyDraft.map(function (q) { return q.p === p ? f : q; }); bdyNote = ''; bdyRender(); return true;
+  }
+  function bdyRotate() {
+    if (!bdyPlacing()) return;
+    if (bdySel === null) { bdyNote = 'Choose a piece first.'; bdyRender(); bdyNote = ''; return; }
+    const cur = bdyDraft.find(function (f) { return f.p === bdySel; }); let best = null, bd = 1e9;
+    for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) { const f = { p: cur.p, o: 1 - cur.o, x: x, y: y }; if (!bdyFits(f) || bdyClash(bdyDraft, f)) continue; const d = Math.abs(x - cur.x) + Math.abs(y - cur.y); if (d < bd) { bd = d; best = f; } }
+    if (!best) { bdyNote = 'There is no room to turn that piece.'; bdyRender(); bdyNote = ''; return; }
+    bdyDraft = bdyDraft.map(function (q) { return q.p === cur.p ? best : q; }); bdyNote = ''; bdyRender();
+  }
+  function bdyShuffle() { if (!bdyPlacing()) return; bdyDraft = bdyRandomFleet(); bdySel = null; bdyRender(); }
+  async function bdyReady() {
+    const g = bdyState; if (!g || !bdyPlacing() || bdyBusy) return;
+    bdyBusy = true; bdyBusyAt = Date.now(); bdyRender();
+    const fl = bdyDraft.map(function (f) { return { p: f.p, x: f.x, y: f.y, o: f.o }; });
+    const r = await bdyCall('/bdy/' + g.id + '/place', 'POST', { fleet: fl });
+    bdyBusy = false;
+    if (r.s === 200 && r.j.game) { bdyFleet = fl; bdyState = r.j.game; bdySel = null; bdyNote = ''; bdyPing(); try { if (bdyChan) bdyChan.postMessage({ type: 'bdy-sync' }); } catch (e) { } }
+    else if (r.s === 401) bdyNote = 'This browser has no key for your seat. Open your seat link to resume.';
+    else if (r.s === 409) { let sv = await loadGame(g.id); if (sv) { bdyState = sv; await bdyLoadMine(); } bdyNote = 'Your fleet was already placed.'; }
+    else bdyNote = 'Could not place the fleet. Check your connection.';
+    bdyRender();
+  }
+  function bdyResultText(h, who, mineView) {
+    const nm = h.s >= 0 ? BDY_NAMES[h.s] : '';
+    if (mineView) return 'You fired at ' + bdyCoord(h.c) + ': ' + (h.s >= 0 ? 'a hit - you sank the ' + nm + '!' : h.h ? 'a hit!' : 'a miss.');
+    return who + ' fired at ' + bdyCoord(h.c) + ': ' + (h.s >= 0 ? 'a hit - your ' + nm + ' is sunk.' : h.h ? 'a hit on your fleet.' : 'a miss.');
+  }
+  async function bdyFire(c) {
+    const g = bdyState, s = bdySeat(); if (!g || g.over || g.phase !== 'play' || g.turn !== s || bdyBusy || c === null) return;
+    if (bdyShotsOf(g, s).some(function (x) { return x.c === c; })) { bdyNote = 'You have already fired there.'; bdyRender(); bdyNote = ''; return; }
+    bdyBusy = true; bdyBusyAt = Date.now(); bdyRender();
+    const r = await bdyCall('/bdy/' + g.id + '/shoot', 'POST', { c: c });
+    bdyBusy = false;
+    if (r.s === 200 && r.j.game) { bdyState = r.j.game; bdyAim = null; bdyNote = bdyResultText(r.j.result, '', true); if (bdyState.over) { bdyLoadMine(); } bdyPing(); try { if (bdyChan) bdyChan.postMessage({ type: 'bdy-sync' }); } catch (e) { } }
+    else if (r.s === 401) bdyNote = 'This browser has no key for your seat. Open your seat link to resume.';
+    else if (r.s === 409) { let sv = await loadGame(g.id); if (sv) bdyState = sv; bdyNote = 'The game had moved on - showing the latest.'; }
+    else bdyNote = 'Could not fire that shot. Check your connection.';
+    bdyRender();
+  }
+  // what the other seat did since the game on the screen: the latest word of it is shown as the note
+  function bdyApply(g) {
+    if (!g || !bdyState || g.id !== bdyState.id || bdyBusy) return;
+    const c = bdyState, s = bdySeat();
+    if (g.moveCount > c.moveCount || JSON.stringify(g.ready) !== JSON.stringify(c.ready) || g.phase !== c.phase || g.over !== c.over) {
+      const fresh = (g.history || []).slice((c.history || []).length).filter(function (h) { return h.by !== s; });
+      if (fresh.length) bdyNote = bdyResultText(fresh[fresh.length - 1], g.players[1 - s].name || 'Opponent', false);
+      else if (g.phase === 'play' && c.phase === 'place') bdyNote = 'Both fleets are placed. ' + (g.turn === s ? 'You fire first.' : (g.players[1 - s].name || 'Opponent') + ' fires first.');
+      bdyState = g; bdyRender(); if (g.over && !bdyFleet) bdyLoadMine().then(bdyRender); return;
+    }
+    if (JSON.stringify(g.players) !== JSON.stringify(c.players)) { bdyState = g; bdyRender(); }
+  }
+  async function bdyPoll() {
+    if (bdyPolling || !bdyState || $('bdy-game').hidden) return; bdyPolling = true;
+    try { let g = await Promise.race([loadGame(bdyState.id), new Promise(function (r) { setTimeout(function () { r(null); }, 10000); })]); if (g) bdyApply(g); } catch (e) { } finally { bdyPolling = false; }
+  }
+  // Backup poll: the socket nudge delivers a move at once; this catches one that never arrived, and the opponent's arrival.
+  setInterval(function () { if (bdyBusy && bdyBusyAt && Date.now() - bdyBusyAt > 10000) { bdyBusy = false; try { bdyRender(); } catch (e) { } } if (bdyState && !$('bdy-game').hidden && !bdyBusy && !bdyState.over && (bdyState.phase === 'place' || bdyState.turn !== bdySeat() || /^opponent$/i.test(bdyState.players[1].name || ''))) bdyPoll(); }, 2000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) bdyPoll(); });
+  window.addEventListener('focus', function () { bdyPoll(); }); window.addEventListener('online', function () { bdyPoll(); }); window.addEventListener('pageshow', function () { bdyPoll(); });
+  window.addEventListener('resize', function () { try { bdyFit(); } catch (e) { } }); window.addEventListener('orientationchange', function () { setTimeout(function () { try { bdyFit(); } catch (e) { } }, 250); });
+
+  function bdyMini(s, g) {
+    const lost = (g.lost && g.lost[s]) || [];
+    return [0, 1, 2, 3, 4].map(function (p) { const dead = lost.indexOf(p) >= 0, L = BDY_LEN[p]; return '<svg class="bdy-mini' + (dead ? ' dead' : '') + '" viewBox="0 0 ' + (L * 12 + 4) + ' 16" width="' + (L * 12 + 4) + '" height="16" role="img" aria-label="' + esc(BDY_NAMES[p]) + (dead ? ' (sunk)' : '') + '"><title>' + esc(BDY_NAMES[p]) + (dead ? ' - sunk' : '') + '</title>' + bdyPieceG(p, 0, 2, 2, 0.12) + (dead ? '<path d="M1 1L' + (L * 12 + 3) + ' 15M' + (L * 12 + 3) + ' 1L1 15" stroke="#c0392b" stroke-width="2"/>' : '') + '</svg>'; }).join('');
+  }
+  function bdyRender() {
+    const g = bdyState; if (!g) return;
+    const s = bdySeat(), placing = bdyPlacing(), myTurn = g.phase === 'play' && !g.over && g.turn === s && !bdyBusy;
+    $('bdyLid').style.transform = BDY.cssL; $('bdyBase').style.transform = BDY.cssB;
+    $('bdyLid').innerHTML = bdyLidSvg(g, s); $('bdyBase').innerHTML = bdyBaseSvg(g, s); $('bdyOv').innerHTML = '<defs><linearGradient id="bdyHg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a8ae8"/><stop offset=".5" stop-color="#1b55b0"/><stop offset="1" stop-color="#0f3573"/></linearGradient></defs>' + bdyOverlay(g, s);
+    $('bdyScores').innerHTML = g.players.map(function (p, i) { const left = 5 - ((g.lost && g.lost[i]) || []).length; return '<div class="score ' + (!g.over && g.phase === 'play' && i === g.turn ? 'active' : '') + '"><span><i class="bdy-sw p' + (i + 1) + '"></i>' + esc(p.name) + (!g.over && g.phase === 'play' && i === g.turn ? ' <em>– to fire</em>' : '') + '</span><strong title="pieces afloat">' + left + '</strong></div><div class="bdy-fleet">' + bdyMini(i, g) + '</div>'; }).join('');
+    $('bdyHistory').innerHTML = (g.history || []).map(function (h, i) { return '<li>' + (i + 1) + '. ' + esc((g.players[h.by].name || 'Player') + ' ' + bdyCoord(h.c) + ': ' + (h.s >= 0 ? 'hit, ' + BDY_NAMES[h.s] + ' sunk' : h.h ? 'hit' : 'miss')) + '</li>'; }).reverse().join('');
+    $('bdyPlacement').textContent = 'You fire ' + (s === 0 ? 'first.' : 'second.');
+    const st = $('bdyStatus'), oppName = g.players[1 - s].name || 'Opponent', waitingJoin = /^opponent$/i.test(g.players[1].name || '');
+    if (g.over) { st.className = 'status'; st.textContent = g.winner === s ? 'You sank the whole fleet: you win!' : oppName + ' sank your fleet.'; }
+    else if (placing) { st.className = 'status prompt'; st.textContent = 'Arrange your fleet in the lower grid, then press Ready.'; }
+    else if (g.phase === 'place') { st.className = 'status'; st.textContent = (s === 0 && waitingJoin) ? 'Your fleet is placed. Waiting for your opponent to join…' : 'Your fleet is placed. Waiting for ' + oppName + ' to place theirs…'; }
+    else if (g.turn === s) { st.className = 'status prompt'; st.textContent = bdyAim === null ? 'Your shot: choose a square on the target grid.' : 'Aimed at ' + bdyCoord(bdyAim) + '. Click it again, or press Fire.'; }
+    else { st.className = 'status'; st.textContent = 'Waiting for ' + oppName + ' to fire…'; }
+    if (bdyNote) st.textContent = bdyNote + ' ' + st.textContent;
+    $('bdyRotBtn').hidden = !placing; $('bdyShufBtn').hidden = !placing; $('bdyReadyBtn').hidden = !placing; $('bdyFireBtn').hidden = !(myTurn && bdyAim !== null);
+    $('bdyReadyBtn').disabled = bdyBusy; $('bdyFireBtn').disabled = bdyBusy;
+  }
+  // ---- placing (choose a piece, then a square; or drag it) and firing (aim, then confirm) ----
+  function bdyDown(e) {
+    const g = bdyState; if (!g || bdyBusy) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const h = bdyHit(bdyPt(e)), s = bdySeat();
+    if (bdyPlacing()) {
+      if (!h) return;
+      if (h.k === 'dock') { bdySel = h.p; bdyNote = ''; bdyRender(); e.preventDefault(); return; }
+      if (h.k === 'base') {
+        const idx = h.r * 10 + h.c, f = bdyDraft.find(function (q) { return bdyCells(q).indexOf(idx) >= 0; });
+        if (f) { bdySel = f.p; bdyNote = ''; bdyDrag = { id: e.pointerId, p: f.p, ox: h.c - f.x, oy: h.r - f.y, moved: false, sx: e.clientX, sy: e.clientY }; bdyHover = { c: h.c, r: h.r }; bdyRender(); try { $('bdyCase').setPointerCapture(e.pointerId); } catch (x) { } e.preventDefault(); return; }
+        if (bdySel !== null) { bdyPutPiece(bdySel, h.c, h.r); e.preventDefault(); }
+      }
+      return;
+    }
+    if (g.phase === 'play' && !g.over && g.turn === s && h && h.k === 'lid') {
+      const c = h.r * 10 + h.c; e.preventDefault();
+      if (bdyShotsOf(g, s).some(function (x) { return x.c === c; })) { bdyNote = 'You have already fired there.'; bdyRender(); bdyNote = ''; return; }
+      if (bdyAim === c) bdyFire(c); else { bdyAim = c; bdyNote = ''; bdyRender(); }
+    }
+  }
+  function bdyMove(e) {
+    const d = bdyDrag; if (!d || e.pointerId !== d.id) return;
+    const h = bdyHit(bdyPt(e)); bdyHover = h && h.k === 'base' ? { c: h.c, r: h.r } : null;
+    if (!d.moved) { if (Math.abs(e.clientX - d.sx) + Math.abs(e.clientY - d.sy) < 8) return; d.moved = true; }
+    $('bdyBase').innerHTML = bdyBaseSvg(bdyState, bdySeat()); e.preventDefault();
+  }
+  function bdyUp(e) {
+    const d = bdyDrag; if (!d || e.pointerId !== d.id) return; bdyDrag = null;
+    const h = e.type === 'pointercancel' ? null : bdyHit(bdyPt(e));
+    if (d.moved && h && h.k === 'base' && bdyPlacing()) { bdyPutPiece(d.p, h.c - d.ox, h.r - d.oy); return; }
+    bdyHover = null; bdyRender();
+  }
+
+  // ---- socket (btLink, like Cribbage) and chat (Convo-Ursidae): the room relays whatever one page sends to the others ----
+  function bdyChatShow(m) {
+    if (m.id) { if (bdySeenChat.has(m.id)) return; bdySeenChat.add(m.id); }
+    let l = $('bdyChatLog'), d = document.createElement('div'); btLinkify(d, (m.from || 'opp') + ': ' + m.text); l.appendChild(d); l.scrollTop = l.scrollHeight;
+  }
+  const bdyClientId = randomId();
+  function bdyPing() { try { btLink.send('bdy', JSON.stringify({ t: 'bdy-sync', c: bdyClientId })); } catch (e) { } }
+  function bdyConnect(gid) {
+    if (location.protocol === 'file:' || !gid) return;
+    let tok = null; try { tok = getSeatToken(gid, bdySeatOf(bdyState)); } catch (e) { }
+    if (!tok) return;
+    try { if (btLink.live('bdy')) btLink.close('bdy'); } catch (e) { }
+    btLink.open('bdy', { url: WS_URL + '?game=' + encodeURIComponent(gid) + '&user=' + encodeURIComponent(getOwner() || 'anon'), protocols: ['bt.' + tok], retryMs: 3000, keep: function () { return !!(bdyState && bdyState.id === gid); },
+      onopen: function () { bdyPing(); bdyPoll(); },
+      onmessage: function (ev) { try { let m = JSON.parse(ev.data); if (m && m.type === 'chat') bdyChatShow(m); if (m && m.t === 'bdy-sync' && m.c !== bdyClientId) bdyPoll(); } catch (e) { } } });
+  }
+  function bdyChatInit(gid) {
+    try { if (bdyChan) bdyChan.close(); bdyChan = new BroadcastChannel('bt_bdychat_' + gid); bdyChan.onmessage = function (e) { let m = e.data; if (!m) return; if (m.type === 'chat') bdyChatShow(m); if (m.type === 'bdy-sync') bdyPoll(); }; } catch (e) { }
+    bdyConnect(gid);
+  }
+  function bdyChatSend() {
+    let inp = $('bdyChatIn'), t = inp.value.trim(); if (!t || !bdyState) return;
+    let m = { type: 'chat', from: bdyState.players[bdySeat()].name || getOwner() || 'You', text: t, id: randomId() };
+    bdyChatShow(m);
+    try { if (bdyChan) bdyChan.postMessage(m); } catch (e) { }
+    try { btLink.send('bdy', JSON.stringify(m)); } catch (e) { }
+    inp.value = '';
+  }
+
+  // ---- entering, leaving, creating, inviting ----
+  async function bdyEnterGame(g, seat) {
+    try { addGameId(g.id); } catch (e) { }
+    bdyState = g; bdyNote = ''; bdySeenChat = new Set(); bdySel = null; bdyAim = null; bdyHover = null; bdyBusy = false; bdyDrag = null; bdyFleet = null; bdyDraft = null; setTabSeat(g.id, seat);
+    wordageRemove(); hideEntryPage(); $('setup').hidden = true; $('bt-headsup').hidden = true;
+    $('bdyChatLog').innerHTML = ''; $('bdy-game').hidden = false; bdyFit(); bdyChatInit(g.id); await bdyInit(); bdyFit();
+    try { mirrorPassword(gateName()); } catch (e) { }
+    try { let url = new URL(location.href); url.searchParams.set('game', g.id); url.searchParams.set('kind', 'buddybear'); url.searchParams.delete('p'); url.searchParams.delete('invite'); history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (e) { }
+  }
+  function bdyOpenFromFoyer(g, seat) { bdyEnterGame(g, seat); try { lockGate(); } catch (e) { } }
+  function bdyLeave() {
+    $('bdy-game').hidden = true;
+    try { btLink.close('bdy'); if (bdyChan) { bdyChan.close(); bdyChan = null; } } catch (e) { }
+    bdyState = null;
+  }
+  function bdyBackToFoyer(e) {
+    if (e) e.preventDefault();
+    bdyLeave();
+    try { let url = new URL(location.href); url.searchParams.delete('game'); url.searchParams.delete('kind'); url.searchParams.delete('p'); history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (_) { }
+    showEntryPage(); try { initEntryPaws(); } catch (_) { } try { populateEntryGames(); } catch (_) { }
+  }
+  function entryBdy() { postRegisterTarget = 'buddybear'; hideEntryPage(); try { btFillOpponents(); $('nameB').value = ''; } catch (e) { } $('setup').hidden = false; renderBoxes(); }
+  function bdyShowHeadsUp(url, g) {
+    let help = 'Join me for a game of buddyBear on BearTracks:', msg = help + ' ' + url;
+    $('bt-headsup-input').value = msg; $('bt-headsup-help').textContent = help;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { }
+    $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied';
+    $('bt-headsup-copy-msg').onclick = function () { $('bt-headsup-input').value = msg; try { navigator.clipboard.writeText(msg).catch(function () { }); } catch (e) { } $('bt-headsup-copy-msg').disabled = true; $('bt-headsup-copy-msg').textContent = 'Message copied'; $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link'; };
+    $('bt-headsup-copy-link').disabled = false; $('bt-headsup-copy-link').textContent = 'Copy link';
+    $('bt-headsup-copy-link').onclick = function () { $('bt-headsup-input').value = url; try { navigator.clipboard.writeText(url).catch(function () { }); } catch (e) { } $('bt-headsup-copy-link').disabled = true; $('bt-headsup-copy-link').textContent = 'Link copied'; $('bt-headsup-copy-msg').disabled = false; $('bt-headsup-copy-msg').textContent = 'Copy message instead'; };
+    $('bt-headsup').hidden = false;
+    $('bt-headsup-continue').onclick = function () { $('bt-headsup').hidden = true; $('bt-headsup-continue').onclick = handleHeadsUpContinue; bdyEnterGame(g, 0); };
+  }
+  async function bdySaveInvite(inv) { try { let r = await fetch(API + '/invites', { method: 'POST', headers: seatHeaders(inv.gameId, 0, { 'Content-Type': 'application/json' }), body: JSON.stringify({ invite: inv }) }); if (!r.ok) throw new Error('save invite failed ' + r.status); } catch (e) { try { localStorage.setItem('bt_pending_invite_' + inv.id, JSON.stringify(inv)); } catch (_e) { } } return inv; }
+  async function bdyHandleBegin() {
+    let owner = getOwner(); if (!owner) return;
+    let opp = $('nameB') ? $('nameB').value.trim() : '';
+    if (!opp) return bdyHandleCreateInvitation();
+    let g = bdyFresh(owner, opp); await bdySave(g, { withSeat1: true }); await btNotifyOpponent(g, 'buddybear', 'buddyBear', opp);
+    bdyEnterGame(g, 0);
+  }
+  async function bdyHandleCreateInvitation() {
+    let owner = getOwner(); if (!owner) return;
+    let g = bdyFresh(owner, 'Opponent'); await bdySave(g);
+    let iid = randomId();
+    await bdySaveInvite({ id: iid, invitedBy: owner, gameId: g.id, mode: 'game-invite', kind: 'buddybear', created: Date.now() });
+    bdyShowHeadsUp(LIVE_SITE + '?invite=' + encodeURIComponent(iid) + '&kind=buddybear', g);
+  }
+  async function bdyJoinViaInvite(inv, owner) {
+    if (!inv || !inv.id || !inv.gameId || !owner) return false;
+    let me = String(owner).toLowerCase();
+    if (String(inv.invitedBy || '').toLowerCase() === me && !getSeatToken(inv.gameId, 1)) {   // the host re-opening their own invite
+      let g0 = await loadGame(inv.gameId); if (!g0) return false;
+      let i0 = g0.players.findIndex(function (p) { return String(p.name || '').toLowerCase() === me; });
+      await bdyEnterGame(g0, i0 < 0 ? 0 : i0); return true;
+    }
+    let g = await cribClaimInvite(inv, owner); if (!g) return false;   // the worker gives seat 1 to the first claimant and burns the invite
+    forgetPendingInvite(inv.id);
+    try { addOpponent(g.players[0].name); addOpponent(g.players[1].name); } catch (e) { }
+    if (getSeatToken(g.id, 0)) { markShared(g.id); gateFresh = true; }
+    await bdyEnterGame(g, 1); return true;
+  }
+  async function bdyBoot(gid, iid, pParam, owner) {
+    if (gid) {
+      absorbSeatKey(gid, pParam);
+      let g = await loadGame(gid); if (!g || g.kind !== 'buddybear') return false;
+      let seat = 0, ts = getTabSeat(gid), held = [0, 1].filter(function (k) { return !!getSeatToken(gid, k); });
+      if (pParam === '0' || pParam === '1') seat = Number(pParam);
+      else if (ts !== null) seat = ts;
+      else if (held.length === 1) seat = held[0];
+      else if (owner) { let mi = g.players.findIndex(function (p) { return (p.name || '').toLowerCase() === owner.toLowerCase(); }); if (mi >= 0) seat = mi; }
+      await bdyEnterGame(g, seat); try { lockGate(); } catch (e) { } return true;
+    }
+    if (iid) {
+      let inv = await cribLoadInvite(iid);
+      if (!inv || inv.kind !== 'buddybear') { showEntryPage(); try { initEntryPaws(); await populateEntryGames(); } catch (e) { } try { message('That buddyBear invitation could not be found - it may have expired. Ask your opponent for a new one.'); } catch (e) { } return true; }
+      currentInvite = inv; rememberPendingInvite(inv);
+      if (owner) { hideEntryPage(); $('setup').hidden = true; if (!(await bdyJoinViaInvite(inv, owner))) { showEntryPage(); initEntryPaws(); await populateEntryGames(); } }
+      else { postRegisterTarget = 'buddybear'; hideEntryPage(); $('setup').hidden = false; renderBoxes(); }
+      return true;
+    }
+    return false;
+  }
+  btHand.register('buddybear', {
+    current: function () { let og = $('bdy-game'); if (!(og && !og.hidden && bdyState && bdyState.id && bdyState.players)) return null; let s = bdySeat(); return { gid: bdyState.id, seat: s, name: (bdyState.players[s] || {}).name || '', token: getSeatToken(bdyState.id, s) || '' }; },
+    adopt: async function (b) {
+      setSeatToken(b.gameId, b.seat, b.token); try { setTabSeat(b.gameId, b.seat); } catch (e) { } try { addGameId(b.gameId); } catch (e) { }
+      let g = (await loadGame(b.gameId)) || b.game; if (!g || !g.players) return 'The game could not be loaded.';
+      try { let o = g.players[1 - b.seat]; if (o) addOpponent(o.name); } catch (e) { }
+      await bdyEnterGame(g, b.seat); return '';
+    }
+  });
+  // ---- wiring ----
+  $('bdyFoyerBtn').onclick = bdyBackToFoyer;
+  (function () { let bd = $('bdyCase'); bd.addEventListener('pointerdown', bdyDown); bd.addEventListener('pointermove', bdyMove); bd.addEventListener('pointerup', bdyUp); bd.addEventListener('pointercancel', bdyUp); bd.addEventListener('contextmenu', function (e) { if (bdyPlacing()) { e.preventDefault(); bdyRotate(); } }); try { new ResizeObserver(function () { bdyFit(); }).observe(bd); } catch (e) { } }());
+  $('bdyRotBtn').onclick = bdyRotate; $('bdyShufBtn').onclick = bdyShuffle; $('bdyReadyBtn').onclick = bdyReady; $('bdyFireBtn').onclick = function () { bdyFire(bdyAim); };
+  document.addEventListener('keydown', function (e) { if (!bdyState || $('bdy-game').hidden || !bdyPlacing()) return; if ((e.key === 'r' || e.key === 'R') && !/^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName || '')) bdyRotate(); });
+  $('bdySeatLink').onclick = function (e) {
+    e.preventDefault(); if (!bdyState) return;
+    let s = bdySeat(), t = getSeatToken(bdyState.id, s);
+    bdyNote = t ? 'Seat link copied.' : 'No seat key in this browser.';
+    if (t) { let u = LIVE_SITE + '?game=' + encodeURIComponent(bdyState.id) + '&kind=buddybear&p=' + s + '#k=' + encodeURIComponent(t); try { navigator.clipboard.writeText(u).catch(function () { }); } catch (_) { prompt('Copy:', u); } }
+    bdyRender(); bdyNote = '';
+  };
+  (function () { let h = $('bdyInstrHead'), p = $('bdyInstrPanel'); let tog = function () { p.classList.toggle('collapsed'); h.setAttribute('aria-expanded', String(!p.classList.contains('collapsed'))); }; h.onclick = tog; h.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } }; }());
+  $('bdyChatSend').onclick = bdyChatSend;
+  $('bdyChatIn').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); bdyChatSend(); } };
+
+  // ================= END buddyBear MODULE =================
 
   // ---- gameplay actions ----
   let cribSelectedDiscard = new Set();
@@ -11625,6 +12242,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (kindParam === 'fourbear') { if (await fbBoot(gid, iid, pParam, owner)) return; }
     if (kindParam === 'chinesecheckers') { if (await chkBoot(gid, iid, pParam, owner)) return; }
     if (kindParam === 'checkers') { if (await chqBoot(gid, iid, pParam, owner)) return; }
+    if (kindParam === 'buddybear') { if (await bdyBoot(gid, iid, pParam, owner)) return; }
     if (kindParam === 'cribbage') {
       if (gid) {
         absorbSeatKey(gid, pParam);
