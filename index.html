@@ -6931,9 +6931,11 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     const nm = h.s >= 0 ? BDY_NAMES[h.s] : '';
     if (mineView) {
       if (!h.h) { const o = bdyPick(BDY_ORGS); return 'Your donation went to ' + o[0] + ', which ' + o[1]; }
+      // a worker that is older than this page does not say which piece was hit: say it plainly rather than fail
+      if (!(h.p >= 0 && h.p <= 4)) return 'Your funds went to help your buddy.' + (h.s >= 0 ? ' That secures the whole ' + nm + '!' : '');
       return 'Your funds went to help your buddy have a ' + BDY_ITEM[h.p] + '. ' + bdyPick(BDY_HIT[h.p]) + (h.s >= 0 ? ' That secures the whole ' + nm + '!' : '');
     }
-    return who + ' donated to ' + bdyCoord(h.c) + ': ' + (h.s >= 0 ? 'a hit - your ' + nm + ' is secured.' : h.h ? 'a hit on your ' + BDY_NAMES[h.p] + '.' : 'a miss.');
+    return who + ' donated to ' + bdyCoord(h.c) + ': ' + (h.s >= 0 ? 'a hit - your ' + nm + ' is secured.' : h.h ? 'a hit' + (h.p >= 0 && h.p <= 4 ? ' on your ' + BDY_NAMES[h.p] : '') + '.' : 'a miss.');
   }
   async function bdyFire(c) {
     const g = bdyState, s = bdySeat(); if (!g || g.over || g.phase !== 'play' || g.turn !== s || bdyBusy || c === null) return;
@@ -6941,7 +6943,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     bdyBusy = true; bdyBusyAt = Date.now(); bdyRender();
     const r = await bdyCall('/bdy/' + g.id + '/shoot', 'POST', { c: c });
     bdyBusy = false;
-    if (r.s === 200 && r.j.game) { bdyState = r.j.game; bdyAim = null; bdyNote = bdyResultText(r.j.result, '', true); if (bdyState.over) { bdyLoadMine(); } bdyPing(); try { if (bdyChan) bdyChan.postMessage({ type: 'bdy-sync' }); } catch (e) { } }
+    if (r.s === 200 && r.j.game) { bdyState = r.j.game; bdyAim = null; try { bdyNote = bdyResultText(r.j.result, '', true); } catch (e) { bdyNote = r.j.result && r.j.result.h ? 'A hit!' : 'A miss.'; } if (bdyState.over) { bdyLoadMine(); } bdyPing(); try { if (bdyChan) bdyChan.postMessage({ type: 'bdy-sync' }); } catch (e) { } }
     else if (r.s === 401) bdyNote = 'This browser has no key for your seat. Open your seat link to resume.';
     else if (r.s === 409) { let sv = await loadGame(g.id); if (sv) bdyState = sv; bdyNote = 'The game had moved on - showing the latest.'; }
     else bdyNote = 'Could not send that donation. Check your connection.';
@@ -6979,7 +6981,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     $('bdyLid').style.transform = BDY.cssL; $('bdyBase').style.transform = BDY.cssB;
     $('bdyLid').innerHTML = bdyLidSvg(g, s); $('bdyBase').innerHTML = bdyBaseSvg(g, s); $('bdyOv').innerHTML = '<defs><linearGradient id="bdyHg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58ad72"/><stop offset=".5" stop-color="#2f7d4f"/><stop offset="1" stop-color="#1b4d2f"/></linearGradient></defs>' + bdyOverlay(g, s);
     $('bdyScores').innerHTML = g.players.map(function (p, i) { const left = 5 - ((g.lost && g.lost[i]) || []).length; return '<div class="score ' + (!g.over && g.phase === 'play' && i === g.turn ? 'active' : '') + '"><span><i class="bdy-sw p' + (i + 1) + '"></i>' + esc(p.name) + (!g.over && g.phase === 'play' && i === g.turn ? ' <em>– to donate</em>' : '') + '</span><strong title="pieces afloat">' + left + '</strong></div><div class="bdy-fleet">' + bdyMini(i, g) + '</div>'; }).join('');
-    $('bdyHistory').innerHTML = (g.history || []).map(function (h, i) { return '<li>' + (i + 1) + '. ' + esc((g.players[h.by].name || 'Player') + ' ' + bdyCoord(h.c) + ': ' + (h.s >= 0 ? 'hit, ' + BDY_NAMES[h.s] + ' secured' : h.h ? 'hit, ' + BDY_NAMES[h.p] : 'miss')) + '</li>'; }).reverse().join('');
+    $('bdyHistory').innerHTML = (g.history || []).map(function (h, i) { return '<li>' + (i + 1) + '. ' + esc((g.players[h.by].name || 'Player') + ' ' + bdyCoord(h.c) + ': ' + (h.s >= 0 ? 'hit, ' + BDY_NAMES[h.s] + ' secured' : h.h ? 'hit' + (h.p >= 0 && h.p <= 4 ? ', ' + BDY_NAMES[h.p] : '') : 'miss')) + '</li>'; }).reverse().join('');
     $('bdyPlacement').textContent = 'You donate ' + (s === 0 ? 'first.' : 'second.');
     const st = $('bdyStatus'), oppName = g.players[1 - s].name || 'Buddy', waitingJoin = /^buddy$/i.test(g.players[1].name || '');
     if (g.over) { st.className = 'status'; st.textContent = g.winner === s ? 'You secured all five of your buddy\'s pieces: you win!' : oppName + ' secured all five of your pieces.'; }
