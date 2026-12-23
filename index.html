@@ -1743,13 +1743,13 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
         <div class="panel-body gameplay-box">
           <div class="placement" id="bdyPlacement"></div>
           <div class="status" id="bdyStatus"></div>
-          <div class="bdy-tools"><button type="button" class="action alt" id="bdyShufBtn" hidden>Shuffle</button><button type="button" class="action" id="bdyReadyBtn" hidden>Ready</button></div>
+          <div class="bdy-tools"><button type="button" class="action" id="bdyReadyBtn" hidden>Lock</button></div>
         </div>
       </div>
       <div class="panel instr-panel" id="bdyInstrPanel">
         <h3 id="bdyInstrHead" role="button" tabindex="0" aria-expanded="true">Gameplay Instructions</h3>
         <div class="panel-body">
-          <p><b>Objective.</b> Each of you has a buddy: the other player. Each of you secretly hides five pieces a bear needs on your own grid, the lower one: the Fallen Log (5 squares), Salmon (4), Climbing Bear (3), Hanging Hives (3) and Bear Hug (2). On your turn you make a donation to a square of the target grid, the lid. A donation either helps nature in general (a miss, counted on the Ecology dial) or secures part of a piece for your buddy (a hit, counted on the Buddy dial, and you are told which piece it was). A piece is secured when every one of its squares has been hit. The first to secure all five of the other player's pieces wins.<br><br>&bull; Placing: choose a piece from the list on the lid, or on your grid, then click a square to put it there, or drag it. The spacebar (or a right-click) turns the chosen piece. Shuffle rearranges the whole fleet and Ready locks it in. Pieces may touch but not overlap.<br>&bull; Donating: the player who started the game donates first, then you alternate, one donation each turn, hit or miss. Click a square on the target grid to choose where the donation goes, then press the spacebar, click the square again, or press the Donate button. A red peg marks a hit and a white peg a miss.</p>
+          <p><b>Objective.</b> Each of you has a buddy: the other player. Each of you has five pieces a bear needs, hidden on your own grid, the lower one: the Fallen Log (5 squares), Salmon (4), Climbing Bear (3), Hanging Hives (3) and Bear Hug (2). The game lays them out for you. On your turn you make a donation to a square of the target grid, the lid. A donation either helps nature in general (a miss, counted on the Ecology dial) or secures part of a piece for your buddy (a hit, counted on the Buddy dial, and you are told which piece it was). A piece is secured when every one of its squares has been hit. The goal is to secure all five of the other player's pieces; the game ends when both of you have.<br><br>&bull; Donating: the player who started the game donates first, then you alternate, one donation each turn, hit or miss. Click a square on the target grid to choose where the donation goes, then press the spacebar, click the square again, or press the Donate button. A red peg marks a hit and a white peg a miss.<br>&bull; Moving a piece: when you secure one of your buddy's pieces, you may, if you like, move your own matching piece on your grid. It uses no turn. Drag it, or choose it and then a square; the spacebar (or a right-click) turns it, and Lock makes it final (Escape leaves it where it was). White pegs are a good place to land, though not required: the white pegs under a locked piece turn red and count as hits against it, and your buddy's target grid changes to match. Until you have finished (below), a piece that has already been hit cannot be moved, and each piece may move once. Pieces may touch but not overlap.<br>&bull; Finishing: once every one of your buddy's pieces is found you no longer donate. On your turn you must either move one of your pieces (a piece with hits may move too, as often as your turns come) or click an outlined peg on the target grid to restore it to a hit. Each move costs one hit: one of your hits on the buddy's matching piece becomes an outlined peg on that piece, and that piece is not secured again until you click the peg. Pegs under the piece where it lands turn red; all other pegs stay as they are. A piece with an outlined peg on it cannot move. The game ends when each of you has had all five pieces secured; there is no winner, only the count of donations made to secure resources for each other.</p>
         </div>
       </div>
     </div>
@@ -6626,9 +6626,9 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
 
   // ================= buddyBear MODULE =================
   let bdyState = null, bdyFleet = null, bdyDraft = null, bdySel = null, bdyAim = null, bdyHover = null, bdyDrag = null, bdyBusy = false, bdyNote = '', bdyChan = null, bdySeenChat = new Set(), bdyPolling = false, bdyBusyAt = 0;
-  // Game object (public, from GET /games/<id>): { kind:'buddybear', version:1, id, players:[{name},{name}], phase:'place'|'play'|'over', ready:[bool,bool], turn, moveCount,
+  // Game object (public, from GET /games/<id>): { kind:'buddybear', version:1, id, players:[{name},{name}], phase:'play'|'over', ready:[true,true], moved:[[p..],[p..]], turn, moveCount,
   //   shots:[[{c,h,s}],[...]] (shots fired BY each seat: cell 0-99 = row*10+col, hit, and the piece sunk by it or -1), lost:[[piece ids sunk],[..]] (pieces of that seat that are sunk), history:[{by,c,h,s}], over, winner, fleets (only when over) }.
-  // The fleets are secret: the worker keeps them (/bdy/<id>/place, /shoot, /mine); a PUT of this kind of game is refused. Pieces: 0 Fallen Log 5, 1 Salmon 4, 2 Climbing Bear 3, 3 Hanging Hives 3, 4 Bear Hug 2; a fleet entry is {p, x, y, o} (o 1 = running down).
+  // The fleets are secret: the worker keeps them (/bdy/<id>/mine, /move, /shoot); a PUT of this kind of game is refused. Pieces: 0 Fallen Log 5, 1 Salmon 4, 2 Climbing Bear 3, 3 Hanging Hives 3, 4 Bear Hug 2; a fleet entry is {p, x, y, o} (o 1 = running down).
   function bdySeatOf(g) {
     if (!g) return 0;
     let ts = getTabSeat(g.id); if (ts !== null) return ts;
@@ -6655,23 +6655,24 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function bdyCells(f) { const o = []; for (let i = 0; i < BDY_LEN[f.p]; i++) o.push(f.o ? (f.y + i) * 10 + f.x : f.y * 10 + f.x + i); return o; }
   function bdyFits(f) { return f.x >= 0 && f.y >= 0 && (f.o ? f.x <= 9 && f.y + BDY_LEN[f.p] <= 10 : f.y <= 9 && f.x + BDY_LEN[f.p] <= 10); }
   function bdyClash(fl, f) { const used = new Set(); fl.forEach(function (q) { if (q.p !== f.p) bdyCells(q).forEach(function (c) { used.add(c); }); }); return bdyCells(f).some(function (c) { return used.has(c); }); }
-  function bdyRandomFleet() {
-    for (let tries = 0; tries < 200; tries++) {
-      const fl = []; let bad = false;
-      for (let p = 0; p < 5 && !bad; p++) {
-        let ok = false;
-        for (let k = 0; k < 300 && !ok; k++) {
-          const o = Math.random() < 0.5 ? 1 : 0, L = BDY_LEN[p], f = { p: p, o: o, x: Math.floor(Math.random() * (o ? 10 : 11 - L)), y: Math.floor(Math.random() * (o ? 11 - L : 10)) };
-          if (bdyFits(f) && !bdyClash(fl, f)) { fl.push(f); ok = true; }
-        }
-        if (!ok) bad = true;
-      }
-      if (!bad) return fl;
-    }
-    return [0, 1, 2, 3, 4].map(function (p) { return { p: p, o: 0, x: 0, y: p * 2 }; });
+  function bdyFresh(a, c) { return { kind: 'buddybear', version: 1, id: randomId(), players: [{ name: a }, { name: c }], phase: 'play', ready: [true, true], turn: 0, moveCount: 0, moved: [[], []], shots: [[], []], lost: [[], []], history: [], over: false, winner: null }; }
+  // the pieces of my own fleet I may move now: the buddy's piece of the same kind is secured, mine has not moved yet and nothing has hit it
+  // finished: every piece of my buddy is found (secured, or waiting as an outlined peg of mine); from then on my turn is a move or a restore, and any of my pieces may move
+  function bdyFinished(g, s) {
+    if (!g || g.over || g.phase !== 'play' || !g.lost || !g.lost[1 - s]) return false;
+    const mine = bdyShotsOf(g, s);
+    for (let p = 0; p < 5; p++) if (g.lost[1 - s].indexOf(p) < 0 && !mine.some(function (x) { return x.ph === p; })) return false;
+    return true;
   }
-  function bdyFresh(a, c) { return { kind: 'buddybear', version: 1, id: randomId(), players: [{ name: a }, { name: c }], phase: 'place', ready: [false, false], turn: 0, moveCount: 0, shots: [[], []], lost: [[], []], history: [], over: false, winner: null }; }
-  function bdyPlacing() { const g = bdyState; return !!(g && g.phase === 'place' && !(g.ready && g.ready[bdySeat()])); }
+  function bdyEligible(g, s) {
+    if (!g || g.over || g.phase !== 'play' || !bdyFleet) return [];
+    if (bdyFinished(g, s)) return g.turn === s ? bdyFleet.filter(function (f) { return !bdyShotsOf(g, 1 - s).some(function (x) { return x.ph === f.p; }); }).map(function (f) { return f.p; }) : [];
+    const lostFoe = (g.lost && g.lost[1 - s]) || [], moved = (g.moved && g.moved[s]) || [], foeShots = bdyShotsOf(g, 1 - s);
+    return bdyFleet.filter(function (f) { return !foeShots.some(function (x) { return x.ph === f.p; }) && lostFoe.indexOf(f.p) >= 0 && moved.indexOf(f.p) < 0 && !bdyCells(f).some(function (c) { return foeShots.some(function (x) { return x.c === c && x.h; }); }); }).map(function (f) { return f.p; });
+  }
+  function bdyDraftOf() { return bdyDraft && bdySel !== null ? bdyDraft : null; }
+  function bdyDraftChanged() { const d = bdyDraftOf(); if (!d || !bdyFleet) return false; const c = bdyFleet.find(function (f) { return f.p === d.p; }); return !!c && (c.x !== d.x || c.y !== d.y || c.o !== d.o); }
+  function bdyDraftOk(d) { return !!d && bdyFits(d) && !bdyClash(bdyFleet || [], d); }
 
   // ---- the case: a hinged blue box open 90 degrees, hinged at the vertical middle of the picture so lid and base are mirror images; the camera is 45 degrees up and near enough that the side edges meet at the hinge at 152 degrees ----
   const BDY = (function () {
@@ -6722,7 +6723,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     return { S: S, GX: GX, AW: AW, AH: AH, Wc: Wc, D: D, RW: RW, RH: RH, k: k, lidP: lidP, pr: pr, hL: hL, hB: hB, cssL: css(hL), cssB: css(hB), inv: inv, fwdMap: fwdMap, pegSvg: pegSvg, ovStatic: st, phi: phi };
   }());
   function bdyRng(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  const BDY_CX0 = 12.1 * 60, BDY_CW = 3.6 * 60, BDY_RADH = 3.6 * 60, BDY_DKY = 6, BDY_DKP = 42, BDY_DKS = 0.26;
+  const BDY_CX0 = 12.1 * 60, BDY_CW = 3.6 * 60, BDY_RADH = 3.6 * 60;
   function bdyPieceG(p, o, x, y, sc) {
     const u = '<use href="#bdyA' + p + '"/>';
     if (o === 1) return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')' + (BDY_NATV[p] ? '' : ' matrix(0,1,-1,0,100,0)') + '">' + u + '</g>';
@@ -6753,24 +6754,18 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   }
   // the lid: the target grid (where the other player's fleet is hunted), the radar or, while placing, the list of pieces; gauges and lights
   function bdyLidSvg(g, s) {
-    const S = BDY.S, GX = BDY.GX, AW = BDY.AW, AH = BDY.AH, cx0 = BDY_CX0, cw = BDY_CW, py0 = 0.7 * S, placing = bdyPlacing(), mine = bdyShotsOf(g, s);
+    const S = BDY.S, GX = BDY.GX, AW = BDY.AW, AH = BDY.AH, cx0 = BDY_CX0, cw = BDY_CW, py0 = 0.7 * S, mine = bdyShotsOf(g, s);
     let o = '<svg xmlns="http://www.w3.org/2000/svg" width="' + AW + '" height="' + AH + '" viewBox="0 0 ' + AW + ' ' + AH + '" font-family="Helvetica,Arial,sans-serif"><rect width="' + AW + '" height="' + AH + '" rx="26" fill="#2f7d4f"/><rect x="10" y="10" width="' + (AW - 20) + '" height="' + (AH - 20) + '" rx="20" fill="none" stroke="#6fbf8b" stroke-width="3" opacity=".7"/>' + bdyPlate(py0, true);
     if (g.over && g.fleets && g.fleets[1 - s]) g.fleets[1 - s].forEach(function (f) { o += '<g opacity=".72">' + bdyPieceG(f.p, f.o, (GX + f.x) * S, py0 + f.y * S, S / 100) + '</g>'; });
     o += '<rect x="' + cx0 + '" y="' + py0 + '" width="' + cw + '" height="' + BDY_RADH + '" rx="12" fill="#256b42" stroke="#1b4d2f" stroke-width="4"/>';
-    if (placing) {
-      for (let p = 0; p < 5; p++) {
-        const ry = py0 + BDY_DKY + p * BDY_DKP, sel = bdySel === p;
-        if (sel) o += '<rect x="' + (cx0 + 5) + '" y="' + (ry - 2) + '" width="' + (cw - 10) + '" height="' + (BDY_DKP - 2) + '" rx="7" fill="#f2b21d" fill-opacity=".22" stroke="#f2b21d" stroke-width="3"/>';
-        o += bdyPieceG(p, 0, cx0 + 14, ry, BDY_DKS) + '<text x="' + (cx0 + 14) + '" y="' + (ry + 38) + '" font-size="10.5" font-weight="700" fill="#e9f7ee">' + BDY_NAMES[p] + ' (' + BDY_LEN[p] + ')</text>';
-      }
-    } else {
+    {
       const rcx = cx0 + cw / 2, rcy = py0 + BDY_RADH / 2, rr = Math.min(cw, BDY_RADH) / 2 - 22;
       o += '<circle cx="' + rcx + '" cy="' + rcy + '" r="' + rr + '" fill="#e7f0fb" stroke="#fff" stroke-width="4"/><path d="M' + rcx + ' ' + rcy + ' L' + rcx + ' ' + (rcy - rr) + ' A' + rr + ' ' + rr + ' 0 0 1 ' + (rcx + rr * Math.sin(130 * Math.PI / 180)) + ' ' + (rcy - rr * Math.cos(130 * Math.PI / 180)) + ' Z" fill="#2b74dc"/><g stroke="#8fb4e6" fill="none" stroke-width="2"><circle cx="' + rcx + '" cy="' + rcy + '" r="' + (rr / 3) + '"/><circle cx="' + rcx + '" cy="' + rcy + '" r="' + (rr * 2 / 3) + '"/><path d="M' + (rcx - rr) + ' ' + rcy + 'H' + (rcx + rr) + 'M' + rcx + ' ' + (rcy - rr) + 'V' + (rcy + rr) + '"/></g>';
       mine.filter(function (x) { return x.h; }).forEach(function (x) { const c = x.c % 10, r = Math.floor(x.c / 10); o += '<circle cx="' + (rcx + (c - 4.5) / 5 * rr * 0.86).toFixed(1) + '" cy="' + (rcy + (r - 4.5) / 5 * rr * 0.86).toFixed(1) + '" r="5" fill="#f2b21d"/>'; });
     }
     const dy = py0 + BDY_RADH + 12, dh = (0.7 + 10) * S - dy, hits = mine.filter(function (x) { return x.h; }).length, miss = mine.length - hits;
     o += '<rect x="' + cx0 + '" y="' + dy + '" width="' + cw + '" height="' + dh + '" rx="12" fill="#10151c" stroke="#1b4d2f" stroke-width="4"/>' + bdyDial(cx0 + cw / 2, dy + 78, hits, 17, 'Buddy', '#c8222a', 1.3) + bdyDial(cx0 + cw / 2, dy + 78 + 146, miss, 60, 'Ecology', '#2f7d4f', 1.3);
-    const myTurn = g.phase === 'play' && !g.over && g.turn === s, lit = [!g.over && g.phase === 'play' && !myTurn, g.phase === 'place' || g.over, myTurn, false];
+    const myTurn = g.phase === 'play' && !g.over && g.turn === s, lit = [!g.over && g.phase === 'play' && !myTurn, g.over, myTurn, false];
     ['#d3242b', '#f2b21d', '#2c9a55', '#f2b21d'].forEach(function (c, i) { o += '<circle cx="' + (cx0 + cw / 2 - 45 + i * 30) + '" cy="' + (dy + dh - 20) + '" r="8" fill="' + c + '" opacity="' + (lit[i] ? 1 : 0.22) + '"/>'; });
     if (bdyAim !== null && myTurn) { const c = bdyAim % 10, r = Math.floor(bdyAim / 10), x = (GX + c + .5) * S, y = py0 + (r + .5) * S; o += '<circle cx="' + x + '" cy="' + y + '" r="25" fill="#ffd84a" fill-opacity=".25" stroke="#ffd84a" stroke-width="4" stroke-dasharray="7 5"/><path d="M' + (x - 33) + ' ' + y + 'H' + (x - 12) + 'M' + (x + 12) + ' ' + y + 'H' + (x + 33) + 'M' + x + ' ' + (y - 33) + 'V' + (y - 12) + 'M' + x + ' ' + (y + 12) + 'V' + (y + 33) + '" stroke="#ffd84a" stroke-width="4" stroke-linecap="round"/>'; }
     if (mine.length) { const l = mine[mine.length - 1], c = l.c % 10, r = Math.floor(l.c / 10); o += '<circle cx="' + ((GX + c + .5) * S) + '" cy="' + (py0 + (r + .5) * S) + '" r="27" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>'; }
@@ -6778,15 +6773,16 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   }
   // the base: your own waters with your fleet, and the two trays of pegs
   function bdyBaseSvg(g, s) {
-    const S = BDY.S, GX = BDY.GX, AW = BDY.AW, AH = BDY.AH, py0 = 1.1 * S, placing = bdyPlacing(), fleet = placing ? bdyDraft : (bdyFleet || (g.over && g.fleets ? g.fleets[s] : null)) || [];
+    const S = BDY.S, GX = BDY.GX, AW = BDY.AW, AH = BDY.AH, py0 = 1.1 * S, dr = bdyDraftOf(), fleet = (bdyFleet || (g.over && g.fleets ? g.fleets[s] : null)) || [], elig = bdyEligible(g, s);
     let o = '<svg xmlns="http://www.w3.org/2000/svg" width="' + AW + '" height="' + AH + '" viewBox="0 0 ' + AW + ' ' + AH + '" font-family="Helvetica,Arial,sans-serif"><rect width="' + AW + '" height="' + AH + '" rx="26" fill="#2f7d4f"/><rect x="10" y="10" width="' + (AW - 20) + '" height="' + (AH - 20) + '" rx="20" fill="none" stroke="#6fbf8b" stroke-width="3" opacity=".7"/>' + bdyPlate(py0, false);
-    (fleet || []).forEach(function (f) {
-      o += bdyPieceG(f.p, f.o, (GX + f.x) * S, py0 + f.y * S, S / 100);
-      if (placing && bdySel === f.p) { const w = f.o ? 1 : BDY_LEN[f.p], h = f.o ? BDY_LEN[f.p] : 1; o += '<rect x="' + ((GX + f.x) * S + 2) + '" y="' + (py0 + f.y * S + 2) + '" width="' + (w * S - 4) + '" height="' + (h * S - 4) + '" rx="8" fill="#f2b21d" fill-opacity=".18" stroke="#ffd84a" stroke-width="4" stroke-dasharray="9 6"/>'; }
+    fleet.forEach(function (f) {
+      const mv = dr && dr.p === f.p, w = f.o ? 1 : BDY_LEN[f.p], h = f.o ? BDY_LEN[f.p] : 1;
+      o += '<g' + (mv ? ' opacity=".35"' : '') + '>' + bdyPieceG(f.p, f.o, (GX + f.x) * S, py0 + f.y * S, S / 100) + '</g>';
+      if (!dr && elig.indexOf(f.p) >= 0) o += '<rect x="' + ((GX + f.x) * S + 2) + '" y="' + (py0 + f.y * S + 2) + '" width="' + (w * S - 4) + '" height="' + (h * S - 4) + '" rx="8" fill="#f2b21d" fill-opacity=".14" stroke="#ffd84a" stroke-width="4" stroke-dasharray="9 6"/>';
     });
-    if (placing && bdyDrag && bdyDrag.moved && bdyHover) {
-      const p = bdyDrag.p, cur = bdyDraft.find(function (f) { return f.p === p; }), f = { p: p, o: cur.o, x: bdyHover.c - bdyDrag.ox, y: bdyHover.r - bdyDrag.oy }, okp = bdyFits(f) && !bdyClash(bdyDraft, f);
-      if (bdyFits(f)) o += '<g opacity=".6">' + bdyPieceG(p, f.o, (GX + f.x) * S, py0 + f.y * S, S / 100) + '</g><rect x="' + ((GX + f.x) * S + 2) + '" y="' + (py0 + f.y * S + 2) + '" width="' + ((f.o ? 1 : BDY_LEN[p]) * S - 4) + '" height="' + ((f.o ? BDY_LEN[p] : 1) * S - 4) + '" rx="8" fill="' + (okp ? '#3ddc84' : '#ff4d4d') + '" fill-opacity=".25" stroke="' + (okp ? '#3ddc84' : '#ff4d4d') + '" stroke-width="3"/>';
+    if (dr) {
+      const okp = bdyDraftOk(dr), shown = bdyDrag && bdyDrag.moved && bdyHover ? { p: dr.p, o: dr.o, x: bdyHover.c - bdyDrag.ox, y: bdyHover.r - bdyDrag.oy } : dr, okq = bdyFits(shown) && !bdyClash(fleet, shown);
+      if (bdyFits(shown)) o += '<g opacity=".75">' + bdyPieceG(shown.p, shown.o, (GX + shown.x) * S, py0 + shown.y * S, S / 100) + '</g><rect x="' + ((GX + shown.x) * S + 2) + '" y="' + (py0 + shown.y * S + 2) + '" width="' + ((shown.o ? 1 : BDY_LEN[shown.p]) * S - 4) + '" height="' + ((shown.o ? BDY_LEN[shown.p] : 1) * S - 4) + '" rx="8" fill="' + (okq ? '#3ddc84' : '#ff4d4d') + '" fill-opacity=".25" stroke="' + (okq ? '#3ddc84' : '#ff4d4d') + '" stroke-width="3"/>';
     }
     const theirs = bdyShotsOf(g, 1 - s);
     if (theirs.length) { const l = theirs[theirs.length - 1], c = l.c % 10, r = Math.floor(l.c / 10); o += '<circle cx="' + ((GX + c + .5) * S) + '" cy="' + (py0 + (r + .5) * S) + '" r="27" fill="none" stroke="#ffa24a" stroke-width="3" opacity=".9"/>'; }
@@ -6795,11 +6791,13 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     o += bdyTray(py0, (1.1 + 3.3) * S, 'hit', 17 - myHits, 21) + bdyTray((1.1 + 3.5) * S, (1.1 + 10) * S, 'miss', 26 - Math.min(26, myMiss), 22);
     return o + '</svg>';
   }
+  // an outlined peg: the place where a hit used to be (it can be restored); drawn faint, with a dashed ring at its foot
+  function bdyGhost(w, n) { const a = BDY.pr(w); return '<g opacity=".32">' + BDY.pegSvg(w, n, 'miss') + '</g><ellipse cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" rx="9" ry="6" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2.5"/>'; }
   function bdyOverlay(g, s) {
     const S = BDY.S, GX = BDY.GX, D = BDY.D, lidP = BDY.lidP;
     let h = BDY.ovStatic;
-    bdyShotsOf(g, s).slice().sort(function (a, b) { return a.c - b.c; }).forEach(function (x) { const c = x.c % 10, r = Math.floor(x.c / 10); h += BDY.pegSvg(lidP(GX + c + 0.5, D - 0.7 - (r + 0.5)), [0, 1, 0], x.h ? 'hit' : 'miss'); });
-    bdyShotsOf(g, 1 - s).slice().sort(function (a, b) { return a.c - b.c; }).forEach(function (x) { const c = x.c % 10, r = Math.floor(x.c / 10); h += BDY.pegSvg([GX + c + 0.5, 1.1 + r + 0.5, 0], [0, 0, 1], x.h ? 'hit' : 'miss'); });
+    bdyShotsOf(g, s).slice().sort(function (a, b) { return a.c - b.c; }).forEach(function (x) { const c = x.c % 10, r = Math.floor(x.c / 10); const w = lidP(GX + c + 0.5, D - 0.7 - (r + 0.5)); h += x.ph !== undefined ? bdyGhost(w, [0, 1, 0]) : BDY.pegSvg(w, [0, 1, 0], x.h ? 'hit' : 'miss'); });
+    bdyShotsOf(g, 1 - s).slice().sort(function (a, b) { return a.c - b.c; }).forEach(function (x) { const c = x.c % 10, r = Math.floor(x.c / 10); const w = [GX + c + 0.5, 1.1 + r + 0.5, 0]; h += x.ph !== undefined ? bdyGhost(w, [0, 0, 1]) : BDY.pegSvg(w, [0, 0, 1], x.h ? 'hit' : 'miss'); });
     return h;
   }
   // scale the 908 x 996 picture of the case to the room it has
@@ -6825,7 +6823,6 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     if (q && q[0] >= 0 && q[0] <= BDY.AW && q[1] >= 0 && q[1] <= BDY.AH) {
       const c = Math.floor((q[0] - GX * S) / S), r = Math.floor((q[1] - 0.7 * S) / S);
       if (c >= 0 && c < 10 && r >= 0 && r < 10) return { k: 'lid', c: c, r: r };
-      if (bdyPlacing() && q[0] >= BDY_CX0 && q[0] <= BDY_CX0 + BDY_CW) { const i = Math.floor((q[1] - 0.7 * S - BDY_DKY + 2) / BDY_DKP); if (i >= 0 && i < 5) return { k: 'dock', p: i }; }
       return { k: 'lidfree' };
     }
     q = BDY.inv(BDY.hB, pt[0], pt[1]);
@@ -6853,35 +6850,41 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   }
   async function bdyInit() {
     const g = bdyState; if (!g) return;
-    if (g.phase === 'place' && !(g.ready && g.ready[bdySeat()])) { bdyDraft = bdyRandomFleet(); bdyFleet = null; }
-    else await bdyLoadMine();
+    bdyDraft = null; bdySel = null; bdyDrag = null;
+    await bdyLoadMine();
     bdyRender();
   }
+  // choose one of my movable pieces: the draft starts where the piece stands
+  function bdySelect(p) { const cur = (bdyFleet || []).find(function (f) { return f.p === p; }); if (!cur) return; bdySel = p; bdyDraft = { p: p, o: cur.o, x: cur.x, y: cur.y }; bdyNote = ''; }
+  function bdyCancelDraft() { if (bdyDraft === null && bdySel === null) return; bdyDraft = null; bdySel = null; bdyDrag = null; bdyHover = null; bdyRender(); }
   function bdyPutPiece(p, x, y) {
-    const cur = bdyDraft.find(function (f) { return f.p === p; }), f = { p: p, o: cur.o, x: x, y: y };
-    f.x = Math.max(0, Math.min(f.x, f.o ? 9 : 10 - BDY_LEN[p])); f.y = Math.max(0, Math.min(f.y, f.o ? 10 - BDY_LEN[p] : 9));
-    if (bdyClash(bdyDraft, f)) { bdyNote = 'That spot is taken.'; bdyRender(); bdyNote = ''; return false; }
-    bdyDraft = bdyDraft.map(function (q) { return q.p === p ? f : q; }); bdyNote = ''; bdyRender(); return true;
+    const d = bdyDraftOf(); if (!d || d.p !== p) return false;
+    const f = { p: p, o: d.o, x: Math.max(0, Math.min(x, d.o ? 9 : 10 - BDY_LEN[p])), y: Math.max(0, Math.min(y, d.o ? 10 - BDY_LEN[p] : 9)) };
+    if (bdyClash(bdyFleet || [], f)) { bdyNote = 'That spot is taken.'; bdyRender(); bdyNote = ''; return false; }
+    bdyDraft = f; bdyNote = ''; bdyRender(); return true;
   }
   function bdyRotate() {
-    if (!bdyPlacing()) return;
-    if (bdySel === null) { bdyNote = 'Choose a piece first.'; bdyRender(); bdyNote = ''; return; }
-    const cur = bdyDraft.find(function (f) { return f.p === bdySel; }); let best = null, bd = 1e9;
-    for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) { const f = { p: cur.p, o: 1 - cur.o, x: x, y: y }; if (!bdyFits(f) || bdyClash(bdyDraft, f)) continue; const d = Math.abs(x - cur.x) + Math.abs(y - cur.y); if (d < bd) { bd = d; best = f; } }
+    const d = bdyDraftOf(); if (!d) return;
+    let best = null, bd = 1e9;
+    for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) { const f = { p: d.p, o: 1 - d.o, x: x, y: y }; if (!bdyFits(f) || bdyClash(bdyFleet || [], f)) continue; const k = Math.abs(x - d.x) + Math.abs(y - d.y); if (k < bd) { bd = k; best = f; } }
     if (!best) { bdyNote = 'There is no room to turn that piece.'; bdyRender(); bdyNote = ''; return; }
-    bdyDraft = bdyDraft.map(function (q) { return q.p === cur.p ? best : q; }); bdyNote = ''; bdyRender();
+    bdyDraft = best; bdyNote = ''; bdyRender();
   }
-  function bdyShuffle() { if (!bdyPlacing()) return; bdyDraft = bdyRandomFleet(); bdySel = null; bdyRender(); }
-  async function bdyReady() {
-    const g = bdyState; if (!g || !bdyPlacing() || bdyBusy) return;
+  // lock the move: the worker turns the white pegs under the piece red
+  async function bdyLock() {
+    const g = bdyState, d = bdyDraftOf(); if (!g || !d || bdyBusy || !bdyDraftChanged() || !bdyDraftOk(d)) return;
     bdyBusy = true; bdyBusyAt = Date.now(); bdyRender();
-    const fl = bdyDraft.map(function (f) { return { p: f.p, x: f.x, y: f.y, o: f.o }; });
-    const r = await bdyCall('/bdy/' + g.id + '/place', 'POST', { fleet: fl });
+    const r = await bdyCall('/bdy/' + g.id + '/move', 'POST', { p: d.p, x: d.x, y: d.y, o: d.o });
     bdyBusy = false;
-    if (r.s === 200 && r.j.game) { bdyFleet = fl; bdyState = r.j.game; bdySel = null; bdyNote = ''; bdyPing(); try { if (bdyChan) bdyChan.postMessage({ type: 'bdy-sync' }); } catch (e) { } }
+    if (r.s === 200 && r.j.game) {
+      bdyState = r.j.game; bdyDraft = null; bdySel = null; bdyDrag = null; bdyHover = null;
+      await bdyLoadMine();
+      try { bdyNote = bdyResultText((bdyState.history || []).slice(-1)[0], '', true); } catch (e) { bdyNote = 'Your piece is locked in its new place.'; }
+      bdyPing(); try { if (bdyChan) bdyChan.postMessage({ type: 'bdy-sync' }); } catch (e) { }
+    }
     else if (r.s === 401) bdyNote = 'This browser has no key for your seat. Open your seat link to resume.';
-    else if (r.s === 409) { let sv = await loadGame(g.id); if (sv) { bdyState = sv; await bdyLoadMine(); } bdyNote = 'Your fleet was already placed.'; }
-    else bdyNote = 'Could not place the fleet. Check your connection.';
+    else if (r.s === 409 || r.s === 400) { let sv = await loadGame(g.id); if (sv) bdyState = sv; await bdyLoadMine(); bdyDraft = null; bdySel = null; bdyNote = (r.j && r.j.error ? r.j.error.charAt(0).toUpperCase() + r.j.error.slice(1) : 'That move could not be made') + '.'; }
+    else bdyNote = 'Could not lock that move. Check your connection.';
     bdyRender();
   }
   const BDY_ITEM = ['fallen log', 'salmon', 'climbing tree', 'beehive', 'hug'];
@@ -6928,6 +6931,15 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   ];
   function bdyPick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function bdyResultText(h, who, mineView) {
+    if (h && h.rs) {
+      const pn = BDY_NAMES[h.p] || 'piece';
+      return mineView ? 'The outlined peg at ' + bdyCoord(h.c) + ' is a hit again' + (h.s >= 0 ? ', and that secures the buddy\'s ' + pn + ' for you' : '') + '.' : who + ' restored the outlined peg at ' + bdyCoord(h.c) + ' to a hit' + (h.s >= 0 ? ': your ' + pn + ' is secured for them again.' : '.');
+    }
+    if (h && h.mv) {
+      const pn = BDY_NAMES[h.p] || 'piece';
+      if (mineView) return 'Your ' + pn + ' is locked in its new place' + (h.n ? ': ' + h.n + (h.n === 1 ? ' white peg turned' : ' white pegs turned') + ' red' : '') + (h.ph ? (h.n ? '; ' : ': ') + 'one of your hits on the buddy\'s ' + pn + ' is now an outlined peg, and clicking it on your turn restores the hit' : '') + (h.s >= 0 ? ', and that secures it for your buddy' : '') + '.';
+      return who + ' moved their ' + pn + (h.n ? ' onto ' + h.n + ' of your white pegs, which turned red' : '') + (h.ph ? (h.n ? '; ' : ': ') + 'one of their hits on your ' + pn + ' became an outlined peg, so your ' + pn + ' is not secured for them until it is restored' : '') + (h.s >= 0 ? '. Their ' + pn + ' is now secured for you!' : '.');
+    }
     const nm = h.s >= 0 ? BDY_NAMES[h.s] : '';
     if (mineView) {
       if (!h.h) { const o = bdyPick(BDY_ORGS); return 'Your donation went to ' + o[0] + ', which ' + o[1]; }
@@ -6937,14 +6949,27 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     }
     return who + ' donated to ' + bdyCoord(h.c) + ': ' + (h.s >= 0 ? 'a hit - your ' + nm + ' is secured.' : h.h ? 'a hit' + (h.p >= 0 && h.p <= 4 ? ' on your ' + BDY_NAMES[h.p] : '') + '.' : 'a miss.');
   }
+  // an outlined peg on my target grid, clicked on my turn, becomes a hit again
+  async function bdyRestore(c) {
+    const g = bdyState, s = bdySeat(); if (!g || g.over || g.turn !== s || bdyBusy) return;
+    bdyBusy = true; bdyBusyAt = Date.now(); bdyRender();
+    const r = await bdyCall('/bdy/' + g.id + '/restore', 'POST', { c: c });
+    bdyBusy = false;
+    if (r.s === 200 && r.j.game) { bdyState = r.j.game; bdyDraft = null; bdySel = null; try { bdyNote = bdyResultText((bdyState.history || []).slice(-1)[0], '', true); } catch (e) { bdyNote = 'Restored.'; } if (bdyState.over) bdyLoadMine(); bdyPing(); try { if (bdyChan) bdyChan.postMessage({ type: 'bdy-sync' }); } catch (e) { } }
+    else if (r.s === 401) bdyNote = 'This browser has no key for your seat. Open your seat link to resume.';
+    else if (r.s === 409) { let sv = await loadGame(g.id); if (sv) bdyState = sv; bdyNote = 'The game had moved on - showing the latest.'; }
+    else bdyNote = 'Could not restore that peg. Check your connection.';
+    bdyRender();
+  }
   async function bdyFire(c) {
-    const g = bdyState, s = bdySeat(); if (!g || g.over || g.phase !== 'play' || g.turn !== s || bdyBusy || c === null) return;
+    const g = bdyState, s = bdySeat(); if (!g || g.over || g.phase !== 'play' || g.turn !== s || bdyBusy || c === null || bdyFinished(g, s)) return;
     if (bdyShotsOf(g, s).some(function (x) { return x.c === c; })) { bdyNote = 'You have already donated there.'; bdyRender(); bdyNote = ''; return; }
     bdyBusy = true; bdyBusyAt = Date.now(); bdyRender();
     const r = await bdyCall('/bdy/' + g.id + '/shoot', 'POST', { c: c });
     bdyBusy = false;
     if (r.s === 200 && r.j.game) { bdyState = r.j.game; bdyAim = null; try { bdyNote = bdyResultText(r.j.result, '', true); } catch (e) { bdyNote = r.j.result && r.j.result.h ? 'A hit!' : 'A miss.'; } if (bdyState.over) { bdyLoadMine(); } bdyPing(); try { if (bdyChan) bdyChan.postMessage({ type: 'bdy-sync' }); } catch (e) { } }
     else if (r.s === 401) bdyNote = 'This browser has no key for your seat. Open your seat link to resume.';
+    else if (r.s === 409 && /join/i.test((r.j && r.j.error) || '')) bdyNote = 'Your buddy has not joined yet.';
     else if (r.s === 409) { let sv = await loadGame(g.id); if (sv) bdyState = sv; bdyNote = 'The game had moved on - showing the latest.'; }
     else bdyNote = 'Could not send that donation. Check your connection.';
     bdyRender();
@@ -6953,11 +6978,11 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function bdyApply(g) {
     if (!g || !bdyState || g.id !== bdyState.id || bdyBusy) return;
     const c = bdyState, s = bdySeat();
-    if (g.moveCount > c.moveCount || JSON.stringify(g.ready) !== JSON.stringify(c.ready) || g.phase !== c.phase || g.over !== c.over) {
+    if (g.moveCount > c.moveCount || g.phase !== c.phase || g.over !== c.over) {
       const fresh = (g.history || []).slice((c.history || []).length).filter(function (h) { return h.by !== s; });
       if (fresh.length) bdyNote = bdyResultText(fresh[fresh.length - 1], g.players[1 - s].name || 'Buddy', false);
-      else if (g.phase === 'play' && c.phase === 'place') bdyNote = 'Both fleets are placed. ' + (g.turn === s ? 'You donate first.' : (g.players[1 - s].name || 'Buddy') + ' donates first.');
-      bdyState = g; bdyRender(); if (g.over && !bdyFleet) bdyLoadMine().then(bdyRender); return;
+      bdyState = g; if (bdySel !== null && bdyEligible(g, s).indexOf(bdySel) < 0) { bdyDraft = null; bdySel = null; bdyDrag = null; bdyHover = null; }
+      bdyRender(); if (g.over && !bdyFleet) bdyLoadMine().then(bdyRender); return;
     }
     if (JSON.stringify(g.players) !== JSON.stringify(c.players)) { bdyState = g; bdyRender(); }
   }
@@ -6966,7 +6991,8 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
     try { let g = await Promise.race([loadGame(bdyState.id), new Promise(function (r) { setTimeout(function () { r(null); }, 10000); })]); if (g) bdyApply(g); } catch (e) { } finally { bdyPolling = false; }
   }
   // Backup poll: the socket nudge delivers a move at once; this catches one that never arrived, and the opponent's arrival.
-  setInterval(function () { if (bdyBusy && bdyBusyAt && Date.now() - bdyBusyAt > 10000) { bdyBusy = false; try { bdyRender(); } catch (e) { } } if (bdyState && !$('bdy-game').hidden && !bdyBusy && !bdyState.over && (bdyState.phase === 'place' || bdyState.turn !== bdySeat() || /^buddy$/i.test(bdyState.players[1].name || ''))) bdyPoll(); }, 2000);
+  setInterval(function () { if (bdyBusy && bdyBusyAt && Date.now() - bdyBusyAt > 10000) { bdyBusy = false; try { bdyRender(); } catch (e) { } } if (bdyState && !$('bdy-game').hidden && !bdyBusy && !bdyState.over && (bdyState.turn !== bdySeat() || /^buddy$/i.test(bdyState.players[1].name || '') || (bdyTick = (bdyTick + 1) % 3) === 0)) bdyPoll(); }, 2000);
+  let bdyTick = 0;
   document.addEventListener('visibilitychange', function () { if (!document.hidden) bdyPoll(); });
   window.addEventListener('focus', function () { bdyPoll(); }); window.addEventListener('online', function () { bdyPoll(); }); window.addEventListener('pageshow', function () { bdyPoll(); });
   window.addEventListener('resize', function () { try { bdyFit(); } catch (e) { } }); window.addEventListener('orientationchange', function () { setTimeout(function () { try { bdyFit(); } catch (e) { } }, 250); });
@@ -6977,43 +7003,54 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   }
   function bdyRender() {
     const g = bdyState; if (!g) return;
-    const s = bdySeat(), placing = bdyPlacing(), myTurn = g.phase === 'play' && !g.over && g.turn === s && !bdyBusy;
+    const s = bdySeat(), myTurn = g.phase === 'play' && !g.over && g.turn === s && !bdyBusy;
     $('bdyLid').style.transform = BDY.cssL; $('bdyBase').style.transform = BDY.cssB;
     $('bdyLid').innerHTML = bdyLidSvg(g, s); $('bdyBase').innerHTML = bdyBaseSvg(g, s); $('bdyOv').innerHTML = '<defs><linearGradient id="bdyHg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58ad72"/><stop offset=".5" stop-color="#2f7d4f"/><stop offset="1" stop-color="#1b4d2f"/></linearGradient></defs>' + bdyOverlay(g, s);
     $('bdyScores').innerHTML = g.players.map(function (p, i) { const left = 5 - ((g.lost && g.lost[i]) || []).length; return '<div class="score ' + (!g.over && g.phase === 'play' && i === g.turn ? 'active' : '') + '"><span><i class="bdy-sw p' + (i + 1) + '"></i>' + esc(p.name) + (!g.over && g.phase === 'play' && i === g.turn ? ' <em>– to donate</em>' : '') + '</span><strong title="pieces afloat">' + left + '</strong></div><div class="bdy-fleet">' + bdyMini(i, g) + '</div>'; }).join('');
-    $('bdyHistory').innerHTML = (g.history || []).map(function (h, i) { return '<li>' + (i + 1) + '. ' + esc((g.players[h.by].name || 'Player') + ' ' + bdyCoord(h.c) + ': ' + (h.s >= 0 ? 'hit, ' + BDY_NAMES[h.s] + ' secured' : h.h ? 'hit' + (h.p >= 0 && h.p <= 4 ? ', ' + BDY_NAMES[h.p] : '') : 'miss')) + '</li>'; }).reverse().join('');
+    $('bdyHistory').innerHTML = (g.history || []).map(function (h, i) { if (h.rs) return '<li>' + (i + 1) + '. ' + esc((g.players[h.by].name || 'Player') + ' restored ' + bdyCoord(h.c) + (h.s >= 0 ? ', ' + BDY_NAMES[h.p] + ' secured' : '')) + '</li>'; if (h.mv) return '<li>' + (i + 1) + '. ' + esc((g.players[h.by].name || 'Player') + ' moved the ' + (BDY_NAMES[h.p] || 'piece') + (h.n ? ': ' + h.n + ' turned red' : '') + (h.ph ? ', one hit outlined' : '') + (h.s >= 0 ? ', secured' : '')) + '</li>'; return '<li>' + (i + 1) + '. ' + esc((g.players[h.by].name || 'Player') + ' ' + bdyCoord(h.c) + ': ' + (h.s >= 0 ? 'hit, ' + BDY_NAMES[h.s] + ' secured' : h.h ? 'hit' + (h.p >= 0 && h.p <= 4 ? ', ' + BDY_NAMES[h.p] : '') : 'miss')) + '</li>'; }).reverse().join('');
     $('bdyPlacement').textContent = 'You donate ' + (s === 0 ? 'first.' : 'second.');
     const st = $('bdyStatus'), oppName = g.players[1 - s].name || 'Buddy', waitingJoin = /^buddy$/i.test(g.players[1].name || '');
-    if (g.over) { st.className = 'status'; st.textContent = g.winner === s ? 'You secured all five of your buddy\'s pieces: you win!' : oppName + ' secured all five of your pieces.'; }
-    else if (placing) { st.className = 'status prompt'; st.textContent = 'Arrange your fleet in the lower grid, then press Ready.'; }
-    else if (g.phase === 'place') { st.className = 'status'; st.textContent = (s === 0 && waitingJoin) ? 'Your fleet is placed. Waiting for your buddy to join…' : 'Your fleet is placed. Waiting for ' + oppName + ' to place theirs…'; }
+    if (g.over) { st.className = 'status'; st.textContent = 'You donated ' + (g.history || []).filter(function (h) { return h.c !== undefined && h.c !== null; }).length + ' times to secure resources for each other.'; }
+    else if (s === 0 && waitingJoin) { st.className = 'status'; st.textContent = 'Waiting for your buddy to join…'; }
+    else if (bdyDraftOf()) { st.className = 'status prompt'; st.textContent = 'Moving your ' + BDY_NAMES[bdySel] + ': drag it or choose a square, turn it with the spacebar (or a right-click), then press Lock. Escape leaves it where it was.'; }
+    else if (bdyFinished(g, s)) { const ph = bdyShotsOf(g, s).some(function (x) { return x.ph !== undefined; }); if (g.turn === s) { st.className = 'status prompt'; st.textContent = 'Every one of your buddy\'s pieces is found. On your turn, move one of your pieces (a piece with hits may move too)' + (ph ? ', or click an outlined peg on the target grid to restore it to a hit.' : '.'); } else { st.className = 'status'; st.textContent = 'Every one of your buddy\'s pieces is found. Waiting for ' + oppName + '…'; } }
     else if (g.turn === s) { st.className = 'status prompt'; st.textContent = bdyAim === null ? 'Your donation: choose a square on the target grid.' : 'Aimed at ' + bdyCoord(bdyAim) + '. Press the spacebar, click it again, or press Donate.'; }
     else { st.className = 'status'; st.textContent = 'Waiting for ' + oppName + ' to donate…'; }
+    const el = g.over ? [] : bdyEligible(g, s);
+    if (el.length && !bdyDraftOf() && !bdyFinished(g, s) && !(s === 0 && waitingJoin)) st.textContent += ' You secured the buddy\'s ' + el.map(function (p) { return BDY_NAMES[p]; }).join(' and ') + ': you may, if you like, move your own ' + (el.length > 1 ? 'matching pieces' : BDY_NAMES[el[0]]) + ' (outlined) onto white pegs, using no turn.';
     if (bdyNote) st.textContent = bdyNote + ' ' + st.textContent;
-    $('bdyShufBtn').hidden = !placing; $('bdyReadyBtn').hidden = !placing; $('bdyFireBtn').hidden = false;
-    $('bdyReadyBtn').disabled = bdyBusy; $('bdyFireBtn').disabled = bdyBusy || !(myTurn && bdyAim !== null);
+    $('bdyReadyBtn').hidden = !bdyDraftOf(); $('bdyReadyBtn').disabled = bdyBusy || !bdyDraftChanged() || !bdyDraftOk(bdyDraftOf()); $('bdyFireBtn').hidden = false;
+    $('bdyFireBtn').disabled = bdyBusy || !(myTurn && bdyAim !== null) || bdyFinished(g, s);
     bdyFit();
   }
-  // ---- placing (choose a piece, then a square; or drag it) and firing (aim, then confirm) ----
+  // ---- moving a piece I may move (choose it, then a square, or drag it) and donating (aim, then confirm) ----
+  function bdyOwnAt(h, list) { const idx = h.r * 10 + h.c; return (bdyFleet || []).find(function (q) { return list.indexOf(q.p) >= 0 && bdyCells(q).indexOf(idx) >= 0; }) || null; }
   function bdyDown(e) {
     const g = bdyState; if (!g || bdyBusy) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const h = bdyHit(bdyPt(e)), s = bdySeat();
-    if (bdyPlacing()) {
-      if (!h) return;
-      if (h.k === 'dock') { bdySel = h.p; bdyNote = ''; bdyRender(); e.preventDefault(); return; }
-      if (h.k === 'base') {
-        const idx = h.r * 10 + h.c, f = bdyDraft.find(function (q) { return bdyCells(q).indexOf(idx) >= 0; });
-        if (f) { bdySel = f.p; bdyNote = ''; bdyDrag = { id: e.pointerId, p: f.p, ox: h.c - f.x, oy: h.r - f.y, moved: false, sx: e.clientX, sy: e.clientY }; bdyHover = { c: h.c, r: h.r }; bdyRender(); try { $('bdyCase').setPointerCapture(e.pointerId); } catch (x) { } e.preventDefault(); return; }
-        if (bdySel !== null) { bdyPutPiece(bdySel, h.c, h.r); e.preventDefault(); }
-      }
+    if (h && h.k === 'base' && g.phase === 'play' && !g.over) {
+      const d = bdyDraftOf(), idx = h.r * 10 + h.c, el = bdyEligible(g, s);
+      let f = null;
+      if (d && bdyCells(d).indexOf(idx) >= 0) f = d; else { const q = bdyOwnAt(h, el); if (q) { bdySelect(q.p); f = bdyDraft; } }
+      if (f) { bdyDrag = { id: e.pointerId, p: f.p, ox: h.c - f.x, oy: h.r - f.y, moved: false, sx: e.clientX, sy: e.clientY }; bdyHover = { c: h.c, r: h.r }; bdyRender(); try { $('bdyCase').setPointerCapture(e.pointerId); } catch (x) { } e.preventDefault(); return; }
+      if (d) { bdyPutPiece(d.p, h.c, h.r); e.preventDefault(); }
       return;
     }
     if (g.phase === 'play' && !g.over && g.turn === s && h && h.k === 'lid') {
       const c = h.r * 10 + h.c; e.preventDefault();
+      if (bdyShotsOf(g, s).some(function (x) { return x.c === c && x.ph !== undefined; })) { bdyRestore(c); return; }
+      if (bdyFinished(g, s)) return;
       if (bdyShotsOf(g, s).some(function (x) { return x.c === c; })) { bdyNote = 'You have already donated there.'; bdyRender(); bdyNote = ''; return; }
       if (bdyAim === c) bdyFire(c); else { bdyAim = c; bdyNote = ''; bdyRender(); }
     }
+  }
+  // a right-click turns the piece being moved (or chooses the movable piece under the pointer and turns it)
+  function bdyContext(e) {
+    const g = bdyState; if (!g || g.over || g.phase !== 'play') return;
+    const h = bdyHit(bdyPt(e)); if (!h || h.k !== 'base') { if (bdyDraftOf()) { e.preventDefault(); bdyRotate(); } return; }
+    if (!bdyDraftOf()) { const q = bdyOwnAt(h, bdyEligible(g, bdySeat())); if (!q) return; bdySelect(q.p); }
+    e.preventDefault(); bdyRotate();
   }
   function bdyMove(e) {
     const d = bdyDrag; if (!d || e.pointerId !== d.id) return;
@@ -7024,7 +7061,7 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   function bdyUp(e) {
     const d = bdyDrag; if (!d || e.pointerId !== d.id) return; bdyDrag = null;
     const h = e.type === 'pointercancel' ? null : bdyHit(bdyPt(e));
-    if (d.moved && h && h.k === 'base' && bdyPlacing()) { bdyPutPiece(d.p, h.c - d.ox, h.r - d.oy); return; }
+    if (d.moved && h && h.k === 'base' && bdyDraftOf()) { bdyPutPiece(d.p, h.c - d.ox, h.r - d.oy); return; }
     bdyHover = null; bdyRender();
   }
 
@@ -7151,15 +7188,16 @@ html.bt-tab #gw-game #gFoyer { top: 8px; left: 8px; width: 44px; height: 44px; p
   });
   // ---- wiring ----
   $('bdyFoyerBtn').onclick = bdyBackToFoyer;
-  (function () { let bd = $('bdyCase'); bd.addEventListener('pointerdown', bdyDown); bd.addEventListener('pointermove', bdyMove); bd.addEventListener('pointerup', bdyUp); bd.addEventListener('pointercancel', bdyUp); bd.addEventListener('contextmenu', function (e) { if (bdyPlacing()) { e.preventDefault(); bdyRotate(); } }); try { new ResizeObserver(function () { bdyFit(); }).observe(bd); } catch (e) { } }());
-  $('bdyShufBtn').onclick = bdyShuffle; $('bdyReadyBtn').onclick = bdyReady; $('bdyFireBtn').onclick = function () { this.blur(); bdyFire(bdyAim); };
-  // the spacebar turns the chosen piece while placing, and sends the donation once a square is chosen
+  (function () { let bd = $('bdyCase'); bd.addEventListener('pointerdown', bdyDown); bd.addEventListener('pointermove', bdyMove); bd.addEventListener('pointerup', bdyUp); bd.addEventListener('pointercancel', bdyUp); bd.addEventListener('contextmenu', bdyContext); try { new ResizeObserver(function () { bdyFit(); }).observe(bd); } catch (e) { } }());
+  $('bdyReadyBtn').onclick = function () { this.blur(); bdyLock(); }; $('bdyFireBtn').onclick = function () { this.blur(); bdyFire(bdyAim); };
+  // the spacebar turns the piece being moved, otherwise it sends the donation once a square is chosen; Escape leaves a move undone
   document.addEventListener('keydown', function (e) {
     if (!bdyState || $('bdy-game').hidden || (e.key !== ' ' && e.code !== 'Space') || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
     e.preventDefault(); try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (x) { }
     if (e.repeat) return;
-    if (bdyPlacing()) bdyRotate(); else if (bdyState.phase === 'play' && !bdyState.over && bdyState.turn === bdySeat() && bdyAim !== null) bdyFire(bdyAim);
+    if (bdyDraftOf()) bdyRotate(); else if (bdyState.phase === 'play' && !bdyState.over && bdyState.turn === bdySeat() && bdyAim !== null) bdyFire(bdyAim);
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bdyState && !$('bdy-game').hidden && bdyDraftOf()) bdyCancelDraft(); });
   document.addEventListener('keyup', function (e) { if (bdyState && !$('bdy-game').hidden && (e.key === ' ' || e.code === 'Space') && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) e.preventDefault(); });
   (function () { let h = $('bdyInstrHead'), p = $('bdyInstrPanel'); let tog = function () { p.classList.toggle('collapsed'); h.setAttribute('aria-expanded', String(!p.classList.contains('collapsed'))); }; h.onclick = tog; h.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } }; }());
   $('bdyChatSend').onclick = bdyChatSend;
